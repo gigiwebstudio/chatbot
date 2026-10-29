@@ -563,9 +563,10 @@ export async function POST(req: NextRequest) {
       (err instanceof Error && /429|rate.?limit/i.test(err.message));
 
     const status = isRateLimit ? 429 : 500;
+    const businessName = clinic?.name ?? "us";
     const error = isRateLimit
       ? "We're getting a lot of requests right now. Please try again in a moment."
-      : "Something went wrong on our end. Please try again, or contact the clinic directly.";
+      : `Something went wrong on our end. Please try again, or contact ${businessName} directly.`;
 
     return NextResponse.json({ error }, { status });
   }
