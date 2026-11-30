@@ -15,7 +15,19 @@ interface ChatWidgetProps {
   // selected server-side from the clinic's real `vertical` column (see
   // src/lib/safety/), independent of whatever this prop claims.
   vertical?: string;
+  // "bubble" (default) = the floating launcher + panel used by public/embed.js.
+  // "panel" = host-provided launcher: the site owns the button and iframe, so
+  // we render ONLY the open panel filling the iframe, never post resize
+  // messages, and tell the host when the user hits our close button.
+  mode?: "bubble" | "panel";
+  lang?: Lang;
+  // Pre-selects the first step in panel mode (see INTENT_MESSAGES).
+  intent?: string;
+  // Hex colour (already validated by the page) for header/send button/user bubbles.
+  accent?: string;
 }
+
+type Lang = "en" | "zh" | "ko";
 
 interface Message {
   role: "user" | "assistant";
@@ -61,6 +73,75 @@ const QUICK_REPLIES_BY_VERTICAL: Record<string, { label: string; message: string
   ],
 };
 
+const UI_STRINGS: Record<
+  Lang,
+  { assistant: string; greeting: string; placeholder: string; startOver: string; close: string; send: string }
+> = {
+  en: {
+    assistant: "AI Assistant",
+    greeting: "Hi! How can we help?",
+    placeholder: "Type in English, 한국어, or 中文...",
+    startOver: "Start over",
+    close: "Close chat",
+    send: "Send message",
+  },
+  zh: {
+    assistant: "AI 助手",
+    greeting: "您好!请问有什么可以帮您?",
+    placeholder: "可用中文、English 或 한국어 输入...",
+    startOver: "重新开始",
+    close: "关闭",
+    send: "发送",
+  },
+  ko: {
+    assistant: "AI 어시스턴트",
+    greeting: "안녕하세요! 무엇을 도와드릴까요?",
+    placeholder: "한국어, English, 中文로 입력하세요...",
+    startOver: "처음부터",
+    close: "닫기",
+    send: "보내기",
+  },
+};
+
+// Localized quick replies for verticals that serve a multilingual audience
+// (falls back to QUICK_REPLIES_BY_VERTICAL, English-only, when a vertical/lang
+// pair isn't listed here).
+const QUICK_REPLIES_I18N: Record<string, Partial<Record<Lang, { label: string; message: string }[]>>> = {
+  tcm_clinic: {
+    en: [
+      { label: "🌿  Our services", message: "What services do you offer?" },
+      { label: "💻  Free online consultation", message: "How does the free online consultation work?" },
+      { label: "📅  Book a visit", message: "How do I book a visit?" },
+      { label: "🕒  Hours & location", message: "What are your hours and where are you located?" },
+      { label: "🚗  ICBC", message: "Do you accept ICBC claims?" },
+    ],
+    zh: [
+      { label: "🌿  诊疗项目", message: "你们提供哪些服务?" },
+      { label: "💻  免费线上咨询", message: "免费线上咨询是怎么进行的?" },
+      { label: "📅  预约到店", message: "怎么预约到店就诊?" },
+      { label: "🕒  营业时间与地址", message: "你们的营业时间和地址是什么?" },
+      { label: "🚗  ICBC", message: "你们接受 ICBC 理赔吗?" },
+    ],
+  },
+};
+
+// First-step pre-selection for host-provided launchers (?intent=...): the
+// widget sends this as the opening message, so the site's "Book online
+// consultation" button lands the visitor straight in that flow.
+// "question" intentionally has no entry - it just shows the greeting.
+const INTENT_MESSAGES: Record<string, Record<Lang, string>> = {
+  visit: {
+    en: "I'd like to book a visit at the clinic.",
+    zh: "我想预约到店就诊。",
+    ko: "클리닉 방문 예약을 하고 싶어요.",
+  },
+  "online-consultation": {
+    en: "I'd like to book a free online consultation.",
+    zh: "我想预约免费线上咨询。",
+    ko: "무료 온라인 상담을 예약하고 싶어요.",
+  },
+};
+
 // Tailwind styling for markdown elements rendered inside a small chat bubble -
 // tight spacing, no default browser margins/font sizes.
 const markdownComponents = {
@@ -97,9 +178,21 @@ export default function ChatWidget({
   clinicId,
   clinicName = "Support",
   vertical = "clinic",
+  mode = "bubble",
+  lang = "en",
+  intent,
+  accent,
 }: ChatWidgetProps) {
-  const quickReplies = QUICK_REPLIES_BY_VERTICAL[vertical] ?? QUICK_REPLIES_BY_VERTICAL.clinic;
-  const [open, setOpen] = useState(false);
+  const isPanel = mode === "panel";
+  const ui = UI_STRINGS[lang];
+  const quickReplies =
+    QUICK_REPLIES_I18N[vertical]?.[lang] ??
+    QUICK_REPLIES_BY_VERTICAL[vertical] ??
+    QUICK_REPLIES_BY_VERTICAL.clinic;
+  // Panel mode is always "open" - the host's own button decides when the
+  // iframe is visible.
+  const [open, setOpen] = useState(isPanel);
+  const autoStartedRef = useRef(false);
   // True only during the close animation - the panel stays mounted (and
   // `open` stays true) for its duration, then closeChat() flips `open` to
   // actually unmount it once the exit animation has had time to finish.
@@ -207,12 +300,24 @@ export default function ChatWidget({
   // panel's space (which would block clicks on the host page around the
   // closed button).
   useEffect(() => {
+    if (isPanel) return; // host owns sizing in panel mode
     if (window.parent === window) return; // not embedded in an iframe
     window.parent.postMessage(
       { source: "clinic-chat-widget", type: "resize", open },
       "*"
     );
-  }, [open]);
+  }, [open, isPanel]);
+
+  // Panel mode: count the open as a widget_opened event and, if the host
+  // passed an intent, kick off that flow once.
+  useEffect(() => {
+    if (!isPanel || autoStartedRef.current) return;
+    autoStartedRef.current = true;
+    trackEvent("widget_opened");
+    const text = intent ? INTENT_MESSAGES[intent]?.[lang] : undefined;
+    if (text) void sendMessage(text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function sendMessage(overrideText?: string) {
     const text = (overrideText ?? input).trim();
@@ -281,6 +386,11 @@ export default function ChatWidget({
   // this, {open && <panel/>} would unmount instantly and there'd be nothing
   // left on screen for a close animation to play against.
   function closeChat() {
+    if (isPanel) {
+      // The host owns the iframe's visibility - ask it to hide the panel.
+      window.parent.postMessage({ source: "clinic-chat-widget", type: "close" }, "*");
+      return;
+    }
     setClosing(true);
     setTimeout(() => {
       setOpen(false);
@@ -289,20 +399,33 @@ export default function ChatWidget({
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 font-sans">
+    <div
+      className={
+        isPanel
+          ? "h-dvh w-full font-sans"
+          : "fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 font-sans"
+      }
+      style={accent ? ({ "--chat-accent": accent } as React.CSSProperties) : undefined}
+    >
       {open && (
         // Full-screen below the sm breakpoint (closed via the header X, not
         // a separate "mobile mode") - a floating 420x760 card above it,
         // same as before, just bigger.
         <div
-          className={`fixed inset-0 z-50 flex h-full w-full flex-col overflow-hidden border-0 bg-white text-neutral-900 shadow-none scheme-light sm:static sm:inset-auto sm:h-190 sm:max-h-[calc(100vh-2rem)] sm:w-105 sm:max-w-[calc(100vw-2rem)] sm:animate-none sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl ${
-            closing
-              ? "animate-[panel-exit_220ms_ease-in_forwards]"
-              : "animate-[panel-enter_220ms_ease-out]"
-          }`}
+          className={
+            isPanel
+              ? "flex h-full w-full flex-col overflow-hidden bg-white text-neutral-900 scheme-light"
+              : `fixed inset-0 z-50 flex h-full w-full flex-col overflow-hidden border-0 bg-white text-neutral-900 shadow-none scheme-light sm:static sm:inset-auto sm:h-190 sm:max-h-[calc(100vh-2rem)] sm:w-105 sm:max-w-[calc(100vw-2rem)] sm:animate-none sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl ${
+                  closing
+                    ? "animate-[panel-exit_220ms_ease-in_forwards]"
+                    : "animate-[panel-enter_220ms_ease-out]"
+                }`
+          }
         >
-          <div className="flex items-center justify-between bg-neutral-900 px-4 py-3 text-white">
-            <span className="font-medium">{clinicName} AI Assistant</span>
+          <div className="flex items-center justify-between bg-(--chat-accent,#171717) px-4 py-3 text-white">
+            <span className="font-medium">
+              {clinicName} {ui.assistant}
+            </span>
             {/* Fixed-size flex-centered boxes, not just padding around a
                 character - different glyphs (↺ vs ✕) have different font
                 metrics, so centering via text baseline left them visibly
@@ -311,8 +434,8 @@ export default function ChatWidget({
               {messages.length > 0 && (
                 <button
                   onClick={resetConversation}
-                  aria-label="Start over"
-                  title="Start over"
+                  aria-label={ui.startOver}
+                  title={ui.startOver}
                   className="flex h-8 w-8 items-center justify-center rounded text-xl leading-none text-white/80 hover:bg-white/10 hover:text-white"
                 >
                   ↺
@@ -320,7 +443,7 @@ export default function ChatWidget({
               )}
               <button
                 onClick={closeChat}
-                aria-label="Close chat"
+                aria-label={ui.close}
                 className="flex h-8 w-8 items-center justify-center rounded text-xl leading-none text-white/80 hover:bg-white/10 hover:text-white"
               >
                 ✕
@@ -348,7 +471,7 @@ export default function ChatWidget({
                   needs that much space, so without w-full it just shrinks
                   to fit instead of matching their width. */}
               <div className="w-full max-w-[85%] rounded-2xl bg-neutral-100 p-3 text-sm text-neutral-900">
-                <div className="px-2 py-2 font-medium">Hi! How can we help?</div>
+                <div className="px-2 py-2 font-medium">{ui.greeting}</div>
                 {/* Each reply is its own white card inside the grey bubble,
                     not a row separated by a divider line - color contrast
                     against the bubble reads as "button" on its own,
@@ -382,7 +505,7 @@ export default function ChatWidget({
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-left text-sm ${
                     m.role === "user"
-                      ? "whitespace-pre-wrap bg-neutral-900 text-white"
+                      ? "whitespace-pre-wrap bg-(--chat-accent,#171717) text-white"
                       : m.escalate
                         ? "border border-red-300 bg-red-50 text-red-900"
                         : "bg-neutral-100 text-neutral-900"
@@ -430,7 +553,7 @@ export default function ChatWidget({
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                placeholder="Type in English, 한국어, or 中文..."
+                placeholder={ui.placeholder}
                 // 16px (text-base) is the iOS Safari/WebKit threshold below
                 // which focusing an input auto-zooms the page - stay at that
                 // on narrow (phone) viewports, but match the rest of the UI's
@@ -440,8 +563,8 @@ export default function ChatWidget({
               <button
                 onClick={() => sendMessage()}
                 disabled={loading || !input.trim()}
-                aria-label="Send message"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white disabled:opacity-40"
+                aria-label={ui.send}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-(--chat-accent,#171717) text-white disabled:opacity-40"
               >
                 <span aria-hidden className="text-base leading-none">↑</span>
               </button>
@@ -450,6 +573,7 @@ export default function ChatWidget({
         </div>
       )}
 
+      {!isPanel && (
       <button
         onClick={() => {
           if (open) {
@@ -467,6 +591,7 @@ export default function ChatWidget({
       >
         {open ? "✕" : "💬"}
       </button>
+      )}
     </div>
   );
 }

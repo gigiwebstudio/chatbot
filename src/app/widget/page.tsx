@@ -22,6 +22,19 @@ function WidgetPageInner() {
   const clinicId = searchParams.get("clinicId");
   const clinicName = searchParams.get("clinicName") ?? undefined;
   const vertical = searchParams.get("vertical") ?? undefined;
+  // Panel mode (host-provided launcher) - see ChatWidget's `mode` prop.
+  const mode = searchParams.get("mode") === "panel" ? "panel" : "bubble";
+  const langParam = searchParams.get("lang");
+  const lang = langParam === "zh" || langParam === "ko" ? langParam : "en";
+  const intent = searchParams.get("intent") ?? undefined;
+  // Only accept a plain hex colour - this value ends up in a style attribute.
+  const accentParam = searchParams.get("accent");
+  const accent =
+    accentParam && /^#?[0-9a-f]{6}$/i.test(accentParam)
+      ? accentParam.startsWith("#")
+        ? accentParam
+        : `#${accentParam}`
+      : undefined;
 
   if (!clinicId) {
     return (
@@ -31,7 +44,17 @@ function WidgetPageInner() {
     );
   }
 
-  return <ChatWidget clinicId={clinicId} clinicName={clinicName} vertical={vertical} />;
+  return (
+    <ChatWidget
+      clinicId={clinicId}
+      clinicName={clinicName}
+      vertical={vertical}
+      mode={mode}
+      lang={lang}
+      intent={intent}
+      accent={accent}
+    />
+  );
 }
 
 export default function WidgetPage() {
