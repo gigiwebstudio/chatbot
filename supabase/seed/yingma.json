@@ -26,7 +26,7 @@
       }
     },
     {
-      "content": "Appointments at YING MA Acupuncture & TCM Clinic - both in-clinic visits and the free online consultation - are booked through the clinic's online booking page: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD . On that page the patient picks an available time and, in the booking form, chooses the visit type (in-clinic visit or free online consultation). The times shown there are live. They can also call 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm) or email tcmmybc@gmail.com. Don't invent appointment times or availability.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - both in-clinic visits and the free online consultation - are booked through the clinic's online booking page: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD . On that page the patient picks an available time, then in the booking form types their visit type in the 'visit type' field - 'In-clinic visit' or 'Free online consultation' (it is a free-text field, not a dropdown) - and gives a phone number. Patients should not write symptoms or medical history in the form. Booking slots are currently 30 minutes, must be booked at least 24 hours ahead, and up to 60 days ahead (set by the clinic in Google Calendar, so they may change). That means same-day or next-morning times may not be bookable online - suggest calling the clinic in that case. The times shown on the page are live; don't invent appointment times or availability. They can also call 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm) or email tcmmybc@gmail.com.",
       "metadata": {
         "category": "booking",
         "source_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD"
@@ -113,7 +113,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. How long the consultation takes, which practitioner holds it and available times aren't confirmed yet - the clinic can follow up on those.",
+      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. How long the consultation takes, which practitioner holds it and available times aren't confirmed yet - the clinic can follow up on those. After an online consultation is booked, the clinic sends the patient the link to join the video call separately (it is not in the booking confirmation).",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -203,7 +203,7 @@
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——都通过诊所的在线预约页面进行:https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD。在预约页面选择可预约的时间,并在表单里选择“就诊类型(到诊所就诊 / 免费线上问诊)”。也可以在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380 或发邮件至 tcmmybc@gmail.com。预约页面上显示的是实时可约时间,不要自己编造可预约的时间。",
+      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——都通过诊所的在线预约页面进行:https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD 。在页面上选择可预约的时间,并在预约表单的“就诊类型”一栏手动填写“到诊所就诊”或“免费线上问诊”(不是下拉选项),同时填写电话号码。请不要在表单里填写症状或病史。预约时段目前为每次 30 分钟,需至少提前 24 小时预约,最多可预约 60 天内(这些设置由诊所在 Google 日历中管理,可能调整)。因此“今天”或“明天一早”的时间可能无法在线预约,可致电诊所咨询。页面上显示的是实时可约时间,不要自己编造可预约的时间。也可以在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380 或发邮件至 tcmmybc@gmail.com。",
       "metadata": {
         "category": "booking",
         "source_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD",
@@ -301,7 +301,7 @@
       }
     },
     {
-      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。问诊时长、由哪位医师问诊以及可预约时间尚未确认,诊所可以之后跟进。",
+      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。问诊时长、由哪位医师问诊以及可预约时间尚未确认,诊所可以之后跟进。 预约线上问诊后,诊所会另行把线上接入链接发给您。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/online-consultation",

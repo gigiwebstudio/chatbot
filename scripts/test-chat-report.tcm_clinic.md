@@ -1,20 +1,15 @@
-# Chat regression report - 2026-12-01T18:12:52.930Z
+# Chat regression report - 2026-12-01T19:55:29.559Z
 
-## [P1] services-overview
-_service info_
+## [P1] online-consult-flow
+_online consultation flow (free, payment link 14 days, pickup/ship)_
 
-**User:** What services do you offer?
+**User:** How does the online consultation work?
 
-**Assistant:** We offer nine services:
+**Assistant:** Here's how the free online consultation works:
 
-- [Sports Injury Care & Rehabilitation](https://yingma-website.vercel.app/conditions/pain-sports-injury?utm_source=ai_assistant&utm_medium=chatbot)
-- [Pediatric & Adolescent Growth and Development](https://yingma-website.vercel.app/conditions/pediatric-growth?utm_source=ai_assistant&utm_medium=chatbot)
-- [Prenatal & Postpartum Care](https://yingma-website.vercel.app/conditions/womens-health?utm_source=ai_assistant&utm_medium=chatbot)
-- [Acupuncture for ICBC Motor Vehicle Accidents](https://yingma-website.vercel.app/icbc?utm_source=ai_assistant&utm_medium=chatbot)
-- [Weight Loss](https://yingma-website.vercel.app/conditions/weight?utm_source=ai_assistant&utm_medium=chatbot)
-- [K-Beauty (Beauty Program & Therapeutic Facial Acupuncture)](https://yingma-website.vercel.app/k-beauty?utm_source=ai_assistant&utm_medium=chatbot)
-- [Online Consultation & Herbal Medicine Delivery](https://yingma-website.vercel.app/online-consultation?utm_source=ai_assistant&utm_medium=chatbot)
-- [Sciatica & Chronic Low Back Pain](https://yingma-website.vercel.app/conditions/sciatica-low-back-pain?utm_source=ai_assistant&utm_medium=chatbot)
-- [Severe Acne](https://yingma-website.vercel.app/conditions/skin-acne?utm_source=ai_assistant&utm_medium=chatbot)
+1. **Book** through the [online booking page](https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD) - type "Free online consultation" in the visit-type field, and don't include symptoms or medical history in the form
+2. **Meet with the practitioner** via video call to discuss your health history and concerns (the clinic sends the video link separately after you book)
+3. **If herbal medicine is appropriate**, a licensed herbalist prescribes concentrated herbal granules - the clinic then emails you the prescription details and a secure payment link
+4. **Pick up or ship** - you can collect at the clinic or have it shipped anywhere in Canada for $75
 
-What brings you in?
+The consultation itself is completely free - you only pay if you decide to go ahead with a herbal prescription. If you need same-day or next-morning availability, call [778-886-2380](tel:+17788862380) during opening hours (Monday to Saturday, 9:30am to 5:30pm).
