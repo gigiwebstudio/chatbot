@@ -18,7 +18,10 @@ const HERB_OR_DIAGNOSIS_PATTERNS: RegExp[] = [
   /\b(which|what|any)\s+(chinese\s+|herbal\s+)?(herbs?|herbal\s+(medicine|formulas?|remed\w*|granules?)|formulas?|granules?|supplements?)\b.{0,40}\b(should|can|could|would|do|does|for|good|best|help|take|use)\b/i,
   /\b(recommend|suggest|prescribe|give me)\b.{0,30}\b(herbs?|herbal|formulas?|granules?|supplements?)\b/i,
   /\b(dose|dosage)\b/i,
-  /\bhow (much|many).{0,25}\b(herbs?|granules?|pills?)\b/i,
+  // Only the "how much should I take" reading - "how much is shipping for
+  // herbs" is a price question the KB can answer.
+  /\bhow (much|many)\b.{0,25}\b(herbs?|granules?|pills?|capsules?)\b.{0,20}\b(should|do i|can i|to take|a day|per day|daily)\b/i,
+  /\bhow (much|many)\b.{0,12}\b(should|do) i (take|use|drink)\b/i,
   /\bdiagnos(e|is|ed)\b/i,
   /\bwhat('s| is) wrong with me\b/i,
   // Chinese (Simplified & Traditional)

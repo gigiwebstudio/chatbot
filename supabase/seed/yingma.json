@@ -32,7 +32,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic's nine services are: Sports Injury Care & Rehabilitation; Pediatric & Adolescent Growth and Development; Prenatal & Postpartum Care; Acupuncture for ICBC Motor Vehicle Accidents; Weight Loss; Beauty Program & Therapeutic Facial Acupuncture (K-Beauty); Online Consultation & Herbal Medicine Delivery; Sciatica & Chronic Low Back Pain; and Severe Acne.",
+      "content": "YING MA Acupuncture & TCM Clinic's nine services are: Sports Injury Care & Rehabilitation ({{SITE_URL}}/conditions/pain-sports-injury); Pediatric & Adolescent Growth and Development ({{SITE_URL}}/conditions/pediatric-growth); Prenatal & Postpartum Care ({{SITE_URL}}/conditions/womens-health); Acupuncture for ICBC Motor Vehicle Accidents ({{SITE_URL}}/icbc); Weight Loss ({{SITE_URL}}/conditions/weight); Beauty Program & Therapeutic Facial Acupuncture, called K-Beauty ({{SITE_URL}}/k-beauty); Online Consultation & Herbal Medicine Delivery ({{SITE_URL}}/online-consultation); Sciatica & Chronic Low Back Pain ({{SITE_URL}}/conditions/sciatica-low-back-pain); and Severe Acne ({{SITE_URL}}/conditions/skin-acne). When listing services, link each name to its URL here.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/pain-sports-injury",
