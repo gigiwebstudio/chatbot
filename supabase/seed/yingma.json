@@ -7,7 +7,8 @@
     "address": "16670 21A Ave, Surrey, BC V3Z 9X9",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=16670+21A+Ave+Surrey+BC+V3Z+9X9",
     "vertical": "tcm_clinic",
-    "site_url": "https://yingma-website.vercel.app"
+    "site_url": "https://yingma-website.vercel.app",
+    "booking_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD"
   },
   "documents": [
     {
@@ -25,10 +26,10 @@
       }
     },
     {
-      "content": "To book an appointment with YING MA Acupuncture & TCM Clinic - either a visit at the clinic or a free online consultation - call 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm) or email tcmmybc@gmail.com. Online booking through this assistant is not set up yet, so there is no booking link to share. Do not invent appointment times or availability.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - both in-clinic visits and the free online consultation - are booked through the clinic's online booking page: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD . On that page the patient picks an available time and, in the booking form, chooses the visit type (in-clinic visit or free online consultation). The times shown there are live. They can also call 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm) or email tcmmybc@gmail.com. Don't invent appointment times or availability.",
       "metadata": {
         "category": "booking",
-        "source_url": "{{SITE_URL}}/contact"
+        "source_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD"
       }
     },
     {
@@ -202,10 +203,10 @@
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——请在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380,或发邮件至 tcmmybc@gmail.com。通过本助手在线预约的功能尚未开通,因此没有预约链接可提供。不要编造可预约的时间。",
+      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——都通过诊所的在线预约页面进行:https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD。在预约页面选择可预约的时间,并在表单里选择“就诊类型(到诊所就诊 / 免费线上问诊)”。也可以在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380 或发邮件至 tcmmybc@gmail.com。预约页面上显示的是实时可约时间,不要自己编造可预约的时间。",
       "metadata": {
         "category": "booking",
-        "source_url": "{{SITE_URL}}/zh/contact",
+        "source_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD",
         "lang": "zh"
       }
     },
