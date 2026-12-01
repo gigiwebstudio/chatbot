@@ -116,7 +116,12 @@ export async function getClinicLinkables(
   };
 }
 
-export type EventType = "widget_opened" | "quick_reply_click" | "outbound_link_click";
+export type EventType =
+  | "widget_opened"
+  | "quick_reply_click"
+  | "outbound_link_click"
+  // Anonymous count only (service id in event_data) - never patient details.
+  | "booking_created";
 
 // Best-effort usage tracking (see events table in schema.sql) - never throws,
 // since a tracking failure should never break the actual chat experience.

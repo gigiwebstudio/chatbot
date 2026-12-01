@@ -8,7 +8,147 @@
     "maps_url": "https://www.google.com/maps/search/?api=1&query=16670+21A+Ave+Surrey+BC+V3Z+9X9",
     "vertical": "tcm_clinic",
     "site_url": "https://yingma-website.vercel.app",
-    "booking_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD"
+    "booking_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD",
+    "config": {
+      "booking": {
+        "provider": "google_calendar",
+        "clinicName": "YING MA Acupuncture & TCM Clinic",
+        "timezone": "America/Vancouver",
+        "hours": {
+          "mon": [
+            "09:30",
+            "17:30"
+          ],
+          "tue": [
+            "09:30",
+            "17:30"
+          ],
+          "wed": [
+            "09:30",
+            "17:30"
+          ],
+          "thu": [
+            "09:30",
+            "17:30"
+          ],
+          "fri": [
+            "09:30",
+            "17:30"
+          ],
+          "sat": [
+            "09:30",
+            "17:30"
+          ]
+        },
+        "slotStepMinutes": 30,
+        "bufferMinutes": 10,
+        "leadHours": 24,
+        "maxDaysAhead": 60,
+        "location": "16670 21A Ave, Surrey, BC V3Z 9X9",
+        "services": [
+          {
+            "id": "online-consultation",
+            "kind": "online",
+            "minutes": 30,
+            "label": {
+              "en": "Free online consultation (video)",
+              "zh": "免费线上问诊(视频)",
+              "ko": "무료 온라인 상담(화상)"
+            }
+          },
+          {
+            "id": "visit-general",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "General visit / not sure yet",
+              "zh": "普通就诊 / 还不确定",
+              "ko": "일반 진료 / 아직 모르겠어요"
+            }
+          },
+          {
+            "id": "visit-sports-injury",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "Sports injury care & rehabilitation",
+              "zh": "运动损伤护理与康复",
+              "ko": "스포츠 손상 케어"
+            }
+          },
+          {
+            "id": "visit-icbc",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "ICBC motor vehicle accident acupuncture",
+              "zh": "ICBC 车祸伤针灸治疗",
+              "ko": "ICBC 교통사고 침 치료"
+            }
+          },
+          {
+            "id": "visit-sciatica",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "Sciatica & chronic low back pain",
+              "zh": "坐骨神经痛与慢性腰痛",
+              "ko": "좌골신경통·만성 요통"
+            }
+          },
+          {
+            "id": "visit-pediatric",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "Pediatric & adolescent care",
+              "zh": "儿童及青少年调理",
+              "ko": "소아·청소년 케어"
+            }
+          },
+          {
+            "id": "visit-prenatal-postpartum",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "Prenatal & postpartum care",
+              "zh": "产前与产后调理",
+              "ko": "산전·산후 케어"
+            }
+          },
+          {
+            "id": "visit-weight",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "Weight loss / K-Slim",
+              "zh": "体重管理 / K-Slim",
+              "ko": "체중 관리 / K-Slim"
+            }
+          },
+          {
+            "id": "visit-k-beauty",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "K-Beauty facial acupuncture",
+              "zh": "K-Beauty 面部针灸",
+              "ko": "K-Beauty 안면 침"
+            }
+          },
+          {
+            "id": "visit-acne",
+            "kind": "visit",
+            "minutes": 60,
+            "label": {
+              "en": "Severe acne",
+              "zh": "严重痤疮",
+              "ko": "심한 여드름"
+            }
+          }
+        ]
+      }
+    }
   },
   "documents": [
     {

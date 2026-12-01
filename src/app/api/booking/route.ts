@@ -1,0 +1,115 @@
+import { createHash, randomUUID } from "crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { localize, type Lang } from "@/lib/booking/config";
+import { clientKey, UUID_RE, verifyTurnstile, withinRateLimit } from "@/lib/booking/guards";
+import { createEvent, GoogleAuthError } from "@/lib/booking/google";
+import { loadBookingContext, loadBusy } from "@/lib/booking/service";
+import { computeSlots } from "@/lib/booking/slots";
+import { insertEvent } from "@/lib/supabase";
+
+export const runtime = "nodejs";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^[0-9+()\-.\s]{7,25}$/;
+
+function bad(error: string, status = 400) {
+  return NextResponse.json({ error }, { status });
+}
+
+// Creates the booking as an event on the clinic's own Google Calendar, with
+// the patient as attendee (Google emails them the invite; online
+// consultations get a Google Meet link). The patient's name/phone/email go
+// ONLY into that calendar event - they are never written to our database or
+// logs (PIPA-BC; see CLAUDE.md). The only thing we record is an anonymous
+// "booking_created" event with the service id.
+export async function POST(req: NextRequest) {
+  let b: Record<string, unknown>;
+  try {
+    b = await req.json();
+  } catch {
+    return bad("Invalid JSON body");
+  }
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+  // Honeypot: a real person never fills the hidden "website" field. Answer
+  // like a success so the bot learns nothing.
+  if (str(b.website, 200)) return NextResponse.json({ ok: true });
+
+  const clinicId = str(b.clinicId, 36);
+  const serviceId = str(b.serviceId, 80);
+  const name = str(b.name, 100);
+  const phone = str(b.phone, 25);
+  const email = str(b.email, 200);
+  const note = str(b.note, 500);
+  const lang: Lang = b.lang === "zh" || b.lang === "ko" ? b.lang : "en";
+  const start = new Date(str(b.start, 40));
+
+  if (!UUID_RE.test(clinicId) || !serviceId || Number.isNaN(start.getTime())) return bad("Invalid request");
+  if (!name) return bad("Please enter your name.");
+  if (!PHONE_RE.test(phone)) return bad("Please enter a valid phone number.");
+  if (!EMAIL_RE.test(email)) return bad("Please enter a valid email address.");
+
+  const key = clientKey(req);
+  if (!(await withinRateLimit("book", key, 5, 3600))) {
+    return bad("Too many booking attempts. Please try again later or call the clinic.", 429);
+  }
+  if (!(await verifyTurnstile(b.turnstileToken, req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null))) {
+    return bad("Verification failed. Please refresh and try again.", 403);
+  }
+
+  try {
+    const ctx = await loadBookingContext(clinicId);
+    if (!ctx) return bad("Booking is not available right now. Please call the clinic.", 503);
+    const service = ctx.cfg.services.find((s) => s.id === serviceId);
+    if (!service) return bad("Unknown service");
+
+    // Re-check against FRESH busy data: the slot must still be one we'd offer
+    // (inside opening hours, past the lead time, not overlapping anything
+    // booked since the patient loaded the list).
+    const busy = await loadBusy(ctx);
+    const offered = computeSlots(ctx.cfg, service, busy).some((d) => d.slots.includes(start.toISOString()));
+    if (!offered) return bad("That time was just taken. Please pick another.", 409);
+
+    const end = new Date(start.getTime() + service.minutes * 60_000);
+    const label = localize(service.label, "en");
+    const clinicName = ctx.cfg.clinicName ?? "Clinic";
+    const result = await createEvent(ctx.accessToken, ctx.conn.calendarId, {
+      // Deterministic id (hex is valid) -> a double-click/retry of the SAME
+      // booking returns 409 from Google instead of creating a second event.
+      id: createHash("sha256").update(`${clinicId}|${start.toISOString()}|${email.toLowerCase()}`).digest("hex").slice(0, 40),
+      summary: `${label} - ${name}`,
+      description: [
+        `Visit type: ${label} (${service.minutes} min)`,
+        `Patient: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        note ? `Note: ${note}` : "",
+        "",
+        `Booked through the ${clinicName} website chat assistant.`,
+      ]
+        .filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""))
+        .join("\n"),
+      location: service.kind === "visit" ? ctx.cfg.location : undefined,
+      start,
+      end,
+      timeZone: ctx.cfg.timezone,
+      attendeeEmail: email,
+      attendeeName: name,
+      withMeet: service.kind === "online",
+    });
+
+    void insertEvent(clinicId, UUID_RE.test(str(b.sessionId, 36)) ? str(b.sessionId, 36) : randomUUID(), "booking_created", {
+      service: service.id,
+    });
+
+    return NextResponse.json({
+      ok: true,
+      duplicate: result.duplicate === true,
+      start: start.toISOString(),
+      service: { id: service.id, kind: service.kind, label: localize(service.label, lang), minutes: service.minutes },
+    });
+  } catch (err) {
+    console.error("Booking failed:", err instanceof GoogleAuthError ? "google access revoked" : err);
+    return bad("We couldn't complete the booking. Please call the clinic.", 503);
+  }
+}

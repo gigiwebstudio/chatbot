@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
+import BookingPanel, { type BookingInfo } from "./BookingPanel";
 
 interface ChatWidgetProps {
   clinicId: string;
@@ -33,6 +34,9 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   escalate?: boolean;
+  // Set by /api/chat when the patient wants to book and this clinic uses
+  // in-chat (Google Calendar) booking - renders a "Book now" button.
+  action?: "book";
 }
 
 // Matches the panel-exit animation's duration in globals.css - how long
@@ -75,7 +79,7 @@ const QUICK_REPLIES_BY_VERTICAL: Record<string, { label: string; message: string
 
 const UI_STRINGS: Record<
   Lang,
-  { assistant: string; greeting: string; placeholder: string; startOver: string; close: string; send: string }
+  { assistant: string; greeting: string; placeholder: string; startOver: string; close: string; send: string; book: string }
 > = {
   en: {
     assistant: "AI Assistant",
@@ -84,6 +88,7 @@ const UI_STRINGS: Record<
     startOver: "Start over",
     close: "Close chat",
     send: "Send message",
+    book: "📅  Book now",
   },
   zh: {
     assistant: "AI 助手",
@@ -92,6 +97,7 @@ const UI_STRINGS: Record<
     startOver: "重新开始",
     close: "关闭",
     send: "发送",
+    book: "📅  立即预约",
   },
   ko: {
     assistant: "AI 어시스턴트",
@@ -100,6 +106,7 @@ const UI_STRINGS: Record<
     startOver: "처음부터",
     close: "닫기",
     send: "보내기",
+    book: "📅  예약하기",
   },
 };
 
@@ -193,6 +200,11 @@ export default function ChatWidget({
   // iframe is visible.
   const [open, setOpen] = useState(isPanel);
   const autoStartedRef = useRef(false);
+  // In-chat booking (tenants with booking.provider = "google_calendar"):
+  // availability/services are fetched lazily the first time it's needed.
+  const [bookingInfo, setBookingInfo] = useState<BookingInfo | null>(null);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [bookingKind, setBookingKind] = useState<"online" | "visit" | undefined>();
   // True only during the close animation - the panel stays mounted (and
   // `open` stays true) for its duration, then closeChat() flips `open` to
   // actually unmount it once the exit animation has had time to finish.
@@ -308,14 +320,41 @@ export default function ChatWidget({
     );
   }, [open, isPanel]);
 
+  // Returns false when in-chat booking isn't available for this clinic (not
+  // configured, or the clinic hasn't connected its calendar yet) so callers
+  // can fall back to the normal chat answer.
+  async function openBooking(kind?: "online" | "visit"): Promise<boolean> {
+    let info = bookingInfo;
+    if (!info) {
+      try {
+        const res = await fetch(`/api/booking/config?clinicId=${clinicId}`);
+        const data = await res.json();
+        if (!data.enabled) return false;
+        info = data as BookingInfo;
+        setBookingInfo(info);
+      } catch {
+        return false;
+      }
+    }
+    setBookingKind(kind);
+    setBookingOpen(true);
+    return true;
+  }
+
   // Panel mode: count the open as a widget_opened event and, if the host
-  // passed an intent, kick off that flow once.
+  // passed an intent, kick off that flow once - straight into the booking
+  // form when in-chat booking is available, else as an opening chat message.
   useEffect(() => {
     if (!isPanel || autoStartedRef.current) return;
     autoStartedRef.current = true;
     trackEvent("widget_opened");
     const text = intent ? INTENT_MESSAGES[intent]?.[lang] : undefined;
-    if (text) void sendMessage(text);
+    if (!text) return;
+    const kind = intent === "online-consultation" ? "online" : "visit";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time mount kickoff (fetches, then sets state)
+    void openBooking(kind).then((ok) => {
+      if (!ok) void sendMessage(text);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -347,7 +386,7 @@ export default function ChatWidget({
 
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: data.reply, escalate: data.escalate },
+        { role: "assistant", content: data.reply, escalate: data.escalate, action: data.action },
       ]);
       playNotificationSound();
     } catch (err) {
@@ -451,6 +490,20 @@ export default function ChatWidget({
             </div>
           </div>
 
+          {bookingOpen && bookingInfo ? (
+            <BookingPanel
+              clinicId={clinicId}
+              info={bookingInfo}
+              lang={lang}
+              initialKind={bookingKind}
+              sessionId={getSessionId()}
+              onBack={() => setBookingOpen(false)}
+              onDone={(summary) =>
+                setMessages((prev) => [...prev, { role: "assistant", content: summary }])
+              }
+            />
+          ) : (
+          <>
           <div
             ref={scrollRef}
             onClick={handleMessageAreaClick}
@@ -521,6 +574,14 @@ export default function ChatWidget({
                   ) : (
                     m.content
                   )}
+                  {m.action === "book" && (
+                    <button
+                      onClick={() => void openBooking()}
+                      className="mt-2 w-full rounded-xl bg-(--chat-accent,#171717) px-4 py-2.5 text-sm font-medium text-white"
+                    >
+                      {ui.book}
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -570,6 +631,8 @@ export default function ChatWidget({
               </button>
             </div>
           </div>
+          </>
+          )}
         </div>
       )}
 

@@ -1,0 +1,472 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+// In-chat booking flow for tenants with booking.provider = "google_calendar":
+// service -> day -> time -> contact details -> done. Patient details are sent
+// only to /api/booking (which puts them on the clinic's calendar event) and
+// are never kept in chat history or analytics.
+
+type Lang = "en" | "zh" | "ko";
+
+export interface BookingServiceInfo {
+  id: string;
+  kind: "online" | "visit";
+  label: { en: string; zh?: string; ko?: string };
+  minutes: number;
+}
+
+export interface BookingInfo {
+  timezone: string;
+  turnstileSiteKey: string | null;
+  services: BookingServiceInfo[];
+}
+
+interface Props {
+  clinicId: string;
+  info: BookingInfo;
+  lang: Lang;
+  initialKind?: "online" | "visit";
+  sessionId: string;
+  onBack: () => void;
+  onDone: (summary: string) => void;
+  phone?: string | null;
+}
+
+const T: Record<Lang, Record<string, string>> = {
+  en: {
+    back: "Back",
+    chooseKind: "What would you like to book?",
+    online: "Free online consultation",
+    onlineSub: "Video call",
+    visit: "Visit at the clinic",
+    visitSub: "In person",
+    chooseService: "What is the visit for?",
+    chooseTime: "Pick a day and time",
+    loading: "Checking availability…",
+    noSlots: "No times are available online right now. Please call the clinic.",
+    times: "Times shown in clinic time",
+    details: "Your details",
+    name: "Full name",
+    phone: "Phone number",
+    email: "Email",
+    note: "Note for the clinic (optional)",
+    privacy:
+      "Your details go only to the clinic's calendar. Please don't write symptoms or medical history here.",
+    confirm: "Confirm booking",
+    saving: "Booking…",
+    taken: "That time was just taken - please pick another.",
+    failed: "We couldn't complete the booking. Please call the clinic.",
+    invalid: "Please fill in your name, a valid phone number and email.",
+    doneTitle: "You're booked!",
+    doneBody: "A calendar invitation was sent to your email.",
+    doneOnline: "Your video call link is in that invitation.",
+    close: "Back to chat",
+    minutes: "min",
+  },
+  zh: {
+    back: "返回",
+    chooseKind: "请问想预约什么?",
+    online: "免费线上问诊",
+    onlineSub: "视频问诊",
+    visit: "到诊所就诊",
+    visitSub: "现场就诊",
+    chooseService: "请问就诊项目是?",
+    chooseTime: "请选择日期和时间",
+    loading: "正在查询可预约时间…",
+    noSlots: "目前没有可在线预约的时间,请致电诊所。",
+    times: "时间为诊所当地时间",
+    details: "您的信息",
+    name: "姓名",
+    phone: "电话",
+    email: "电子邮件",
+    note: "给诊所的备注(选填)",
+    privacy: "您的信息只会进入诊所的日历。请不要在此填写症状或病史。",
+    confirm: "确认预约",
+    saving: "预约中…",
+    taken: "该时间刚刚被预约,请选择其他时间。",
+    failed: "预约未能完成,请致电诊所。",
+    invalid: "请填写姓名、有效的电话和电子邮件。",
+    doneTitle: "预约成功!",
+    doneBody: "日历邀请已发送到您的邮箱。",
+    doneOnline: "视频问诊链接在该邀请中。",
+    close: "返回聊天",
+    minutes: "分钟",
+  },
+  ko: {
+    back: "뒤로",
+    chooseKind: "무엇을 예약하시겠어요?",
+    online: "무료 온라인 상담",
+    onlineSub: "화상 상담",
+    visit: "클리닉 방문",
+    visitSub: "직접 방문",
+    chooseService: "어떤 진료로 방문하시나요?",
+    chooseTime: "날짜와 시간을 선택하세요",
+    loading: "예약 가능 시간을 확인하는 중…",
+    noSlots: "지금은 온라인으로 예약 가능한 시간이 없습니다. 클리닉에 전화해 주세요.",
+    times: "클리닉 현지 시간 기준",
+    details: "예약자 정보",
+    name: "이름",
+    phone: "전화번호",
+    email: "이메일",
+    note: "클리닉에 전할 메모 (선택)",
+    privacy: "입력하신 정보는 클리닉 캘린더에만 전달됩니다. 증상이나 병력은 적지 말아 주세요.",
+    confirm: "예약 확정",
+    saving: "예약 중…",
+    taken: "방금 다른 예약이 잡혔어요. 다른 시간을 선택해 주세요.",
+    failed: "예약을 완료하지 못했습니다. 클리닉에 전화해 주세요.",
+    invalid: "이름, 올바른 전화번호와 이메일을 입력해 주세요.",
+    doneTitle: "예약되었습니다!",
+    doneBody: "캘린더 초대장이 이메일로 발송되었습니다.",
+    doneOnline: "화상 상담 링크는 초대장에 있습니다.",
+    close: "채팅으로 돌아가기",
+    minutes: "분",
+  },
+};
+
+const LOCALE: Record<Lang, string> = { en: "en-CA", zh: "zh-CN", ko: "ko-KR" };
+
+interface SlotDay {
+  date: string;
+  slots: string[];
+}
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+      remove: (id: string) => void;
+    };
+  }
+}
+
+function label(s: BookingServiceInfo, lang: Lang) {
+  return s.label[lang] ?? s.label.en;
+}
+
+export default function BookingPanel({
+  clinicId,
+  info,
+  lang,
+  initialKind,
+  sessionId,
+  onBack,
+  onDone,
+  phone,
+}: Props) {
+  const t = T[lang];
+  const hasOnline = info.services.some((s) => s.kind === "online");
+  const hasVisit = info.services.some((s) => s.kind === "visit");
+  const [kind, setKind] = useState<"online" | "visit" | null>(
+    initialKind && info.services.some((s) => s.kind === initialKind)
+      ? initialKind
+      : hasOnline && hasVisit
+        ? null
+        : hasOnline
+          ? "online"
+          : "visit"
+  );
+  const kindServices = info.services.filter((s) => s.kind === kind);
+  const [chosen, setChosen] = useState<BookingServiceInfo | null>(null);
+  const [days, setDays] = useState<SlotDay[] | null>(null);
+  const [day, setDay] = useState<string | null>(null);
+  const [start, setStart] = useState<string | null>(null);
+  const [form, setForm] = useState({ name: "", phone: "", email: "", note: "", website: "" });
+  const [token, setToken] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const tsRef = useRef<HTMLDivElement>(null);
+
+  // A kind with a single service skips the service-choice step.
+  const service = chosen ?? (kind && kindServices.length === 1 ? kindServices[0] : null);
+
+  // Bumped to force a fresh availability fetch (e.g. after "slot just taken").
+  const [reloadKey, setReloadKey] = useState(0);
+  const serviceId = service?.id;
+  useEffect(() => {
+    if (!serviceId) return;
+    let cancelled = false;
+    fetch(`/api/booking/slots?clinicId=${clinicId}&service=${encodeURIComponent(serviceId)}`)
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error();
+        if (cancelled) return;
+        setDays(data.days as SlotDay[]);
+        setDay((data.days as SlotDay[])[0]?.date ?? null);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setDays([]);
+        setError(t.failed);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [clinicId, serviceId, reloadKey, t.failed]);
+
+  // Cloudflare Turnstile (bot check) on the details step.
+  const needsDetails = !!start && !done;
+  useEffect(() => {
+    if (!needsDetails || !info.turnstileSiteKey || !tsRef.current) return;
+    let widgetId: string | undefined;
+    let cancelled = false;
+    function render() {
+      if (cancelled || !window.turnstile || !tsRef.current) return;
+      widgetId = window.turnstile.render(tsRef.current, {
+        sitekey: info.turnstileSiteKey,
+        callback: (tk: string) => setToken(tk),
+        "expired-callback": () => setToken(""),
+        language: lang === "zh" ? "zh-cn" : lang,
+      });
+    }
+    if (window.turnstile) render();
+    else {
+      const existing = document.getElementById("cf-turnstile-script");
+      const s = existing ?? document.createElement("script");
+      if (!existing) {
+        s.id = "cf-turnstile-script";
+        (s as HTMLScriptElement).src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        (s as HTMLScriptElement).async = true;
+        document.head.appendChild(s);
+      }
+      s.addEventListener("load", render);
+    }
+    return () => {
+      cancelled = true;
+      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+    };
+  }, [needsDetails, info.turnstileSiteKey, lang]);
+
+  function dayLabel(date: string) {
+    return new Intl.DateTimeFormat(LOCALE[lang], {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${date}T12:00:00Z`));
+  }
+  function timeLabel(iso: string) {
+    return new Intl.DateTimeFormat(LOCALE[lang], {
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: info.timezone,
+    }).format(new Date(iso));
+  }
+  function fullLabel(iso: string) {
+    return new Intl.DateTimeFormat(LOCALE[lang], {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: info.timezone,
+    }).format(new Date(iso));
+  }
+
+  function back() {
+    setError(null);
+    if (start) return setStart(null);
+    if (service) {
+      setDays(null);
+      setDay(null);
+      if (chosen) return setChosen(null); // back to the service list
+      if (hasOnline && hasVisit) return setKind(null);
+      return onBack();
+    }
+    if (kind && hasOnline && hasVisit) return setKind(null);
+    onBack();
+  }
+
+  async function submit() {
+    if (!service || !start) return;
+    const f = form;
+    if (!f.name.trim() || !/^[0-9+()\-.\s]{7,25}$/.test(f.phone.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) {
+      setError(t.invalid);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          clinicId,
+          serviceId: service.id,
+          start,
+          name: f.name,
+          phone: f.phone,
+          email: f.email,
+          note: f.note,
+          website: f.website,
+          lang,
+          sessionId,
+          turnstileToken: token,
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 409) {
+        setStart(null);
+        setError(t.taken);
+        setDays(null);
+        setReloadKey((k) => k + 1);
+        return;
+      }
+      if (!res.ok) throw new Error(data.error);
+      setDone(true);
+      // Summary goes into the chat as an assistant message - service + time
+      // only, never the patient's details.
+      onDone(`✅ ${t.doneTitle} ${label(service, lang)} · ${fullLabel(start)}`);
+    } catch {
+      setError(t.failed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const inputCls =
+    "w-full rounded-xl border border-black/10 bg-white px-3 py-2.5 text-base text-neutral-900 outline-none focus:border-neutral-400 sm:text-sm";
+  const btnCls =
+    "rounded-xl border border-black/10 bg-white px-4 py-3 text-left text-sm font-medium text-neutral-800 transition hover:border-black/20 hover:bg-neutral-50";
+
+  const header = (title: string) => (
+    <div className="mb-3 flex items-center gap-2">
+      {!done && (
+        <button onClick={back} className="rounded px-1 text-lg leading-none text-neutral-500 hover:text-neutral-900" aria-label={t.back}>
+          ←
+        </button>
+      )}
+      <h3 className="text-sm font-semibold text-neutral-900">{title}</h3>
+    </div>
+  );
+
+  return (
+    <div className="flex-1 overflow-y-auto px-4 py-3 text-neutral-900">
+      {done && start && service ? (
+        <div className="space-y-3 text-sm">
+          <h3 className="text-base font-semibold">✅ {t.doneTitle}</h3>
+          <p className="font-medium">{label(service, lang)}</p>
+          <p>{fullLabel(start)}</p>
+          <p className="text-neutral-600">
+            {t.doneBody} {service.kind === "online" && t.doneOnline}
+          </p>
+          <button onClick={onBack} className={btnCls + " w-full text-center"}>
+            {t.close}
+          </button>
+        </div>
+      ) : !kind ? (
+        <div>
+          {header(t.chooseKind)}
+          <div className="flex flex-col gap-2">
+            {hasOnline && (
+              <button className={btnCls} onClick={() => setKind("online")}>
+                💻 {t.online} <span className="font-normal text-neutral-500">· {t.onlineSub}</span>
+              </button>
+            )}
+            {hasVisit && (
+              <button className={btnCls} onClick={() => setKind("visit")}>
+                🏥 {t.visit} <span className="font-normal text-neutral-500">· {t.visitSub}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      ) : !service ? (
+        <div>
+          {header(t.chooseService)}
+          <div className="flex flex-col gap-2">
+            {kindServices.map((s) => (
+              <button key={s.id} className={btnCls} onClick={() => setChosen(s)}>
+                {label(s, lang)} <span className="font-normal text-neutral-500">· {s.minutes} {t.minutes}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : !start ? (
+        <div>
+          {header(`${t.chooseTime}`)}
+          <p className="mb-2 text-xs text-neutral-500">
+            {label(service, lang)} · {service.minutes} {t.minutes}
+          </p>
+          {error && <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+          {days === null ? (
+            <p className="text-sm text-neutral-500">{t.loading}</p>
+          ) : days.length === 0 ? (
+            <p className="text-sm text-neutral-600">
+              {t.noSlots}
+              {phone && (
+                <>
+                  {" "}
+                  <a className="underline" href={`tel:+1${phone.replace(/\D/g, "")}`}>
+                    {phone}
+                  </a>
+                </>
+              )}
+            </p>
+          ) : (
+            <>
+              <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
+                {days.map((d) => (
+                  <button
+                    key={d.date}
+                    onClick={() => setDay(d.date)}
+                    className={`shrink-0 rounded-xl border px-3 py-2 text-sm ${
+                      day === d.date ? "border-transparent bg-(--chat-accent,#171717) text-white" : "border-black/10 bg-white text-neutral-800"
+                    }`}
+                  >
+                    {dayLabel(d.date)}
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {days
+                  .find((d) => d.date === day)
+                  ?.slots.map((s) => (
+                    <button key={s} onClick={() => setStart(s)} className="rounded-lg border border-black/10 bg-white py-2 text-sm hover:border-black/30">
+                      {timeLabel(s)}
+                    </button>
+                  ))}
+              </div>
+              <p className="mt-2 text-xs text-neutral-500">{t.times}</p>
+            </>
+          )}
+        </div>
+      ) : (
+        <div>
+          {header(t.details)}
+          <p className="mb-3 rounded-lg bg-neutral-100 px-3 py-2 text-sm">
+            <strong>{label(service, lang)}</strong>
+            <br />
+            {fullLabel(start)}
+          </p>
+          <div className="space-y-2">
+            <input className={inputCls} placeholder={t.name} autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+            <input className={inputCls} placeholder={t.phone} autoComplete="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            <input className={inputCls} placeholder={t.email} autoComplete="email" inputMode="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+            <textarea className={inputCls} rows={2} maxLength={500} placeholder={t.note} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+            {/* Honeypot: invisible to people, tempting to bots. */}
+            <input
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="absolute -left-2499.75 h-0 w-0 opacity-0"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              name="website"
+            />
+          </div>
+          <p className="mt-2 text-xs text-neutral-500">{t.privacy}</p>
+          <div ref={tsRef} className="mt-2" />
+          {error && <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+          <button
+            onClick={submit}
+            disabled={busy || (!!info.turnstileSiteKey && !token)}
+            className="mt-3 w-full rounded-xl bg-(--chat-accent,#171717) px-4 py-3 text-sm font-medium text-white disabled:opacity-40"
+          >
+            {busy ? t.saving : t.confirm}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

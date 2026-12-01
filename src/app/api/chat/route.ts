@@ -11,6 +11,8 @@ import {
   type ServiceLink,
 } from "@/lib/supabase";
 import { detectLanguage, getSafetyPack } from "@/lib/safety";
+import { getBookingConfig } from "@/lib/booking/config";
+import { getConnection } from "@/lib/booking/google";
 
 export const runtime = "nodejs";
 
@@ -191,7 +193,41 @@ ICBC claim number or health details into this chat.`,
   },
 };
 
-function buildSystemPrompt(clinic: ClinicContact | null): string {
+// In-chat booking exists only for tenants with booking.provider =
+// "google_calendar" whose clinic has actually connected its calendar -
+// otherwise the model keeps using the knowledge base's booking info
+// (phone/email/link) exactly as before.
+async function isInChatBookingEnabled(clinicId: string): Promise<boolean> {
+  try {
+    const cfg = await getBookingConfig(clinicId);
+    if (!cfg || cfg.provider !== "google_calendar") return false;
+    return (await getConnection(clinicId)) !== null;
+  } catch {
+    return false;
+  }
+}
+
+const BOOK_TOKEN = "[[BOOK]]";
+// Deterministic backstop for the model forgetting the token: obvious
+// "I want to book" wording in the patient's message still shows the button.
+const BOOK_INTENT_RE = /\b(book|booking|appointment|reserve|schedule)\b|预约|預約|约诊|約診|挂号|掛號|예약/i;
+
+function buildBookingParagraph(v: VerticalPromptConfig): string {
+  return `
+
+IN-CHAT BOOKING (overrides any earlier instruction about booking links, booking pages or
+booking by phone/email): this chat has a built-in booking form - the ${v.clientNoun} picks a service
+and a time, enters their contact details, and the booking goes straight into the clinic's
+calendar. When the ${v.clientNoun} wants to book (or asks how to), reply in one or two short
+sentences saying they can book right here, and end the reply with the exact token ${BOOK_TOKEN}
+on its own line. Do NOT give an external booking link, and do NOT ask for their name, phone,
+email or preferred time in the chat - the form collects those. Use the token only when they
+actually want to book (not for hours, prices or general questions). For cancelling or changing
+an existing booking, point them to the clinic's phone/email (the invitation email also has the
+details).`;
+}
+
+function buildSystemPrompt(clinic: ClinicContact | null, inChatBooking = false): string {
   const clinicName = clinic?.name ?? "the clinic";
   const v = VERTICAL_PROMPTS[clinic?.vertical ?? "clinic"] ?? VERTICAL_PROMPTS.clinic;
   const phoneDigits = clinic?.phone?.replace(/\D/g, "");
@@ -329,7 +365,7 @@ plain unlinked text. Mention phone and email only as secondary options, for othe
 not as equal alternatives to the link. Then end your reply by asking what's going on so you can
 point them to the right person - e.g. "${v.closingQuestion}" Don't just mention that individual
 links exist without asking; asking means you can hand them the direct link as soon as they
-answer.${v.extraParagraph}`;
+answer.${v.extraParagraph}${inChatBooking ? buildBookingParagraph(v) : ""}`;
 }
 
 function isChatMessage(value: unknown): value is ChatMessage {
@@ -568,6 +604,7 @@ export async function POST(req: NextRequest) {
     // and generate means it adds ~0ms to the critical path instead of
     // blocking step 2 on a round-trip nothing downstream needs yet.
     const linkablesPromise = getClinicLinkables(clinicId);
+    const bookingEnabledPromise = isInChatBookingEnabled(clinicId);
 
     const queryEmbedding = await embeddingPromise;
 
@@ -587,6 +624,7 @@ export async function POST(req: NextRequest) {
 
     // 3. Ask Claude Haiku, grounded in the retrieved context
     const anthropic = getAnthropicClient();
+    const inChatBooking = await bookingEnabledPromise;
 
     const messages: Anthropic.MessageParam[] = [
       ...(history ?? []).map(
@@ -601,7 +639,7 @@ export async function POST(req: NextRequest) {
     const response = await anthropic.messages.create({
       model: CHAT_MODEL,
       max_tokens: 1024,
-      system: buildSystemPrompt(clinic),
+      system: buildSystemPrompt(clinic, inChatBooking),
       messages,
     });
 
@@ -615,10 +653,15 @@ export async function POST(req: NextRequest) {
     );
     // Backstop for banned outcome-claim wording (no-op for verticals whose
     // pack has no screenReply).
-    const reply = safetyPack.screenReply?.(fixedReply, clinic) ?? fixedReply;
+    const screened = safetyPack.screenReply?.(fixedReply, clinic) ?? fixedReply;
+    const hadToken = screened.includes(BOOK_TOKEN);
+    const reply = screened.replaceAll(BOOK_TOKEN, "").trim();
+    const action =
+      inChatBooking && (hadToken || BOOK_INTENT_RE.test(message)) ? ("book" as const) : undefined;
 
     return NextResponse.json({
       reply,
+      action,
       sources: matches.map((m) => ({
         id: m.id,
         similarity: m.similarity,

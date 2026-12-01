@@ -35,6 +35,9 @@ interface SeedFile {
     // changing it (e.g. a staging URL -> the clinic's own domain) is a
     // one-line edit + re-ingest.
     site_url?: string;
+    // Per-tenant settings stored in clinics.config (e.g. booking: see
+    // src/lib/booking/config.ts). Omit to leave the stored config untouched.
+    config?: Record<string, unknown>;
   };
   documents: SeedDocument[];
 }
@@ -68,6 +71,7 @@ async function main() {
         address: seed.clinic.address ?? null,
         maps_url: seed.clinic.maps_url ?? null,
         vertical: seed.clinic.vertical ?? "clinic",
+        ...(seed.clinic.config ? { config: seed.clinic.config } : {}),
       },
       { onConflict: "slug" }
     )
