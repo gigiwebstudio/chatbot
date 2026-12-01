@@ -30,6 +30,11 @@ interface SeedFile {
     // Which safety/prompt pack this clinic loads at runtime. Omit for the
     // default 'clinic' vertical (see supabase/schema.sql).
     vertical?: string;
+    // Base URL substituted for every "{{SITE_URL}}" in the documents'
+    // content/metadata, so a clinic's website domain lives in ONE place and
+    // changing it (e.g. a staging URL -> the clinic's own domain) is a
+    // one-line edit + re-ingest.
+    site_url?: string;
   };
   documents: SeedDocument[];
 }
@@ -42,6 +47,12 @@ async function main() {
   }
 
   const seed: SeedFile = JSON.parse(readFileSync(seedPath, "utf-8"));
+  if (seed.clinic.site_url) {
+    const base = seed.clinic.site_url.replace(/\/+$/, "");
+    seed.documents = JSON.parse(
+      JSON.stringify(seed.documents).replaceAll("{{SITE_URL}}", base)
+    );
+  }
   const supabase = getSupabaseClient();
 
   console.log(`Upserting clinic "${seed.clinic.slug}"...`);

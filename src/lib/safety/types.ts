@@ -26,4 +26,13 @@ export interface SafetyPack {
     clinic: ClinicContact | null,
     language: SupportedLanguage
   ): string;
+  // Optional second deterministic gate, for verticals with a hard "the bot
+  // must never answer this" category that isn't an emergency (e.g. TCM:
+  // herb/formula/dose/diagnosis requests). Runs after the escalation gate and
+  // before any LLM call; returns the canned reply, or null to continue.
+  detectOutOfScope?(message: string, clinic: ClinicContact | null): string | null;
+  // Optional post-check on the LLM's reply (e.g. banned outcome claims like
+  // "cure"/"guaranteed"). Returns a replacement reply, or null if the reply
+  // is fine.
+  screenReply?(reply: string, clinic: ClinicContact | null): string | null;
 }

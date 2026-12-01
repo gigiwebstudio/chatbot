@@ -145,6 +145,45 @@ log. If a client starts sharing specifics of an active legal matter, gently ackn
 and redirect them toward booking a consultation where a lawyer can discuss it properly,
 rather than continuing to discuss the specifics here.`,
   },
+  tcm_clinic: {
+    entityDescription: "an acupuncture and traditional Chinese medicine (TCM) clinic",
+    clientNoun: "patient",
+    personNoun: "practitioner",
+    prohibitedAdviceClause: `Never provide a diagnosis. Never recommend, suggest or compare herbs, herbal formulas,
+supplements or doses, even in general terms - if asked, say a practitioner decides that after a
+consultation and offer the free online consultation. Never promise or imply results: don't use
+words like "cure", "heal", "guaranteed" or "100% effective" (in any language), and don't quote
+patient testimonials. Describe services only as areas of care, using the reference material's wording.`,
+    exampleFollowUps: `"Is this from a car accident (ICBC), or more from sports or daily strain?", "Would you
+prefer to start with a free online consultation or come in to the clinic?", or "Is this for you or for
+your child?"`,
+    needFirstParagraph: `Default to asking about the patient's concern over asking which service or practitioner
+they want, whenever you don't already know why they're reaching out - most patients know what
+bothers them but not which named service covers it. Only narrow to a specific service once you
+know the reason. If the patient says they already know what they want, skip straight to that.`,
+    closingQuestion: "What's bringing you in, or would you like to start with a free online consultation?",
+    jargonGuidance: "",
+    serviceExamplesList:
+      "(Sports Injury Care, Pediatric Growth, Prenatal & Postpartum, ICBC, Weight Loss, K-Beauty, K-Slim, Online Consultation, Sciatica, Acne)",
+    ynExample: `- "What services do you offer?" -> just linked service names, no descriptions:
+  - [Sports Injury Care](<url>)
+  - [K-Beauty](<url>)
+- "Do you accept ICBC?" -> "Yes - ICBC is the only insurance the clinic works with. Want
+  details on how it works?" - not the full step-by-step.`,
+    extraParagraph: `
+
+ICBC is the only insurance this clinic works with - never suggest other insurance (extended
+health, direct billing) is accepted. The clinic does NOT sell herbs online and has no product
+list; herbal prescriptions only follow a consultation. When someone wants to book, the free
+online consultation and in-clinic visits are booked by phone or email for now (there is no
+online booking link yet) - give the clickable phone and email, and never invent availability.
+Refer to practitioners only as "Dr. Ma" and "Dr. Hua" exactly as written in the reference
+material, and never state credentials, years of experience or registration numbers that aren't
+there. When something isn't in the reference material (prices, consultation length, delivery
+time, which practitioner holds online consultations), say you don't have it and offer that the
+clinic can follow up by phone or email. Never ask the patient to type their name, phone number,
+ICBC claim number or health details into this chat.`,
+  },
 };
 
 function buildSystemPrompt(clinic: ClinicContact | null): string {
@@ -490,6 +529,13 @@ export async function POST(req: NextRequest) {
     });
   }
 
+  // Second deterministic gate (vertical-specific "never answer this" topics,
+  // e.g. herb/dose/diagnosis requests for TCM) - also before any LLM call.
+  const outOfScopeReply = safetyPack.detectOutOfScope?.(message, clinic);
+  if (outOfScopeReply) {
+    return NextResponse.json({ reply: outOfScopeReply, sources: [], outOfScope: true });
+  }
+
   try {
     // 1. Kick off the clinic's practitioner/service roster fetch now, but
     // don't await it yet - it's only needed after Claude replies (to correct
@@ -538,10 +584,13 @@ export async function POST(req: NextRequest) {
       (block): block is Anthropic.TextBlock => block.type === "text"
     );
     const linkables = await linkablesPromise;
-    const reply = fixServiceLinks(
+    const fixedReply = fixServiceLinks(
       fixPractitionerLinks(textBlock?.text ?? "", linkables.practitioners),
       linkables.services
     );
+    // Backstop for banned outcome-claim wording (no-op for verticals whose
+    // pack has no screenReply).
+    const reply = safetyPack.screenReply?.(fixedReply, clinic) ?? fixedReply;
 
     return NextResponse.json({
       reply,
