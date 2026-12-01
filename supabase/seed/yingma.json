@@ -184,6 +184,201 @@
         "source_url": "{{SITE_URL}}/contact",
         "service": "pricing"
       }
+    },
+    {
+      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。邮箱:tcmmybc@gmail.com。诊所提供针灸、拔罐、艾灸、推拿、电针与 TENS、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、K-Beauty、K-Slim,以及免费线上问诊。",
+      "metadata": {
+        "category": "general",
+        "source_url": "{{SITE_URL}}/zh/contact",
+        "lang": "zh"
+      }
+    },
+    {
+      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日休息。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。邮箱:tcmmybc@gmail.com。",
+      "metadata": {
+        "category": "hours_location",
+        "source_url": "{{SITE_URL}}/zh/contact",
+        "lang": "zh"
+      }
+    },
+    {
+      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——请在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380,或发邮件至 tcmmybc@gmail.com。通过本助手在线预约的功能尚未开通,因此没有预约链接可提供。不要编造可预约的时间。",
+      "metadata": {
+        "category": "booking",
+        "source_url": "{{SITE_URL}}/zh/contact",
+        "lang": "zh"
+      }
+    },
+    {
+      "content": "马瑛中医的九项服务:运动损伤护理与康复({{SITE_URL}}/zh/conditions/pain-sports-injury);儿童及青少年生长发育({{SITE_URL}}/zh/conditions/pediatric-growth);产前与产后调理({{SITE_URL}}/zh/conditions/womens-health);ICBC 车祸伤针灸治疗({{SITE_URL}}/zh/icbc);体重管理({{SITE_URL}}/zh/conditions/weight);美容调理与面部针灸,即 K-Beauty({{SITE_URL}}/zh/k-beauty);线上问诊与中药配送({{SITE_URL}}/zh/online-consultation);坐骨神经痛与慢性腰痛({{SITE_URL}}/zh/conditions/sciatica-low-back-pain);严重痤疮({{SITE_URL}}/zh/conditions/skin-acne)。列出服务时,请把每个名称链接到这里对应的网址。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/pain-sports-injury",
+        "lang": "zh",
+        "service": "services-overview-zh"
+      }
+    },
+    {
+      "content": "运动损伤护理与康复:以针灸和拔罐处理运动损伤与疼痛,并持续跟进康复阶段的调理。针灸与拔罐由马医生负责。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/pain-sports-injury",
+        "lang": "zh",
+        "service": "sports-injury-zh"
+      }
+    },
+    {
+      "content": "儿童及青少年生长发育:以温和的拔罐、艾灸和推拿调理儿童及青少年,调理方向包括便秘、食欲、健康增重、睡眠,以及少女经期疼痛。无法保证个体效果,每位孩子都需由医师评估。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/pediatric-growth",
+        "lang": "zh",
+        "service": "pediatric-growth-zh"
+      }
+    },
+    {
+      "content": "马瑛中医提供产前与产后调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/womens-health",
+        "lang": "zh",
+        "service": "prenatal-postpartum-zh"
+      }
+    },
+    {
+      "content": "马瑛中医提供坐骨神经痛与慢性腰痛的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/sciatica-low-back-pain",
+        "lang": "zh",
+        "service": "sciatica-zh"
+      }
+    },
+    {
+      "content": "马瑛中医提供严重痤疮的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/skin-acne",
+        "lang": "zh",
+        "service": "acne-zh"
+      }
+    },
+    {
+      "content": "体重管理:结合中药、针灸、电针与 TENS,因人而异地调整方案——无需极端节食、过度运动或化学药物。诊所另有 K-Slim 疗程。中药由医师在问诊后开具,不会事先推荐。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/conditions/weight",
+        "lang": "zh",
+        "service": "weight-loss-zh"
+      }
+    },
+    {
+      "content": "K-Beauty:美容调理与面部针灸,兼顾面部健康与全身状态的调和。单次时长、疗程次数和价格暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/k-beauty",
+        "lang": "zh",
+        "service": "k-beauty-zh"
+      }
+    },
+    {
+      "content": "K-Slim:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。价格暂时没有,是否可通过线上问诊进行也尚未确认。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。具体是否适合,由医师判断。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/k-slim",
+        "lang": "zh",
+        "service": "k-slim-zh"
+      }
+    },
+    {
+      "content": "本诊所仅受理 ICBC 保险。诊所在车祸伤治疗方面临床经验丰富,并为您准备 ICBC 批准追加针灸疗程所需的治疗计划书。理赔步骤、就诊需携带的材料,以及诊所是否直接向 ICBC 收费,暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。诊所不处理其他额外医疗保险。",
+      "metadata": {
+        "category": "billing",
+        "source_url": "{{SITE_URL}}/zh/icbc",
+        "lang": "zh",
+        "service": "icbc-zh"
+      }
+    },
+    {
+      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。问诊时长、由哪位医师问诊以及可预约时间尚未确认,诊所可以之后跟进。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/online-consultation",
+        "lang": "zh",
+        "service": "online-consultation-zh"
+      }
+    },
+    {
+      "content": "中药处方的付款、自取和邮寄:问诊后,诊所会通过电子邮件发送处方的安全付款链接,有效期 14 天。可在营业时间内(周一至周六 9:30–17:30)到诊所自取,或邮寄至加拿大全境,运费统一 $75。具体送达时间尚未确认,诊所可以之后跟进。",
+      "metadata": {
+        "category": "policy",
+        "source_url": "{{SITE_URL}}/zh/online-consultation",
+        "lang": "zh",
+        "service": "shipping-payment-zh"
+      }
+    },
+    {
+      "content": "马瑛中医不在网上销售中药,没有网店或商品列表。所有中药处方都在医师问诊之后开具。免费线上问诊是第一步。",
+      "metadata": {
+        "category": "policy",
+        "source_url": "{{SITE_URL}}/zh/online-consultation",
+        "lang": "zh",
+        "service": "no-online-herbs-zh"
+      }
+    },
+    {
+      "content": "马瑛中医的中药为中药浓缩颗粒,由持牌中药师(Dr. Hua)在问诊后开具。本助手不能推荐中药、药方或剂量,也不能说明哪种药适合哪种情况——需由医师在了解您的情况后决定。免费线上问诊是第一步。",
+      "metadata": {
+        "category": "policy",
+        "source_url": "{{SITE_URL}}/zh/treatments/herbal-medicine",
+        "lang": "zh",
+        "service": "herbal-medicine-zh"
+      }
+    },
+    {
+      "content": "线上问诊不适用于紧急情况。如遇医疗急症,请拨打 911 或前往最近的急诊室。",
+      "metadata": {
+        "category": "policy",
+        "source_url": "{{SITE_URL}}/zh/online-consultation",
+        "lang": "zh",
+        "service": "emergency-notice-zh"
+      }
+    },
+    {
+      "content": "马瑛中医提供的治疗:针灸与拔罐(马医生)、电针与 TENS、艾灸、推拿,以及中药浓缩颗粒(Dr. Hua)。各项治疗的详细介绍暂时没有,可咨询诊所:778-886-2380 或 tcmmybc@gmail.com。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/acupuncture",
+        "lang": "zh",
+        "service": "treatments-zh"
+      }
+    },
+    {
+      "content": "马医生是马瑛中医的医师,专长为针灸、拔罐,以及运动损伤。更多背景资料暂时没有。",
+      "metadata": {
+        "category": "team",
+        "source_url": "{{SITE_URL}}/zh/about/practitioners",
+        "lang": "zh",
+        "name": "马医生"
+      }
+    },
+    {
+      "content": "Dr. Hua 是马瑛中医的医师,专长为中药与中医内科。更多背景资料暂时没有。",
+      "metadata": {
+        "category": "team",
+        "source_url": "{{SITE_URL}}/zh/about/practitioners",
+        "lang": "zh",
+        "name": "Dr. Hua"
+      }
+    },
+    {
+      "content": "马瑛中医各项服务(初诊、复诊、K-Beauty、K-Slim、中药处方)的价格暂时没有。唯一确认的金额是中药处方邮寄至加拿大全境的统一运费 $75。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。也可以在免费线上问诊时询问。",
+      "metadata": {
+        "category": "policy",
+        "source_url": "{{SITE_URL}}/zh/contact",
+        "lang": "zh",
+        "service": "pricing-zh"
+      }
     }
   ]
 }
