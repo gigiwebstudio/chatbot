@@ -449,8 +449,19 @@ const SERVICE_ALIASES: Record<string, string[]> = {
 // never-trust-the-model's-URL treatment, checked against the clinic's full
 // service list rather than just this turn's retrieved matches.
 function fixServiceLinks(reply: string, services: ServiceLink[]): string {
+  const stripQuery = (u: string) => u.split(/[?#]/)[0];
+  // Services can have per-language twins keyed "<slug>-zh" (see
+  // supabase/seed/yingma.json) - group every edition's URL by the base slug.
+  const sameServiceUrls = new Map<string, Set<string>>();
+  for (const { service, sourceUrl } of services) {
+    const base = service.replace(/-zh$/, "");
+    if (!sameServiceUrls.has(base)) sameServiceUrls.set(base, new Set());
+    sameServiceUrls.get(base)!.add(stripQuery(sourceUrl));
+  }
+
   const known = services
     .map(({ service, sourceUrl }) => ({
+      base: service.replace(/-zh$/, ""),
       words: service.split("-").map((w) => w.toLowerCase()),
       aliases: SERVICE_ALIASES[service] ?? [],
       url: sourceUrl,
@@ -469,6 +480,15 @@ function fixServiceLinks(reply: string, services: ServiceLink[]): string {
         k.aliases.some((a) => linkLower.includes(a))
     );
     if (candidates.length === 1) {
+      // Same service, different language edition of the page (a "-zh" twin
+      // of the matched slug, e.g. link text "ICBC" + the /zh/icbc URL): the
+      // model's URL is legitimate, don't overwrite it with the English one.
+      // Still tag it with the source param.
+      const base = candidates[0].base;
+      if (sameServiceUrls.get(base)?.has(stripQuery(url))) {
+        const tagged = withSourceParam(url);
+        return tagged !== url ? `[${linkText}](${tagged})` : full;
+      }
       const tagged = withSourceParam(candidates[0].url);
       if (tagged !== url) return `[${linkText}](${tagged})`;
     }
