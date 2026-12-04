@@ -4,9 +4,20 @@ import { getSupabaseClient } from "@/lib/supabase";
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Vercel sets x-vercel-forwarded-for / x-real-ip itself; the left-most
+// x-forwarded-for entry can be supplied by the client, so it's last resort.
+export function clientIp(req: NextRequest): string | null {
+  return (
+    req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip")?.trim() ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    null
+  );
+}
+
 // Hash of the caller's IP - the limiter never stores a raw address.
 export function clientKey(req: NextRequest): string {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = clientIp(req) ?? "unknown";
   return createHash("sha256")
     .update(`${process.env.BOOKING_ADMIN_SECRET ?? ""}|${ip}`)
     .digest("hex")

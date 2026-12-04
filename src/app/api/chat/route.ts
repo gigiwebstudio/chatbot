@@ -13,6 +13,7 @@ import {
 import { detectLanguage, getSafetyPack } from "@/lib/safety";
 import { getBookingConfig } from "@/lib/booking/config";
 import { getConnection } from "@/lib/booking/google";
+import { clientKey, withinRateLimit } from "@/lib/booking/guards";
 
 export const runtime = "nodejs";
 
@@ -391,6 +392,9 @@ function parseBody(body: unknown): ChatRequestBody {
   if (typeof b.message !== "string" || b.message.trim() === "") {
     throw new Error("`message` is required and must be a non-empty string");
   }
+  if (b.message.length > 2000) {
+    throw new Error("`message` is too long");
+  }
 
   let history: ChatMessage[] = [];
   if (b.history !== undefined) {
@@ -399,7 +403,8 @@ function parseBody(body: unknown): ChatRequestBody {
         "`history` must be an array of { role: 'user' | 'assistant', content: string }"
       );
     }
-    history = b.history;
+    // Bound the context a caller can make us send to the LLM.
+    history = b.history.slice(-20).map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
   }
 
   return { clinicId: b.clinicId, message: b.message, history };
@@ -591,6 +596,16 @@ export async function POST(req: NextRequest) {
   }
 
   const { clinicId, message, history } = parsed;
+
+  // Every message costs an LLM + embedding call - cap per visitor (hashed IP,
+  // same limiter as booking) so the public endpoint can't be used to run up
+  // the bill. Generous enough for a real conversation.
+  if (!(await withinRateLimit("chat", clientKey(req), 60, 600))) {
+    return NextResponse.json(
+      { error: "We're getting a lot of requests right now. Please try again in a moment." },
+      { status: 429 }
+    );
+  }
 
   // 0. Fetch the clinic's contact info and vertical - the escalation gate
   // below is vertical-specific (see src/lib/safety/), so we need it before

@@ -62,15 +62,36 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 
 `scripts/test-chat.ts` → `TCM_CLINIC_SCENARIOS`: emergencies, herb/dose/diagnosis refusal, outcome claims, no online herb sales, ICBC-only, hours, services, online consultation flow, shipping fee, booking, pricing — in English and 中文. Emergency and out-of-scope cases are asserted automatically; the rest need a human read.
 
-## Still open
-
-- Chatbot deployment domain (needed for the final iframe URL).
-- Korean documents and quick replies (UI strings for `ko` exist).
-- Prices, consultation length, delivery time, which practitioner holds online consultations, the practitioner bios, and service descriptions marked TODO on the website.
-- Clinic's own domain (`site_url`).
-
 ## Status (2026-12-04)
-- In-chat Google Calendar booking is live (`booking.agoraproduction.ca`). The calendar is connected to Agora's **test** Google account. Before launch the clinic connects the Google account it will use for its calendar (address in the client notes, not in this repo) via `/api/google/connect`, and `notifications.clinicNotifyTo` is set to it.
-- The clinic's previous Gmail was removed from the KB and the clinic row; there is no public clinic email for now (phone only). The old Google appointment-schedule link was removed too.
-- Booking emails: tested with Resend's test sender (delivers only to the Resend account owner). Production needs the clinic's own domain verified in Resend, then `RESEND_API_KEY` + `BOOKING_EMAIL_FROM` on Vercel. Until then patients get Google's invitation.
-- Clinic events get a 30-minute popup reminder.
+- Live at `booking.agoraproduction.ca` (Vercel project `chatbot-tegk`; `chatbot-tegk.vercel.app` also works). The website's `NEXT_PUBLIC_CHATBOT_IFRAME_URL` points at it.
+- In-chat Google Calendar booking works end to end (slots, event, Meet link for online consultations, 30-minute popup reminder). The calendar is connected to Agora's **test** Google account.
+- Booking emails: production currently uses Resend's **test sender** (`onboarding@resend.dev`), which only delivers to the Resend account owner; every other patient gets Google's invitation via the fallback (tested and working).
+- The clinic's previous Gmail and the old Google appointment-schedule link were removed; the public contact is the phone number only.
+
+## Remaining work
+
+### Before launch (blocking)
+1. **Clinic calendar:** the clinic owner connects the Google account the clinic will use for its calendar (address in the client notes, not in this repo) at `/api/google/connect?clinicId=…&secret=…`. This replaces the test connection.
+2. **Rotate secrets first** (see Security below), then do step 1 - rotating `BOOKING_TOKEN_KEY` invalidates the stored token, so connect after rotating.
+3. **Clinic alerts:** set `notifications.clinicNotifyTo` in the seed to the clinic's address, re-ingest.
+4. **Clinic domain** (not chosen yet): verify it in Resend, set `BOOKING_EMAIL_FROM="Bookings <booking@<clinic-domain>>"` on Vercel (replaces the test sender), set `site_url` in the seed and re-ingest, switch the website's domain.
+5. **Website contact email:** decide whether the old Gmail on the website is removed or replaced (chatbot currently shows phone only).
+
+### From the client
+- Service durations (now: online consultation 30 min, everything else 60 min - placeholders in `clinic.config.booking.services`).
+- Which practitioner holds online consultations; prices; herbal delivery time; service descriptions still marked TODO on the website.
+- CHCPBC check on the "Dr." title and the practitioner "areas of focus" wording; proofreading of Chinese copy.
+
+### Later / optional
+- Korean KB documents (UI strings for `ko` already exist).
+- Keep the KB in sync with website content changes (re-run `npm run ingest -- supabase/seed/yingma.json`).
+
+## Security notes (review 2026-12-04)
+- **Secrets to rotate before launch:** `GOOGLE_CLIENT_SECRET`, `BOOKING_ADMIN_SECRET`, `BOOKING_TOKEN_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`. Their values passed through an AI-assisted setup session and its logs. Update `.env.local` and the `chatbot-tegk` Vercel env, redeploy, then reconnect the calendar.
+- `BOOKING_ADMIN_SECRET` travels in the connect/disconnect URL (it ends up in Vercel request logs and browser history). Share the connect link only directly with the clinic owner, and rotate the secret after the clinic has connected.
+- Public endpoints: `/api/chat` (60 msgs / 10 min per hashed IP, message ≤ 2000 chars, history capped), `/api/booking/slots` (60 / 10 min), `/api/booking` (5 / hour + Turnstile + honeypot; production fails closed without a Turnstile secret). The limiter fails open if the database is unreachable.
+- The booking form can make the clinic send a confirmation email to whatever address is typed. Mitigations: Turnstile, rate limit, and the name field rejects URLs/addresses so the email can't carry a stranger's link.
+- `/api/booking/slots` exposes the connected calendar's busy/free pattern within opening hours (times only, no event details). If the owner also keeps personal events on that calendar, use a dedicated calendar.
+- Patient details live only in the Google Calendar event (and the patient's own confirmation email); nothing is stored in Supabase or logs. Refresh token is AES-256-GCM encrypted; `calendar_connections` and `booking_rate_limits` have RLS on with no policies.
+- LLM output: markdown only (no raw HTML), links to hosts not present in the clinic's own data are unlinked, practitioner/service URLs are forced to the KB values.
+- `/widget` can be framed by any site (needed for `embed.js` tenants).

@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { localize, type Lang } from "@/lib/booking/config";
-import { clientKey, UUID_RE, verifyTurnstile, withinRateLimit } from "@/lib/booking/guards";
+import { clientIp, clientKey, UUID_RE, verifyTurnstile, withinRateLimit } from "@/lib/booking/guards";
 import { createEvent, GoogleAuthError, resendGoogleInvite } from "@/lib/booking/google";
 import { loadBookingContext, loadBusy } from "@/lib/booking/service";
 import { computeSlots } from "@/lib/booking/slots";
@@ -47,6 +47,10 @@ export async function POST(req: NextRequest) {
 
   if (!UUID_RE.test(clinicId) || !serviceId || Number.isNaN(start.getTime())) return bad("Invalid request");
   if (!name) return bad("Please enter your name.");
+  // The name is echoed in the confirmation email ("Hi <name>") sent to the
+  // address the visitor typed - don't let the form become a way to send
+  // clinic-branded email containing links/addresses to a stranger.
+  if (/https?:|www\.|[@/<>\\]|\.[a-z]{2,}\b/i.test(name)) return bad("Please enter your name.");
   if (!PHONE_RE.test(phone)) return bad("Please enter a valid phone number.");
   if (!EMAIL_RE.test(email)) return bad("Please enter a valid email address.");
 
@@ -54,7 +58,7 @@ export async function POST(req: NextRequest) {
   if (!(await withinRateLimit("book", key, 5, 3600))) {
     return bad("Too many booking attempts. Please try again later or call the clinic.", 429);
   }
-  if (!(await verifyTurnstile(b.turnstileToken, req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null))) {
+  if (!(await verifyTurnstile(b.turnstileToken, clientIp(req)))) {
     return bad("Verification failed. Please refresh and try again.", 403);
   }
 
