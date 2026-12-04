@@ -42,7 +42,13 @@ const T: Record<Lang, Record<string, string>> = {
     visit: "Visit at the clinic",
     visitSub: "In person",
     chooseService: "What is the visit for?",
-    chooseTime: "Pick a day and time",
+    chooseTime: "Pick a time",
+    chooseDate: "Pick a day",
+    change: "Change",
+    morning: "Morning",
+    afternoon: "Afternoon",
+    prevMonth: "Previous month",
+    nextMonth: "Next month",
     loading: "Checking availability…",
     noSlots: "No times are available online right now. Please call the clinic.",
     times: "Times shown in clinic time",
@@ -72,7 +78,13 @@ const T: Record<Lang, Record<string, string>> = {
     visit: "到诊所就诊",
     visitSub: "现场就诊",
     chooseService: "请问就诊项目是?",
-    chooseTime: "请选择日期和时间",
+    chooseTime: "请选择时间",
+    chooseDate: "请选择日期",
+    change: "更改",
+    morning: "上午",
+    afternoon: "下午",
+    prevMonth: "上个月",
+    nextMonth: "下个月",
     loading: "正在查询可预约时间…",
     noSlots: "目前没有可在线预约的时间,请致电诊所。",
     times: "时间为诊所当地时间",
@@ -101,7 +113,13 @@ const T: Record<Lang, Record<string, string>> = {
     visit: "클리닉 방문",
     visitSub: "직접 방문",
     chooseService: "어떤 진료로 방문하시나요?",
-    chooseTime: "날짜와 시간을 선택하세요",
+    chooseTime: "시간을 선택하세요",
+    chooseDate: "날짜를 선택하세요",
+    change: "변경",
+    morning: "오전",
+    afternoon: "오후",
+    prevMonth: "이전 달",
+    nextMonth: "다음 달",
     loading: "예약 가능 시간을 확인하는 중…",
     noSlots: "지금은 온라인으로 예약 가능한 시간이 없습니다. 클리닉에 전화해 주세요.",
     times: "클리닉 현지 시간 기준",
@@ -170,6 +188,8 @@ export default function BookingPanel({
   const [chosen, setChosen] = useState<BookingServiceInfo | null>(null);
   const [days, setDays] = useState<SlotDay[] | null>(null);
   const [day, setDay] = useState<string | null>(null);
+  // Month shown in the calendar ("YYYY-MM"); null = the first month with a free slot.
+  const [month, setMonth] = useState<string | null>(null);
   const [start, setStart] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", email: "", note: "", website: "" });
   const [token, setToken] = useState("");
@@ -193,7 +213,6 @@ export default function BookingPanel({
         if (!res.ok) throw new Error();
         if (cancelled) return;
         setDays(data.days as SlotDay[]);
-        setDay((data.days as SlotDay[])[0]?.date ?? null);
       })
       .catch(() => {
         if (cancelled) return;
@@ -264,12 +283,35 @@ export default function BookingPanel({
     }).format(new Date(iso));
   }
 
+  function monthLabel(ym: string) {
+    return new Intl.DateTimeFormat(LOCALE[lang], { year: "numeric", month: "long", timeZone: "UTC" }).format(
+      new Date(`${ym}-01T12:00:00Z`)
+    );
+  }
+  function shiftMonth(ym: string, n: number) {
+    const [y, m] = ym.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+  }
+  // Sunday-first weekday initials, localized (2023-01-01 was a Sunday).
+  const weekdayNames = Array.from({ length: 7 }, (_, i) =>
+    new Intl.DateTimeFormat(LOCALE[lang], { weekday: "narrow", timeZone: "UTC" }).format(
+      new Date(Date.UTC(2023, 0, 1 + i, 12))
+    )
+  );
+  function hourInZone(iso: string) {
+    return Number(
+      new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: info.timezone }).format(new Date(iso))
+    );
+  }
+
   function back() {
     setError(null);
     if (start) return setStart(null);
+    if (day) return setDay(null);
     if (service) {
       setDays(null);
       setDay(null);
+      setMonth(null);
       if (chosen) return setChosen(null); // back to the service list
       if (hasOnline && hasVisit) return setKind(null);
       return onBack();
@@ -382,10 +424,10 @@ export default function BookingPanel({
             ))}
           </div>
         </div>
-      ) : !start ? (
+      ) : !day ? (
         <div>
-          {header(`${t.chooseTime}`)}
-          <p className="mb-2 text-xs text-neutral-500">
+          {header(t.chooseDate)}
+          <p className="mb-3 text-xs text-neutral-500">
             {label(service, lang)} · {service.minutes} {t.minutes}
           </p>
           {error && <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
@@ -404,32 +446,105 @@ export default function BookingPanel({
               )}
             </p>
           ) : (
-            <>
-              <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
-                {days.map((d) => (
-                  <button
-                    key={d.date}
-                    onClick={() => setDay(d.date)}
-                    className={`shrink-0 rounded-xl border px-3 py-2 text-sm ${
-                      day === d.date ? "border-transparent bg-(--chat-accent,#171717) text-white" : "border-black/10 bg-white text-neutral-800"
-                    }`}
-                  >
-                    {dayLabel(d.date)}
-                  </button>
-                ))}
-              </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {days
-                  .find((d) => d.date === day)
-                  ?.slots.map((s) => (
-                    <button key={s} onClick={() => setStart(s)} className="rounded-lg border border-black/10 bg-white py-2 text-sm hover:border-black/30">
-                      {timeLabel(s)}
+            (() => {
+              const open = new Set(days.map((d) => d.date));
+              const firstMonth = days[0].date.slice(0, 7);
+              const lastMonth = days[days.length - 1].date.slice(0, 7);
+              const ym = month ?? firstMonth;
+              const [y, m] = ym.split("-").map(Number);
+              const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+              const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
+              const cells: (string | null)[] = [
+                ...Array.from({ length: lead }, () => null),
+                ...Array.from({ length: count }, (_, i) => `${ym}-${String(i + 1).padStart(2, "0")}`),
+              ];
+              const navCls =
+                "flex h-8 w-8 items-center justify-center rounded-full text-lg text-neutral-600 hover:bg-neutral-100 disabled:opacity-25 disabled:hover:bg-transparent";
+              return (
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <button className={navCls} disabled={ym <= firstMonth} onClick={() => setMonth(shiftMonth(ym, -1))} aria-label={t.prevMonth}>
+                      ‹
+                    </button>
+                    <span className="text-sm font-semibold">{monthLabel(ym)}</span>
+                    <button className={navCls} disabled={ym >= lastMonth} onClick={() => setMonth(shiftMonth(ym, 1))} aria-label={t.nextMonth}>
+                      ›
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-7 gap-1 text-center">
+                    {weekdayNames.map((w, i) => (
+                      <span key={i} className="pb-1 text-xs text-neutral-400">
+                        {w}
+                      </span>
+                    ))}
+                    {cells.map((date, i) =>
+                      date === null ? (
+                        <span key={`b${i}`} />
+                      ) : open.has(date) ? (
+                        <button
+                          key={date}
+                          onClick={() => setDay(date)}
+                          className="aspect-square rounded-full text-sm font-medium text-neutral-900 ring-1 ring-black/10 hover:bg-(--chat-accent,#171717) hover:text-white"
+                          aria-label={dayLabel(date)}
+                        >
+                          {Number(date.slice(8))}
+                        </button>
+                      ) : (
+                        <span key={date} className="flex aspect-square items-center justify-center text-sm text-neutral-300">
+                          {Number(date.slice(8))}
+                        </span>
+                      )
+                    )}
+                  </div>
+                  <p className="mt-3 text-xs text-neutral-500">{t.times}</p>
+                </div>
+              );
+            })()
+          )}
+        </div>
+      ) : !start ? (
+        <div>
+          {header(t.chooseTime)}
+          {/* The chosen day, collapsed - tap to go back to the calendar. */}
+          <div className="mb-3 flex items-center justify-between rounded-xl bg-neutral-100 px-3 py-2.5 text-sm">
+            <span>
+              📅 <strong>{dayLabel(day)}</strong>
+              <span className="text-neutral-500">
+                {" "}
+                · {label(service, lang)}
+              </span>
+            </span>
+            <button onClick={() => setDay(null)} className="shrink-0 pl-2 text-xs font-medium underline">
+              {t.change}
+            </button>
+          </div>
+          {error && <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+          {(() => {
+            if (days === null) return <p className="text-sm text-neutral-500">{t.loading}</p>;
+            const slots = days.find((d) => d.date === day)?.slots ?? [];
+            if (slots.length === 0) return <p className="mb-3 text-sm text-neutral-600">{t.taken}</p>;
+            const groups = [
+              { name: t.morning, items: slots.filter((x) => hourInZone(x) < 12) },
+              { name: t.afternoon, items: slots.filter((x) => hourInZone(x) >= 12) },
+            ].filter((g) => g.items.length > 0);
+            return groups.map((g) => (
+              <div key={g.name} className="mb-3">
+                <p className="mb-1.5 text-xs font-medium text-neutral-500">{g.name}</p>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {g.items.map((x) => (
+                    <button
+                      key={x}
+                      onClick={() => setStart(x)}
+                      className="rounded-lg border border-black/10 bg-white py-2 text-sm hover:border-transparent hover:bg-(--chat-accent,#171717) hover:text-white"
+                    >
+                      {timeLabel(x)}
                     </button>
                   ))}
+                </div>
               </div>
-              <p className="mt-2 text-xs text-neutral-500">{t.times}</p>
-            </>
-          )}
+            ));
+          })()}
+          <p className="text-xs text-neutral-500">{t.times}</p>
         </div>
       ) : (
         <div>
