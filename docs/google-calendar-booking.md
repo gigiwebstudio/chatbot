@@ -8,6 +8,12 @@ Tenant opt-in: `clinics.config.booking.provider = "google_calendar"` (seeded fro
 3. **Booking.** The widget collects service -> day -> time -> name/phone/email/note in a form (not chat). `/api/booking` re-checks availability against fresh busy data, then creates the event in the clinic's calendar with the patient as attendee (Google emails the invite). `kind: "online"` services get a Google Meet link automatically. The event id is a hash of clinic+time+email, so a retried request can't double-book.
 4. **Chat hand-off.** When in-chat booking is enabled for the clinic, the system prompt tells the model to end booking answers with `[[BOOK]]` (also detected from the patient's wording); `/api/chat` strips it and returns `action: "book"`, which the widget renders as a "Book now" button. With `intent=visit|online-consultation` the panel opens the form directly. If booking isn't enabled/connected, everything falls back to the normal knowledge-base answer (phone/email/link).
 
+## Emails and reminders
+- When `RESEND_API_KEY` + `BOOKING_EMAIL_FROM` are set, the event is created with `sendUpdates=none` and **we** email the patient (their language; service, time, place or Meet button, "Add to Google Calendar" link, `.ics` attachment, clinic contact). The clinic gets a bilingual "new booking" alert with service + time only (`config.booking.notifications.clinicNotifyTo`).
+- If our patient email fails, the event is patched with `sendUpdates=all` so Google's invitation goes out instead. Without Resend env vars, Google's invitation is used from the start.
+- `BOOKING_EMAIL_FROM` must be on a Resend-verified domain to reach patients. With `onboarding@resend.dev` (no domain) Resend only delivers to the Resend account owner - testing only, **don't set it in production**.
+- `config.booking.reminders.popupMinutes`: Google Calendar push (popup) reminders on the clinic's event.
+
 ## Privacy (PIPA-BC)
 Name, phone, email and note go only into the calendar event. They are not stored in our database, chat history or logs. The only record is an anonymous `booking_created` event with the service id. Rate-limit keys are hashed IPs.
 

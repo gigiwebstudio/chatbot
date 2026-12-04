@@ -68,3 +68,9 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 - Korean documents and quick replies (UI strings for `ko` exist).
 - Prices, consultation length, delivery time, which practitioner holds online consultations, the practitioner bios, and service descriptions marked TODO on the website.
 - Clinic's own domain (`site_url`).
+
+## Status (2026-12-04)
+- In-chat Google Calendar booking is live (`booking.agoraproduction.ca`). The calendar is connected to Agora's **test** Google account. Before launch the clinic connects the Google account it will use for its calendar (address in the client notes, not in this repo) via `/api/google/connect`, and `notifications.clinicNotifyTo` is set to it.
+- The clinic's previous Gmail was removed from the KB and the clinic row; there is no public clinic email for now (phone only). The old Google appointment-schedule link was removed too.
+- Booking emails: tested with Resend's test sender (delivers only to the Resend account owner). Production needs the clinic's own domain verified in Resend, then `RESEND_API_KEY` + `BOOKING_EMAIL_FROM` on Vercel. Until then patients get Google's invitation.
+- Clinic events get a 30-minute popup reminder.

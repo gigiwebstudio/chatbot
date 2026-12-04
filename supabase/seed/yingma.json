@@ -3,12 +3,10 @@
     "slug": "yingma",
     "name": "YING MA Acupuncture & TCM Clinic",
     "phone": "778-886-2380",
-    "email": "tcmmybc@gmail.com",
     "address": "16670 21A Ave, Surrey, BC V3Z 9X9",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=16670+21A+Ave+Surrey+BC+V3Z+9X9",
     "vertical": "tcm_clinic",
     "site_url": "https://yingma-website.vercel.app",
-    "booking_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD",
     "config": {
       "booking": {
         "provider": "google_calendar",
@@ -149,13 +147,12 @@
         ],
         "notifications": {
           "senderName": "YING MA Acupuncture & TCM Clinic",
-          "replyTo": "tcmmybc@gmail.com",
           "clinicNotifyTo": [],
           "brandColor": "#2E5A4C"
         },
         "reminders": {
           "popupMinutes": [
-            60
+            30
           ]
         }
       }
@@ -163,24 +160,24 @@
   },
   "documents": [
     {
-      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. Email: tcmmybc@gmail.com. The clinic offers acupuncture, cupping, moxibustion, tui-na, electro-acupuncture and TENS, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, K-Beauty, K-Slim, and a free online consultation.",
+      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. The clinic offers acupuncture, cupping, moxibustion, tui-na, electro-acupuncture and TENS, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, K-Beauty, K-Slim, and a free online consultation.",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/contact"
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and closed on Sunday. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380. Email: tcmmybc@gmail.com.",
+      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and closed on Sunday. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380.",
       "metadata": {
         "category": "hours_location",
         "source_url": "{{SITE_URL}}/contact"
       }
     },
     {
-      "content": "Appointments at YING MA Acupuncture & TCM Clinic - both in-clinic visits and the free online consultation - are booked through the clinic's online booking page: https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD . On that page the patient picks an available time, then in the booking form types their visit type in the 'visit type' field - 'In-clinic visit' or 'Free online consultation' (it is a free-text field, not a dropdown) - and gives a phone number. Patients should not write symptoms or medical history in the form. Booking slots are currently 30 minutes, must be booked at least 24 hours ahead, and up to 60 days ahead (set by the clinic in Google Calendar, so they may change). That means same-day or next-morning times may not be bookable online - suggest calling the clinic in that case. The times shown on the page are live; don't invent appointment times or availability. They can also call 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm) or email tcmmybc@gmail.com.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm). Don't invent appointment times or availability.",
       "metadata": {
         "category": "booking",
-        "source_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD"
+        "source_url": "{{SITE_URL}}/contact"
       }
     },
     {
@@ -208,7 +205,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers Prenatal & Postpartum Care. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 or email tcmmybc@gmail.com to ask what's involved.",
+      "content": "YING MA Acupuncture & TCM Clinic offers Prenatal & Postpartum Care. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 to ask what's involved.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/womens-health",
@@ -216,7 +213,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers Sciatica & Chronic Low Back Pain care. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 or email tcmmybc@gmail.com to ask what's involved.",
+      "content": "YING MA Acupuncture & TCM Clinic offers Sciatica & Chronic Low Back Pain care. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 to ask what's involved.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/sciatica-low-back-pain",
@@ -224,7 +221,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers care for Severe Acne. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 or email tcmmybc@gmail.com to ask what's involved.",
+      "content": "YING MA Acupuncture & TCM Clinic offers care for Severe Acne. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 to ask what's involved.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/skin-acne",
@@ -240,7 +237,7 @@
       }
     },
     {
-      "content": "K-Beauty at YING MA Acupuncture & TCM Clinic is a beauty program and therapeutic facial acupuncture that looks after the health of the face and the wellbeing of the whole body. Session length, number of sessions and pricing aren't available in this assistant yet - the patient should call 778-886-2380 or email tcmmybc@gmail.com.",
+      "content": "K-Beauty at YING MA Acupuncture & TCM Clinic is a beauty program and therapeutic facial acupuncture that looks after the health of the face and the wellbeing of the whole body. Session length, number of sessions and pricing aren't available in this assistant yet - the patient should call 778-886-2380.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/k-beauty",
@@ -248,7 +245,7 @@
       }
     },
     {
-      "content": "K-Slim at YING MA Acupuncture & TCM Clinic is a 1 to 4 week weight program: herbal pills taken in place of a meal, alongside acupuncture, electro-acupuncture and TENS. Pricing isn't available in this assistant yet, and it isn't confirmed whether K-Slim can be done through the online consultation - the patient should call 778-886-2380 or email tcmmybc@gmail.com. A practitioner decides what is suitable for each person.",
+      "content": "K-Slim at YING MA Acupuncture & TCM Clinic is a 1 to 4 week weight program: herbal pills taken in place of a meal, alongside acupuncture, electro-acupuncture and TENS. Pricing isn't available in this assistant yet, and it isn't confirmed whether K-Slim can be done through the online consultation - the patient should call 778-886-2380. A practitioner decides what is suitable for each person.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/k-slim",
@@ -256,7 +253,7 @@
       }
     },
     {
-      "content": "ICBC is the only insurance YING MA Acupuncture & TCM Clinic works with. The clinic has extensive clinical experience with motor vehicle accident injuries and prepares the treatment plan ICBC requires to approve additional acupuncture sessions. Claim steps, what to bring, and whether the clinic bills ICBC directly aren't available in this assistant yet - the patient should call 778-886-2380 or email tcmmybc@gmail.com. Other extended health insurance isn't handled by the clinic.",
+      "content": "ICBC is the only insurance YING MA Acupuncture & TCM Clinic works with. The clinic has extensive clinical experience with motor vehicle accident injuries and prepares the treatment plan ICBC requires to approve additional acupuncture sessions. Claim steps, what to bring, and whether the clinic bills ICBC directly aren't available in this assistant yet - the patient should call 778-886-2380. Other extended health insurance isn't handled by the clinic.",
       "metadata": {
         "category": "billing",
         "source_url": "{{SITE_URL}}/icbc",
@@ -304,7 +301,7 @@
       }
     },
     {
-      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture and cupping (Dr. Ma), electro-acupuncture and TENS, moxibustion, tui-na massage, and herbal medicine as concentrated granules (Dr. Hua). Detailed descriptions of each treatment aren't available in this assistant yet - the patient can ask the clinic at 778-886-2380 or tcmmybc@gmail.com.",
+      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture and cupping (Dr. Ma), electro-acupuncture and TENS, moxibustion, tui-na massage, and herbal medicine as concentrated granules (Dr. Hua). Detailed descriptions of each treatment aren't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/treatments/acupuncture",
@@ -330,7 +327,7 @@
       }
     },
     {
-      "content": "Prices for services (first visit, follow-ups, K-Beauty, K-Slim, herbal prescriptions) at YING MA Acupuncture & TCM Clinic aren't available in this assistant yet. The only confirmed amount is the flat $75 shipping fee for herbal prescriptions anywhere in Canada. The patient can call 778-886-2380 or email tcmmybc@gmail.com, or ask during the free online consultation.",
+      "content": "Prices for services (first visit, follow-ups, K-Beauty, K-Slim, herbal prescriptions) at YING MA Acupuncture & TCM Clinic aren't available in this assistant yet. The only confirmed amount is the flat $75 shipping fee for herbal prescriptions anywhere in Canada. The patient can call 778-886-2380, or ask during the free online consultation.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/contact",
@@ -338,7 +335,7 @@
       }
     },
     {
-      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。邮箱:tcmmybc@gmail.com。诊所提供针灸、拔罐、艾灸、推拿、电针与 TENS、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、K-Beauty、K-Slim,以及免费线上问诊。",
+      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。诊所提供针灸、拔罐、艾灸、推拿、电针与 TENS、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、K-Beauty、K-Slim,以及免费线上问诊。",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -346,7 +343,7 @@
       }
     },
     {
-      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日休息。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。邮箱:tcmmybc@gmail.com。",
+      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日休息。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。",
       "metadata": {
         "category": "hours_location",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -354,10 +351,10 @@
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——都通过诊所的在线预约页面进行:https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD 。在页面上选择可预约的时间,并在预约表单的“就诊类型”一栏手动填写“到诊所就诊”或“免费线上问诊”(不是下拉选项),同时填写电话号码。请不要在表单里填写症状或病史。预约时段目前为每次 30 分钟,需至少提前 24 小时预约,最多可预约 60 天内(这些设置由诊所在 Google 日历中管理,可能调整)。因此“今天”或“明天一早”的时间可能无法在线预约,可致电诊所咨询。页面上显示的是实时可约时间,不要自己编造可预约的时间。也可以在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380 或发邮件至 tcmmybc@gmail.com。",
+      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380。不要自己编造可预约的时间。",
       "metadata": {
         "category": "booking",
-        "source_url": "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0x5j1PWuh3FBhokzinmeKcCkmI93HoCSBmbrWfIx8-3woa-jAYjvRb3LFaHTS7_lirfXZAqoHD",
+        "source_url": "{{SITE_URL}}/zh/contact",
         "lang": "zh"
       }
     },
@@ -389,7 +386,7 @@
       }
     },
     {
-      "content": "马瑛中医提供产前与产后调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "content": "马瑛中医提供产前与产后调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/womens-health",
@@ -398,7 +395,7 @@
       }
     },
     {
-      "content": "马瑛中医提供坐骨神经痛与慢性腰痛的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "content": "马瑛中医提供坐骨神经痛与慢性腰痛的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/sciatica-low-back-pain",
@@ -407,7 +404,7 @@
       }
     },
     {
-      "content": "马瑛中医提供严重痤疮的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "content": "马瑛中医提供严重痤疮的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/skin-acne",
@@ -425,7 +422,7 @@
       }
     },
     {
-      "content": "K-Beauty:美容调理与面部针灸,兼顾面部健康与全身状态的调和。单次时长、疗程次数和价格暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。",
+      "content": "K-Beauty:美容调理与面部针灸,兼顾面部健康与全身状态的调和。单次时长、疗程次数和价格暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/k-beauty",
@@ -434,7 +431,7 @@
       }
     },
     {
-      "content": "K-Slim:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。价格暂时没有,是否可通过线上问诊进行也尚未确认。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。具体是否适合,由医师判断。",
+      "content": "K-Slim:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。价格暂时没有,是否可通过线上问诊进行也尚未确认。如需了解详情,请致电 778-886-2380 咨询诊所。具体是否适合,由医师判断。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/k-slim",
@@ -443,7 +440,7 @@
       }
     },
     {
-      "content": "本诊所仅受理 ICBC 保险。诊所在车祸伤治疗方面临床经验丰富,并为您准备 ICBC 批准追加针灸疗程所需的治疗计划书。理赔步骤、就诊需携带的材料,以及诊所是否直接向 ICBC 收费,暂时没有。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。诊所不处理其他额外医疗保险。",
+      "content": "本诊所仅受理 ICBC 保险。诊所在车祸伤治疗方面临床经验丰富,并为您准备 ICBC 批准追加针灸疗程所需的治疗计划书。理赔步骤、就诊需携带的材料,以及诊所是否直接向 ICBC 收费,暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。诊所不处理其他额外医疗保险。",
       "metadata": {
         "category": "billing",
         "source_url": "{{SITE_URL}}/zh/icbc",
@@ -497,7 +494,7 @@
       }
     },
     {
-      "content": "马瑛中医提供的治疗:针灸与拔罐(马医生)、电针与 TENS、艾灸、推拿,以及中药浓缩颗粒(Dr. Hua)。各项治疗的详细介绍暂时没有,可咨询诊所:778-886-2380 或 tcmmybc@gmail.com。",
+      "content": "马瑛中医提供的治疗:针灸与拔罐(马医生)、电针与 TENS、艾灸、推拿,以及中药浓缩颗粒(Dr. Hua)。各项治疗的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/treatments/acupuncture",
@@ -524,7 +521,7 @@
       }
     },
     {
-      "content": "马瑛中医各项服务(初诊、复诊、K-Beauty、K-Slim、中药处方)的价格暂时没有。唯一确认的金额是中药处方邮寄至加拿大全境的统一运费 $75。如需了解详情,请致电 778-886-2380 或发邮件至 tcmmybc@gmail.com 咨询诊所。也可以在免费线上问诊时询问。",
+      "content": "马瑛中医各项服务(初诊、复诊、K-Beauty、K-Slim、中药处方)的价格暂时没有。唯一确认的金额是中药处方邮寄至加拿大全境的统一运费 $75。如需了解详情,请致电 778-886-2380 咨询诊所。也可以在免费线上问诊时询问。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/contact",

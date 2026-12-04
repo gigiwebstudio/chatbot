@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { localize, type Lang } from "@/lib/booking/config";
 import { clientKey, UUID_RE, verifyTurnstile, withinRateLimit } from "@/lib/booking/guards";
-import { createEvent, GoogleAuthError } from "@/lib/booking/google";
+import { createEvent, GoogleAuthError, resendGoogleInvite } from "@/lib/booking/google";
 import { loadBookingContext, loadBusy } from "@/lib/booking/service";
 import { computeSlots } from "@/lib/booking/slots";
 import { emailEnabled, sendClinicAlert, sendPatientConfirmation } from "@/lib/booking/notify";
@@ -81,12 +81,7 @@ export async function POST(req: NextRequest) {
       .digest("hex")
       .slice(0, 40);
     const clinicName = ctx.cfg.clinicName ?? "Clinic";
-    const result = await createEvent(ctx.accessToken, ctx.conn.calendarId, {
-      // Deterministic id (hex is valid) -> a double-click/retry of the SAME
-      // booking returns 409 from Google instead of creating a second event.
-      id: eventId,
-      summary: `${label} - ${name}`,
-      description: [
+    const description = [
         `Visit type: ${label} (${service.minutes} min)`,
         `Patient: ${name}`,
         `Phone: ${phone}`,
@@ -96,7 +91,13 @@ export async function POST(req: NextRequest) {
         `Booked through the ${clinicName} website chat assistant.`,
       ]
         .filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""))
-        .join("\n"),
+        .join("\n");
+    const result = await createEvent(ctx.accessToken, ctx.conn.calendarId, {
+      // Deterministic id (hex is valid) -> a double-click/retry of the SAME
+      // booking returns 409 from Google instead of creating a second event.
+      id: eventId,
+      summary: `${label} - ${name}`,
+      description,
       location: service.kind === "visit" ? ctx.cfg.location : undefined,
       start,
       end,
@@ -133,7 +134,13 @@ export async function POST(req: NextRequest) {
         eventId,
       };
       // Email failures never undo the booking - the event already exists.
-      await Promise.allSettled([sendPatientConfirmation(input), sendClinicAlert(input, n.clinicNotifyTo ?? [])]);
+      const [patient] = await Promise.allSettled([
+        sendPatientConfirmation(input),
+        sendClinicAlert(input, n.clinicNotifyTo ?? []),
+      ]);
+      if (patient.status === "rejected" || patient.value === false) {
+        await resendGoogleInvite(ctx.accessToken, ctx.conn.calendarId, eventId, description);
+      }
     }
 
     void insertEvent(clinicId, UUID_RE.test(str(b.sessionId, 36)) ? str(b.sessionId, 36) : randomUUID(), "booking_created", {

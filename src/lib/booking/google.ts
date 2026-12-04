@@ -220,3 +220,22 @@ export async function createEvent(
   }
   return { htmlLink: data.htmlLink, meetLink };
 }
+
+// Fallback when our own confirmation email couldn't be sent: touch the event
+// with sendUpdates=all so Google emails the patient an (updated) invitation
+// instead - the patient must never end up with no confirmation at all.
+export async function resendGoogleInvite(
+  accessToken: string,
+  calendarId: string,
+  eventId: string,
+  description: string
+): Promise<void> {
+  await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${eventId}?sendUpdates=all`,
+    {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ description: `${description}\n(Confirmation sent by Google Calendar.)` }),
+    }
+  ).catch(() => {});
+}
