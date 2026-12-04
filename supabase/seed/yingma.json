@@ -189,7 +189,7 @@
       }
     },
     {
-      "content": "Sports Injury Care & Rehabilitation at YING MA Acupuncture & TCM Clinic uses acupuncture and cupping for sports injuries and pain, with care that continues through the rehabilitation stage. Acupuncture and cupping are provided by Dr. Ma.",
+      "content": "Sports Injury Care & Rehabilitation at YING MA Acupuncture & TCM Clinic uses acupuncture and cupping for sports injuries and pain, with care that continues through the rehabilitation stage. Acupuncture and cupping are provided by Dr. Ying Ma.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/pain-sports-injury",
@@ -261,7 +261,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. How long the consultation takes, which practitioner holds it and available times aren't confirmed yet - the clinic can follow up on those. After an online consultation is booked, the clinic sends the patient the link to join the video call separately (it is not in the booking confirmation).",
+      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. The online consultation takes about 30 minutes. Which practitioner holds it isn't confirmed yet - the clinic can follow up on that. After an online consultation is booked, the clinic sends the patient the link to join the video call separately (it is not in the booking confirmation).",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -285,7 +285,7 @@
       }
     },
     {
-      "content": "Herbal medicine at YING MA Acupuncture & TCM Clinic is concentrated herbal granules, prescribed by a licensed herbalist (Dr. Hua) after a consultation. The assistant cannot recommend herbs, formulas or doses, or say which herbs suit a condition - a practitioner decides after consulting the patient. The free online consultation is the way to start.",
+      "content": "Herbal medicine at YING MA Acupuncture & TCM Clinic is concentrated herbal granules, prescribed by a licensed herbalist (Dr. Chunxuan Hua) after a consultation. The assistant cannot recommend herbs, formulas or doses, or say which herbs suit a condition - a practitioner decides after consulting the patient. The free online consultation is the way to start.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/treatments/herbal-medicine",
@@ -301,7 +301,7 @@
       }
     },
     {
-      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture and cupping (Dr. Ma), electro-acupuncture and TENS, moxibustion, tui-na massage, and herbal medicine as concentrated granules (Dr. Hua). Detailed descriptions of each treatment aren't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
+      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture and cupping (Dr. Ying Ma), electro-acupuncture and TENS, moxibustion, tui-na massage, and herbal medicine as concentrated granules (Dr. Chunxuan Hua). Detailed descriptions of each treatment aren't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/treatments/acupuncture",
@@ -309,20 +309,20 @@
       }
     },
     {
-      "content": "Dr. Ma is a practitioner at YING MA Acupuncture & TCM Clinic whose focus is acupuncture and cupping, and sports injuries. Further background isn't available in this assistant yet.",
+      "content": "Dr. Ying Ma is a practitioner at YING MA Acupuncture & TCM Clinic. Focus: sports medicine and rehabilitation, acupuncture and tui-na. He has 22 years of clinical experience in sports medicine, rehabilitation and physical therapy, and practised at the Beijing Xuanwu Hospital of Traditional Chinese Medicine from 2004. In March 2011 he was invited to serve as a sports medicine expert at the medical clinic of the National Olympic Sports Centre, where he cared for athletes from more than ten Chinese national teams. After moving to Vancouver with his family in 2019, he opened the Ying Ma Traditional Chinese Medicine Clinic. Areas of focus: orthopedic and sports injuries; sports medicine and rehabilitation; tui-na (Chinese therapeutic massage); acupressure; facial acupuncture; skin concerns, including severe acne; weight management.",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/about/practitioners",
-        "name": "Dr. Ma",
+        "name": "Dr. Ying Ma",
         "title": "Practitioner"
       }
     },
     {
-      "content": "Dr. Hua is a practitioner at YING MA Acupuncture & TCM Clinic whose focus is herbal medicine and TCM internal medicine. Further background isn't available in this assistant yet.",
+      "content": "Dr. Chunxuan Hua is a practitioner at YING MA Acupuncture & TCM Clinic. Focus: TCM internal medicine and herbal medicine. She has 15 years of experience in traditional Chinese medicine hospitals and clinics, including the Department of Cardiology at the Beijing Hospital of Traditional Chinese Medicine, and trained at Beijing Anzhen Hospital in cardiology, intensive care and cardiac ultrasound (2015-2016). Her clinical work covers TCM internal medicine, and she combines herbal prescriptions with acupuncture, massage and ear acupressure. Areas of focus: cardiovascular health; diabetes; other internal medicine conditions; herbal medicine. She is the licensed herbalist who prescribes the clinic's concentrated herbal granules.",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/about/practitioners",
-        "name": "Dr. Hua",
+        "name": "Dr. Chunxuan Hua",
         "title": "Practitioner"
       }
     },
@@ -368,7 +368,7 @@
       }
     },
     {
-      "content": "运动损伤护理与康复:以针灸和拔罐处理运动损伤与疼痛,并持续跟进康复阶段的调理。针灸与拔罐由马医生负责。",
+      "content": "运动损伤护理与康复:以针灸和拔罐处理运动损伤与疼痛,并持续跟进康复阶段的调理。针灸与拔罐由马瑛医师负责。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/pain-sports-injury",
@@ -449,7 +449,7 @@
       }
     },
     {
-      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。问诊时长、由哪位医师问诊以及可预约时间尚未确认,诊所可以之后跟进。 预约线上问诊后,诊所会另行把线上接入链接发给您。",
+      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。线上问诊时长约 30 分钟。由哪位医师问诊尚未确认,诊所可以之后跟进。 预约线上问诊后,诊所会另行把线上接入链接发给您。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/online-consultation",
@@ -476,7 +476,7 @@
       }
     },
     {
-      "content": "马瑛中医的中药为中药浓缩颗粒,由持牌中药师(Dr. Hua)在问诊后开具。本助手不能推荐中药、药方或剂量,也不能说明哪种药适合哪种情况——需由医师在了解您的情况后决定。免费线上问诊是第一步。",
+      "content": "马瑛中医的中药为中药浓缩颗粒,由持牌中药师(Dr. Chunxuan Hua)在问诊后开具。本助手不能推荐中药、药方或剂量,也不能说明哪种药适合哪种情况——需由医师在了解您的情况后决定。免费线上问诊是第一步。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/treatments/herbal-medicine",
@@ -494,7 +494,7 @@
       }
     },
     {
-      "content": "马瑛中医提供的治疗:针灸与拔罐(马医生)、电针与 TENS、艾灸、推拿,以及中药浓缩颗粒(Dr. Hua)。各项治疗的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
+      "content": "马瑛中医提供的治疗:针灸与拔罐(马瑛医师)、电针与 TENS、艾灸、推拿,以及中药浓缩颗粒(Dr. Chunxuan Hua)。各项治疗的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/treatments/acupuncture",
@@ -503,21 +503,21 @@
       }
     },
     {
-      "content": "马医生是马瑛中医的医师,专长为针灸、拔罐,以及运动损伤。更多背景资料暂时没有。",
+      "content": "马瑛医师是马瑛中医的医师,专长:运动医学与康复、针灸、推拿。拥有 22 年运动医学、康复与理疗临床经验,自 2004 年起在北京宣武中医医院执业。2011 年 3 月受邀担任国家奥林匹克体育中心医务室运动医学专家,为十余支国家队的运动员提供医疗服务。2019 年随家人移居温哥华后,创办了马瑛中医诊所。诊疗方向:骨科与运动损伤、运动医学与康复、推拿、穴位按压、面部美容针灸、皮肤问题(包括严重痤疮)、体重管理。",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/zh/about/practitioners",
         "lang": "zh",
-        "name": "马医生"
+        "name": "马瑛医师"
       }
     },
     {
-      "content": "Dr. Hua 是马瑛中医的医师,专长为中药与中医内科。更多背景资料暂时没有。",
+      "content": "马瑛医师是马瑛中医的医师,专长:运动医学与康复、针灸、推拿。拥有 22 年运动医学、康复与理疗临床经验,自 2004 年起在北京宣武中医医院执业。2011 年 3 月受邀担任国家奥林匹克体育中心医务室运动医学专家,为十余支国家队的运动员提供医疗服务。2019 年随家人移居温哥华后,创办了马瑛中医诊所。诊疗方向:骨科与运动损伤、运动医学与康复、推拿、穴位按压、面部美容针灸、皮肤问题(包括严重痤疮)、体重管理。",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/zh/about/practitioners",
         "lang": "zh",
-        "name": "Dr. Hua"
+        "name": "马瑛医师"
       }
     },
     {

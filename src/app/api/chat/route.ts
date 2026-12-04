@@ -184,9 +184,10 @@ free-text field, not a dropdown) and not to write symptoms or medical history th
 shows live availability, so never invent times. Slots need at least 24 hours' notice, so for
 same-day or next-morning requests suggest calling the clinic. For online consultations, the
 clinic sends the video-call link separately after booking - don't say it's in the confirmation. Phone and email are secondary options.
-Refer to practitioners only as "Dr. Ma" and "Dr. Hua" exactly as written in the reference
-material, and never state credentials, years of experience or registration numbers that aren't
-there. When something isn't in the reference material (prices, consultation length, delivery
+Refer to practitioners only by the names and titles exactly as written in the reference material
+(e.g. "Dr. Ying Ma", "Dr. Chunxuan Hua"), and never state credentials, years of experience or
+registration numbers that aren't there. Describe their background and areas of focus only - never
+imply results or effectiveness. When something isn't in the reference material (prices, consultation length, delivery
 time, which practitioner holds online consultations), say you don't have it and offer that the
 clinic can follow up by phone or email. Never ask the patient to type their name, phone number,
 ICBC claim number or health details into this chat.`,
@@ -537,6 +538,33 @@ function fixServiceLinks(reply: string, services: ServiceLink[]): string {
   });
 }
 
+// Last line of defence against invented URLs: the model once linked a
+// made-up domain for the clinic's website in a Chinese reply (the link text
+// was Chinese, so the name-based fixers above couldn't recognise it). Any
+// http(s) link whose host doesn't appear anywhere in this clinic's own
+// reference data is unlinked - the text stays, the bogus URL goes.
+// tel:/mailto: links are untouched.
+function collectHosts(urls: (string | null | undefined)[], into: Set<string>) {
+  for (const u of urls) {
+    if (!u) continue;
+    try {
+      into.add(new URL(u).hostname.toLowerCase());
+    } catch {
+      // not a URL
+    }
+  }
+}
+
+function stripUnknownLinks(reply: string, allowedHosts: Set<string>): string {
+  return reply.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (full, text: string, url: string) => {
+    try {
+      return allowedHosts.has(new URL(url).hostname.toLowerCase()) ? full : text;
+    } catch {
+      return text;
+    }
+  });
+}
+
 function buildContext(
   documents: { content: string; similarity: number }[]
 ): string {
@@ -653,7 +681,19 @@ export async function POST(req: NextRequest) {
     );
     // Backstop for banned outcome-claim wording (no-op for verticals whose
     // pack has no screenReply).
-    const screened = safetyPack.screenReply?.(fixedReply, clinic) ?? fixedReply;
+    const allowedHosts = new Set<string>(["www.google.com", "maps.google.com", "maps.app.goo.gl", "goo.gl"]);
+    collectHosts(
+      [
+        clinic?.mapsUrl,
+        ...linkables.services.map((x) => x.sourceUrl),
+        ...linkables.practitioners.map((x) => x.bookingUrl),
+        ...matches.map((m) => m.metadata?.source_url as string | undefined),
+        ...matches.flatMap((m) => m.content.match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
+      ],
+      allowedHosts
+    );
+    const linkSafeReply = stripUnknownLinks(fixedReply, allowedHosts);
+    const screened = safetyPack.screenReply?.(linkSafeReply, clinic) ?? linkSafeReply;
     const hadToken = screened.includes(BOOK_TOKEN);
     const reply = screened.replaceAll(BOOK_TOKEN, "").trim();
     const action =

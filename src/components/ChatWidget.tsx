@@ -414,6 +414,9 @@ export default function ChatWidget({
   // after the reset and get appended to the (now empty) conversation.
   function resetConversation() {
     abortControllerRef.current?.abort();
+    // "Start over" also leaves the booking form (back to the first screen).
+    setBookingOpen(false);
+    setBookingKind(undefined);
     setMessages([]);
     setInput("");
     setError(null);
@@ -470,7 +473,7 @@ export default function ChatWidget({
                 metrics, so centering via text baseline left them visibly
                 misaligned with each other even at identical padding. */}
             <div className="flex items-center gap-1">
-              {messages.length > 0 && (
+              {(messages.length > 0 || bookingOpen) && (
                 <button
                   onClick={resetConversation}
                   aria-label={ui.startOver}
