@@ -164,6 +164,9 @@ export interface NewEvent {
   attendeeEmail: string;
   attendeeName: string;
   withMeet: boolean;
+  // "none" when we send our own confirmation email instead of Google's invite.
+  sendUpdates: "all" | "none";
+  popupReminderMinutes?: number[];
 }
 
 export async function createEvent(
@@ -183,6 +186,12 @@ export async function createEvent(
     extendedProperties: { private: { bookedVia: "chatbot" } },
   };
   if (ev.location) body.location = ev.location;
+  if (ev.popupReminderMinutes?.length) {
+    body.reminders = {
+      useDefault: false,
+      overrides: ev.popupReminderMinutes.slice(0, 5).map((minutes) => ({ method: "popup", minutes })),
+    };
+  }
   if (ev.withMeet) {
     body.conferenceData = {
       createRequest: { requestId: ev.id, conferenceSolutionKey: { type: "hangoutsMeet" } },
@@ -190,7 +199,7 @@ export async function createEvent(
   }
   const url =
     `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events` +
-    `?sendUpdates=all&conferenceDataVersion=${ev.withMeet ? 1 : 0}`;
+    `?sendUpdates=${ev.sendUpdates}&conferenceDataVersion=${ev.withMeet ? 1 : 0}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
@@ -199,5 +208,15 @@ export async function createEvent(
   const data = await res.json();
   if (res.status === 409) return { duplicate: true }; // same id already exists = same booking retried
   if (!res.ok) throw new Error(`Google event insert failed: ${data.error?.message ?? res.status}`);
-  return { htmlLink: data.htmlLink, meetLink: data.hangoutLink };
+  let meetLink: string | undefined = data.hangoutLink;
+  // Meet creation can still be "pending" in the insert response - look once more.
+  if (ev.withMeet && !meetLink) {
+    await new Promise((r) => setTimeout(r, 1200));
+    const again = await fetch(
+      `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events/${ev.id}`,
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+    if (again.ok) meetLink = (await again.json()).hangoutLink;
+  }
+  return { htmlLink: data.htmlLink, meetLink };
 }

@@ -28,6 +28,17 @@ export interface BookingConfig {
   location?: string; // street address, put on in-clinic events
   clinicName?: string; // used in event titles
   services: BookingService[];
+  // Booking emails via Resend (only when RESEND_API_KEY + BOOKING_EMAIL_FROM
+  // are set; otherwise Google's own invitation is sent instead).
+  notifications?: {
+    senderName?: string; // display name on our verified sending address
+    replyTo?: string; // patient replies go here (the clinic's inbox)
+    clinicNotifyTo?: string[]; // "new booking" alerts (no patient details)
+    brandColor?: string; // hex, for the email header/button
+  };
+  // Google Calendar reminders on the clinic's event. "popup" = push
+  // notification in the Google Calendar app (phone/desktop).
+  reminders?: { popupMinutes: number[] };
 }
 
 export const WEEKDAYS: Weekday[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];

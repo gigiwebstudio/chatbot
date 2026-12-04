@@ -53,8 +53,9 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Booking form.</strong> A visitor&apos;s name, phone number, email and optional note are sent to the
-          clinic&apos;s Google Calendar as part of the appointment event (the visitor receives Google&apos;s calendar
-          invitation). We do not store these details in our own database or logs.
+          clinic&apos;s Google Calendar as part of the appointment event, and the visitor&apos;s name and email are
+          used to send them a booking confirmation email. We do not store these details in our own database or
+          logs. The clinic receives a new-booking alert that contains only the service and time.
         </li>
         <li>
           <strong>Chat messages.</strong> Messages are processed to produce an answer by our AI and search providers
@@ -75,7 +76,7 @@ export default function PrivacyPage() {
       <h2>3. Service providers</h2>
       <p>
         Hosting and data storage (Vercel, Supabase), AI and search (Anthropic, Voyage AI), bot protection
-        (Cloudflare) and Google (Calendar). These providers may process data on servers outside Canada, including
+        (Cloudflare), email delivery (Resend) and Google (Calendar). These providers may process data on servers outside Canada, including
         in the United States.
       </p>
 

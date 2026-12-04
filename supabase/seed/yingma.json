@@ -146,7 +146,18 @@
               "ko": "심한 여드름"
             }
           }
-        ]
+        ],
+        "notifications": {
+          "senderName": "YING MA Acupuncture & TCM Clinic",
+          "replyTo": "tcmmybc@gmail.com",
+          "clinicNotifyTo": [],
+          "brandColor": "#2E5A4C"
+        },
+        "reminders": {
+          "popupMinutes": [
+            60
+          ]
+        }
       }
     }
   },

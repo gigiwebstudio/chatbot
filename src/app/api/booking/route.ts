@@ -5,7 +5,8 @@ import { clientKey, UUID_RE, verifyTurnstile, withinRateLimit } from "@/lib/book
 import { createEvent, GoogleAuthError } from "@/lib/booking/google";
 import { loadBookingContext, loadBusy } from "@/lib/booking/service";
 import { computeSlots } from "@/lib/booking/slots";
-import { insertEvent } from "@/lib/supabase";
+import { emailEnabled, sendClinicAlert, sendPatientConfirmation } from "@/lib/booking/notify";
+import { getClinicContact, insertEvent } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -72,11 +73,18 @@ export async function POST(req: NextRequest) {
 
     const end = new Date(start.getTime() + service.minutes * 60_000);
     const label = localize(service.label, "en");
+    // Our own confirmation email replaces Google's invitation when Resend is
+    // configured; otherwise Google emails the patient as before.
+    const ownEmail = emailEnabled();
+    const eventId = createHash("sha256")
+      .update(`${clinicId}|${start.toISOString()}|${email.toLowerCase()}`)
+      .digest("hex")
+      .slice(0, 40);
     const clinicName = ctx.cfg.clinicName ?? "Clinic";
     const result = await createEvent(ctx.accessToken, ctx.conn.calendarId, {
       // Deterministic id (hex is valid) -> a double-click/retry of the SAME
       // booking returns 409 from Google instead of creating a second event.
-      id: createHash("sha256").update(`${clinicId}|${start.toISOString()}|${email.toLowerCase()}`).digest("hex").slice(0, 40),
+      id: eventId,
       summary: `${label} - ${name}`,
       description: [
         `Visit type: ${label} (${service.minutes} min)`,
@@ -96,7 +104,37 @@ export async function POST(req: NextRequest) {
       attendeeEmail: email,
       attendeeName: name,
       withMeet: service.kind === "online",
+      sendUpdates: ownEmail ? "none" : "all",
+      popupReminderMinutes: ctx.cfg.reminders?.popupMinutes,
     });
+
+    if (ownEmail && !result.duplicate) {
+      const clinic = await getClinicContact(clinicId);
+      const n = ctx.cfg.notifications ?? {};
+      const input = {
+        lang,
+        clinicName: clinic?.name ?? clinicName,
+        clinicPhone: clinic?.phone,
+        clinicEmail: clinic?.email,
+        senderName: n.senderName,
+        replyTo: n.replyTo,
+        brandColor: n.brandColor,
+        patientName: name,
+        patientEmail: email,
+        serviceLabel: localize(service.label, lang),
+        serviceLabelEn: label,
+        kind: service.kind,
+        minutes: service.minutes,
+        start,
+        end,
+        timeZone: ctx.cfg.timezone,
+        location: service.kind === "visit" ? ctx.cfg.location : undefined,
+        meetLink: result.meetLink,
+        eventId,
+      };
+      // Email failures never undo the booking - the event already exists.
+      await Promise.allSettled([sendPatientConfirmation(input), sendClinicAlert(input, n.clinicNotifyTo ?? [])]);
+    }
 
     void insertEvent(clinicId, UUID_RE.test(str(b.sessionId, 36)) ? str(b.sessionId, 36) : randomUUID(), "booking_created", {
       service: service.id,
