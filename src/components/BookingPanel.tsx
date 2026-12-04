@@ -237,6 +237,8 @@ export default function BookingPanel({
         callback: (tk: string) => setToken(tk),
         "expired-callback": () => setToken(""),
         language: lang === "zh" ? "zh-cn" : lang,
+        // The panel is always light; "auto" would turn dark with the OS theme.
+        theme: "light",
       });
     }
     if (window.turnstile) render();
