@@ -36,6 +36,10 @@
           "sat": [
             "09:30",
             "17:30"
+          ],
+          "sun": [
+            "10:00",
+            "17:00"
           ]
         },
         "slotStepMinutes": 30,
@@ -119,19 +123,19 @@
             "kind": "visit",
             "minutes": 60,
             "label": {
-              "en": "Weight loss / K-Slim",
-              "zh": "体重管理 / K-Slim",
-              "ko": "체중 관리 / K-Slim"
+              "en": "Weight loss / Acu-Herbal SLIM",
+              "zh": "体重管理 / Acu-Herbal SLIM",
+              "ko": "체중 관리 / Acu-Herbal SLIM"
             }
           },
           {
-            "id": "visit-k-beauty",
+            "id": "visit-beauty",
             "kind": "visit",
             "minutes": 60,
             "label": {
-              "en": "K-Beauty facial acupuncture",
-              "zh": "K-Beauty 面部针灸",
-              "ko": "K-Beauty 안면 침"
+              "en": "Beauty facial acupuncture",
+              "zh": "美容调理与面部针灸",
+              "ko": "뷰티 안면 침"
             }
           },
           {
@@ -160,28 +164,28 @@
   },
   "documents": [
     {
-      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. The clinic offers acupuncture, cupping, moxibustion, tui-na, electro-acupuncture and TENS, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, K-Beauty, K-Slim, and a free online consultation.",
+      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. The clinic offers acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, moxibustion, tui-na, auricular therapy, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, the Beauty program (therapeutic facial acupuncture), the Acu-Herbal SLIM weight program, and a free online consultation.",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/contact"
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and closed on Sunday. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380.",
+      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and Sunday, 10:00am to 5:00pm. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380.",
       "metadata": {
         "category": "hours_location",
-        "source_url": "{{SITE_URL}}/contact"
+        "source_url": "{{SITE_URL}}/about/hours-fees"
       }
     },
     {
-      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm). Don't invent appointment times or availability.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm; Sunday, 10:00am to 5:00pm). Sunday times can be booked in the form the same way as any other day. Don't invent appointment times or availability.",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/contact"
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic's nine services are: Sports Injury Care & Rehabilitation ({{SITE_URL}}/conditions/pain-sports-injury); Pediatric & Adolescent Growth and Development ({{SITE_URL}}/conditions/pediatric-growth); Prenatal & Postpartum Care ({{SITE_URL}}/conditions/womens-health); Acupuncture for ICBC Motor Vehicle Accidents ({{SITE_URL}}/icbc); Weight Loss ({{SITE_URL}}/conditions/weight); Beauty Program & Therapeutic Facial Acupuncture, called K-Beauty ({{SITE_URL}}/k-beauty); Online Consultation & Herbal Medicine Delivery ({{SITE_URL}}/online-consultation); Sciatica & Chronic Low Back Pain ({{SITE_URL}}/conditions/sciatica-low-back-pain); and Severe Acne ({{SITE_URL}}/conditions/skin-acne). When listing services, link each name to its URL here.",
+      "content": "YING MA Acupuncture & TCM Clinic's nine services are: Sports Injury Care & Rehabilitation ({{SITE_URL}}/conditions/pain-sports-injury); Pediatric & Adolescent Growth and Development ({{SITE_URL}}/conditions/pediatric-growth); Prenatal & Postpartum Care ({{SITE_URL}}/conditions/womens-health); Acupuncture for ICBC Motor Vehicle Accidents ({{SITE_URL}}/icbc); Weight Loss ({{SITE_URL}}/conditions/weight); Beauty Program & Therapeutic Facial Acupuncture, called Beauty ({{SITE_URL}}/beauty); Online Consultation & Herbal Medicine Delivery ({{SITE_URL}}/online-consultation); Sciatica & Chronic Low Back Pain ({{SITE_URL}}/conditions/sciatica-low-back-pain); and Severe Acne ({{SITE_URL}}/conditions/skin-acne). When listing services, link each name to its URL here.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/pain-sports-injury",
@@ -189,7 +193,7 @@
       }
     },
     {
-      "content": "Sports Injury Care & Rehabilitation at YING MA Acupuncture & TCM Clinic uses acupuncture and cupping for sports injuries and pain, with care that continues through the rehabilitation stage. Acupuncture and cupping are provided by Dr. Ying Ma.",
+      "content": "Pain & Sports Injury care at YING MA Acupuncture & TCM Clinic uses acupuncture and cupping for sports injuries and pain, with care that continues through the rehabilitation stage. Concerns the clinic sees in this area include tennis elbow, knee pain, ankle sprain, IT band syndrome, joint pain and numbness in the limbs. Acupuncture and cupping are provided by Dr. Ying Ma. Acupuncture, electro-acupuncture and TENS, cupping and tui-na are the treatments often used; a practitioner assesses each person, and individual outcomes can't be promised.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/pain-sports-injury",
@@ -205,7 +209,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers Prenatal & Postpartum Care. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 to ask what's involved.",
+      "content": "Women's Health at YING MA Acupuncture & TCM Clinic covers prenatal care (during pregnancy) and postpartum care (after childbirth) as supportive care. Prenatal treatments may help ease common discomforts such as back pain, muscle tension and fatigue; concerns people bring include lower back and pelvic pain, hip and leg discomfort, nausea and morning sickness, fatigue and sleep disturbances, muscle tension and swelling, and constipation and digestive discomfort. Postpartum treatments focus on supporting recovery and easing physical discomfort through gentle, individualized therapies; concerns include lower back and pelvic pain, neck and shoulder tension, muscle soreness and fatigue, sleep disturbances, breastfeeding-related discomfort, digestive issues and constipation, emotional stress, general weakness and recovery support, and stress and anxiety. Moxibustion, Chinese herbal granules and acupuncture are among the treatments commonly used, as part of individualized care. Precaution: pregnancy and postpartum treatments should be tailored to each patient's condition, with appropriate precautions and coordination with their healthcare provider. The assistant can't recommend herbs or say what suits a particular person - a practitioner decides.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/womens-health",
@@ -213,7 +217,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers Sciatica & Chronic Low Back Pain care. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 to ask what's involved.",
+      "content": "Sciatica & Low Back Pain at YING MA Acupuncture & TCM Clinic. Sciatica is a condition caused by irritation or compression of the sciatic nerve, often resulting in pain that travels from the lower back through the buttock and down one leg; it may also cause numbness, tingling or muscle weakness. Lower back pain is discomfort or pain in the lower part of the spine; it can be caused by muscle strain, poor posture, prolonged sitting or spinal conditions, and may affect daily activities and mobility. At the clinic, acupuncture, electro-acupuncture, tui-na and other TCM therapies may help relieve pain, relax tight muscles and improve mobility. This is general information, not a diagnosis - a practitioner assesses each person, and individual outcomes can't be promised.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/sciatica-low-back-pain",
@@ -221,7 +225,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers care for Severe Acne. Detailed information about this service isn't available in this assistant yet - the patient should call 778-886-2380 to ask what's involved.",
+      "content": "Skin & Severe Acne at YING MA Acupuncture & TCM Clinic. Severe acne is an advanced form of acne with numerous inflamed pimples, deep painful cysts, nodules and sometimes permanent scarring; it commonly affects the face, chest, shoulders and back. Common features include deep painful cysts and nodules, extensive redness and inflammation, persistent breakouts that may not respond to basic skincare, and a higher risk of permanent acne scars. Severe acne is more than occasional pimples - it is a significant skin condition involving deep inflammation that may require professional medical treatment. At the clinic, auricular therapy and bloodletting therapy may be used as complementary TCM approaches to help manage acne and certain other skin conditions and support skin health and overall well-being. This is general information, not a diagnosis, and individual outcomes can't be promised.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/skin-acne",
@@ -229,7 +233,7 @@
       }
     },
     {
-      "content": "Weight Loss at YING MA Acupuncture & TCM Clinic combines herbal medicine, acupuncture, electro-acupuncture and TENS, adjusted to each person - without extreme diets, extreme exercise or chemical drugs. The clinic also offers the K-Slim program. Herbal medicine is prescribed by a practitioner after a consultation, never recommended in advance.",
+      "content": "Weight Loss at YING MA Acupuncture & TCM Clinic combines herbal medicine, acupuncture, electro-acupuncture and TENS, adjusted to each person - without extreme diets, extreme exercise or chemical drugs. The clinic also offers the Acu-Herbal SLIM program ({{SITE_URL}}/acu-herbal-slim). Herbal medicine is prescribed by a practitioner after a consultation, never recommended in advance.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/weight",
@@ -237,19 +241,19 @@
       }
     },
     {
-      "content": "K-Beauty at YING MA Acupuncture & TCM Clinic is a beauty program and therapeutic facial acupuncture that looks after the health of the face and the wellbeing of the whole body. Session length, number of sessions and pricing aren't available in this assistant yet - the patient should call 778-886-2380.",
+      "content": "Beauty at YING MA Acupuncture & TCM Clinic is a beauty program and therapeutic facial acupuncture (Beauty Program & Therapeutic Facial Acupuncture) that looks after the health of the face and the wellbeing of the whole body. The patient can start with an online (video) consultation, then come to the clinic for the facial acupuncture treatment itself. Facial acupuncture fees, per visit: initial visit $130, each follow-up visit $100. How long each session takes and how many sessions are recommended aren't confirmed yet - the patient can call 778-886-2380 and the clinic can follow up.",
       "metadata": {
         "category": "service",
-        "source_url": "{{SITE_URL}}/k-beauty",
-        "service": "k-beauty"
+        "source_url": "{{SITE_URL}}/beauty",
+        "service": "beauty"
       }
     },
     {
-      "content": "K-Slim at YING MA Acupuncture & TCM Clinic is a 1 to 4 week weight program: herbal pills taken in place of a meal, alongside acupuncture, electro-acupuncture and TENS. Pricing isn't available in this assistant yet, and it isn't confirmed whether K-Slim can be done through the online consultation - the patient should call 778-886-2380. A practitioner decides what is suitable for each person.",
+      "content": "Acu-Herbal SLIM at YING MA Acupuncture & TCM Clinic is a 1 to 4 week weight program: herbal pills taken in place of a meal, alongside acupuncture, electro-acupuncture and TENS. The patient can start with an online (video) consultation; the acupuncture, electro-acupuncture and TENS parts of the program are done at the clinic, so the program itself involves visits. Fees: initial evaluation $50, initial acupuncture visit $120, each follow-up visit $100. A practitioner decides what is suitable for each person.",
       "metadata": {
         "category": "service",
-        "source_url": "{{SITE_URL}}/k-slim",
-        "service": "k-slim"
+        "source_url": "{{SITE_URL}}/acu-herbal-slim",
+        "service": "acu-herbal-slim"
       }
     },
     {
@@ -261,7 +265,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. The online consultation takes about 30 minutes. Which practitioner holds it isn't confirmed yet - the clinic can follow up on that. After an online consultation is booked, the clinic sends the patient the link to join the video call separately (it is not in the booking confirmation).",
+      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. The online consultation takes about 30 minutes. Which practitioner holds it isn't confirmed yet - the clinic can follow up on that. When an online consultation is booked in this chat, the Google Meet link to join the video call is in the booking confirmation and on the calendar event.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -269,7 +273,7 @@
       }
     },
     {
-      "content": "Payment, pickup and shipping for herbal prescriptions at YING MA Acupuncture & TCM Clinic: after the online consultation, the clinic emails a secure payment link for the prescription, valid for 14 days. The prescription can be picked up at the clinic during opening hours (Monday to Saturday, 9:30am to 5:30pm), or shipped anywhere in Canada for a flat $75. Typical delivery time isn't confirmed yet - the clinic can follow up on that.",
+      "content": "Payment, pickup and shipping for herbal prescriptions at YING MA Acupuncture & TCM Clinic: after the online consultation, the clinic emails a secure payment link for the prescription, valid for 14 days. The prescription can be picked up at the clinic during opening hours (Monday to Saturday, 9:30am to 5:30pm; Sunday, 10:00am to 5:00pm), or shipped anywhere in Canada for a flat $75. Typical delivery time isn't confirmed yet - the clinic can follow up on that.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -301,7 +305,7 @@
       }
     },
     {
-      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture and cupping (Dr. Ying Ma), electro-acupuncture and TENS, moxibustion, tui-na massage, and herbal medicine as concentrated granules (Dr. Chunxuan Hua). Detailed descriptions of each treatment aren't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
+      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture and cupping (Dr. Ying Ma), electro-acupuncture and TENS, wet cupping / bloodletting, auricular therapy, moxibustion, tui-na massage, and herbal medicine as concentrated granules (Dr. Chunxuan Hua). Each treatment has its own page on the website. A detailed description of moxibustion isn't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/treatments/acupuncture",
@@ -327,15 +331,15 @@
       }
     },
     {
-      "content": "Prices for services (first visit, follow-ups, K-Beauty, K-Slim, herbal prescriptions) at YING MA Acupuncture & TCM Clinic aren't available in this assistant yet. The only confirmed amount is the flat $75 shipping fee for herbal prescriptions anywhere in Canada. The patient can call 778-886-2380, or ask during the free online consultation.",
+      "content": "Fees at YING MA Acupuncture & TCM Clinic (CAD): Regular acupuncture - initial visit (70 minutes) $125; subsequent visit (50 minutes) $100. Facial acupuncture - initial visit $130; follow-up $100. Acu-Herbal SLIM weight program - initial evaluation $50; initial acupuncture $120; follow-up $100. Herbal granules - 3 days $45; 1 week $100 to $105. Shipping for herbal prescriptions anywhere in Canada is a flat $75. The online (video) consultation is free. For anything not listed here, don't give a price - the patient can call 778-886-2380. Giving a price for the granules is fine, but the assistant still can't recommend herbs, formulas or doses - a practitioner decides after a consultation.",
       "metadata": {
         "category": "policy",
-        "source_url": "{{SITE_URL}}/contact",
+        "source_url": "{{SITE_URL}}/about/hours-fees",
         "service": "pricing"
       }
     },
     {
-      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。诊所提供针灸、拔罐、艾灸、推拿、电针与 TENS、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、K-Beauty、K-Slim,以及免费线上问诊。",
+      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。诊所提供针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、艾灸、推拿、耳穴疗法、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、美容调理与面部针灸(Beauty)、Acu-Herbal SLIM 体重管理疗程,以及免费线上问诊。",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -343,15 +347,15 @@
       }
     },
     {
-      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日休息。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。",
+      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日 10:00–17:00。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。",
       "metadata": {
         "category": "hours_location",
-        "source_url": "{{SITE_URL}}/zh/contact",
+        "source_url": "{{SITE_URL}}/zh/about/hours-fees",
         "lang": "zh"
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内(周一至周六 9:30–17:30)致电 778-886-2380。不要自己编造可预约的时间。",
+      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内(周一至周六 9:30–17:30;周日 10:00–17:00)致电 778-886-2380。周日的时间也可以和其他日子一样在表单中预约。不要自己编造可预约的时间。",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -359,7 +363,7 @@
       }
     },
     {
-      "content": "马瑛中医的九项服务:运动损伤护理与康复({{SITE_URL}}/zh/conditions/pain-sports-injury);儿童及青少年生长发育({{SITE_URL}}/zh/conditions/pediatric-growth);产前与产后调理({{SITE_URL}}/zh/conditions/womens-health);ICBC 车祸伤针灸治疗({{SITE_URL}}/zh/icbc);体重管理({{SITE_URL}}/zh/conditions/weight);美容调理与面部针灸,即 K-Beauty({{SITE_URL}}/zh/k-beauty);线上问诊与中药配送({{SITE_URL}}/zh/online-consultation);坐骨神经痛与慢性腰痛({{SITE_URL}}/zh/conditions/sciatica-low-back-pain);严重痤疮({{SITE_URL}}/zh/conditions/skin-acne)。列出服务时,请把每个名称链接到这里对应的网址。",
+      "content": "马瑛中医的九项服务:运动损伤护理与康复({{SITE_URL}}/zh/conditions/pain-sports-injury);儿童及青少年生长发育({{SITE_URL}}/zh/conditions/pediatric-growth);产前与产后调理({{SITE_URL}}/zh/conditions/womens-health);ICBC 车祸伤针灸治疗({{SITE_URL}}/zh/icbc);体重管理({{SITE_URL}}/zh/conditions/weight);美容调理与面部针灸,即 Beauty({{SITE_URL}}/zh/beauty);线上问诊与中药配送({{SITE_URL}}/zh/online-consultation);坐骨神经痛与慢性腰痛({{SITE_URL}}/zh/conditions/sciatica-low-back-pain);严重痤疮({{SITE_URL}}/zh/conditions/skin-acne)。列出服务时,请把每个名称链接到这里对应的网址。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/pain-sports-injury",
@@ -368,7 +372,7 @@
       }
     },
     {
-      "content": "运动损伤护理与康复:以针灸和拔罐处理运动损伤与疼痛,并持续跟进康复阶段的调理。针灸与拔罐由马瑛医师负责。",
+      "content": "疼痛与运动损伤:以针灸和拔罐处理运动损伤与疼痛,并持续跟进康复阶段的调理。诊所在这一方面接诊的问题包括网球肘、膝关节疼痛、踝关节扭伤、髂胫束综合征、关节疼痛和四肢麻木。针灸与拔罐由马瑛医师负责。常用的治疗有针灸、电针与 TENS、拔罐和推拿;每个人都由医师评估,效果因人而异。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/pain-sports-injury",
@@ -377,7 +381,7 @@
       }
     },
     {
-      "content": "儿童及青少年生长发育:以温和的拔罐、艾灸和推拿调理儿童及青少年,调理方向包括便秘、食欲、健康增重、睡眠,以及少女经期疼痛。无法保证个体效果,每位孩子都需由医师评估。",
+      "content": "儿童及青少年生长发育:以温和的拔罐、艾灸和推拿调理儿童及青少年,调理方向包括便秘、食欲、健康增重、睡眠,以及少女经期疼痛。效果因人而异,每位孩子都需由医师评估。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/pediatric-growth",
@@ -386,7 +390,7 @@
       }
     },
     {
-      "content": "马瑛中医提供产前与产后调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
+      "content": "女性健康:马瑛中医为孕期(产前)和分娩后(产后)提供支持性调理。产前调理可能有助于缓解背痛、肌肉紧张和疲劳等常见不适,常见困扰包括下背痛与骨盆痛、髋部与腿部不适、恶心与孕吐、疲劳与睡眠障碍、肌肉紧张与水肿、便秘与消化不适。产后调理着重于支持身体恢复,并通过温和、因人而异的疗法缓解身体不适,常见困扰包括下背部与骨盆疼痛、颈肩紧张、肌肉酸痛与疲劳、睡眠障碍、哺乳相关不适、消化问题与便秘、情绪压力、身体虚弱与恢复支持,以及压力与焦虑。艾灸、中药浓缩颗粒和针灸是常用的治疗方式,作为个体化调理的一部分。注意:孕期与产后的治疗应根据每位患者的情况量身调整,采取适当的预防措施,并与其医疗服务提供者协调。本助手不能推荐中药,也不能说明哪种方式适合某个人,需由医师决定。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/womens-health",
@@ -395,7 +399,7 @@
       }
     },
     {
-      "content": "马瑛中医提供坐骨神经痛与慢性腰痛的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
+      "content": "坐骨神经痛与腰痛:坐骨神经痛是坐骨神经受到刺激或压迫所致,疼痛常从下背部经臀部向一侧腿部放射,也可能伴有麻木、刺痛或肌肉无力。腰痛是指脊柱下段的不适或疼痛,可由肌肉劳损、不良姿势、久坐或脊柱问题引起,并可能影响日常活动与活动度。在马瑛中医,针灸、电针、推拿等中医疗法可能有助于缓解疼痛、放松紧绷的肌肉并改善活动度。以上为一般性介绍,不是诊断;每个人都由医师评估,效果因人而异。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/sciatica-low-back-pain",
@@ -404,7 +408,7 @@
       }
     },
     {
-      "content": "马瑛中医提供严重痤疮的调理。该服务的详细介绍暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
+      "content": "皮肤与严重痤疮:严重痤疮是痤疮的进展形式,表现为大量发炎的痘痘、深部疼痛的囊肿和结节,有时会留下永久性瘢痕,常见于面部、胸部、肩部和背部。常见特征包括深部疼痛的囊肿和结节、大面积红肿与炎症、反复发作且基础护肤可能无明显改善,以及留下永久性痘痕的风险较高。严重痤疮不只是偶尔长几颗痘痘,而是一种涉及深层炎症的明显皮肤问题,可能需要专业的医疗处理。在马瑛中医,耳穴疗法和放血疗法可作为辅助的中医方法,帮助调理痤疮及部分其他皮肤问题,支持皮肤健康与整体状态。以上为一般性介绍,不是诊断,效果因人而异。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/skin-acne",
@@ -413,7 +417,7 @@
       }
     },
     {
-      "content": "体重管理:结合中药、针灸、电针与 TENS,因人而异地调整方案——无需极端节食、过度运动或化学药物。诊所另有 K-Slim 疗程。中药由医师在问诊后开具,不会事先推荐。",
+      "content": "体重管理:结合中药、针灸、电针与 TENS,因人而异地调整方案——无需极端节食、过度运动或化学药物。诊所另有 Acu-Herbal SLIM 体重管理疗程({{SITE_URL}}/zh/acu-herbal-slim)。中药由医师在问诊后开具,不会事先推荐。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/weight",
@@ -422,21 +426,21 @@
       }
     },
     {
-      "content": "K-Beauty:美容调理与面部针灸,兼顾面部健康与全身状态的调和。单次时长、疗程次数和价格暂时没有。如需了解详情,请致电 778-886-2380 咨询诊所。",
+      "content": "美容调理(Beauty)与面部针灸:兼顾面部健康与全身状态的调和。可以先通过线上(视频)问诊咨询,之后再到诊所接受面部针灸治疗。面部针灸费用(按次):初诊 $130,每次复诊 $100。每次治疗的时长和建议的疗程次数尚未确认,可致电 778-886-2380,诊所可以之后跟进。",
       "metadata": {
         "category": "service",
-        "source_url": "{{SITE_URL}}/zh/k-beauty",
+        "source_url": "{{SITE_URL}}/zh/beauty",
         "lang": "zh",
-        "service": "k-beauty-zh"
+        "service": "beauty-zh"
       }
     },
     {
-      "content": "K-Slim:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。价格暂时没有,是否可通过线上问诊进行也尚未确认。如需了解详情,请致电 778-886-2380 咨询诊所。具体是否适合,由医师判断。",
+      "content": "Acu-Herbal SLIM 体重管理:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。可以先通过线上(视频)问诊开始;疗程中的针灸、电针与 TENS 需到诊所进行,所以疗程本身需要到诊。费用:初次评估 $50,首次针灸 $120,每次复诊 $100。具体是否适合,由医师判断。",
       "metadata": {
         "category": "service",
-        "source_url": "{{SITE_URL}}/zh/k-slim",
+        "source_url": "{{SITE_URL}}/zh/acu-herbal-slim",
         "lang": "zh",
-        "service": "k-slim-zh"
+        "service": "acu-herbal-slim-zh"
       }
     },
     {
@@ -449,7 +453,7 @@
       }
     },
     {
-      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。线上问诊时长约 30 分钟。由哪位医师问诊尚未确认,诊所可以之后跟进。 预约线上问诊后,诊所会另行把线上接入链接发给您。",
+      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。线上问诊时长约 30 分钟。由哪位医师问诊尚未确认,诊所可以之后跟进。在本聊天中预约线上问诊后,Google Meet 视频链接会包含在预约确认中,也在日历活动里。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/online-consultation",
@@ -458,7 +462,7 @@
       }
     },
     {
-      "content": "中药处方的付款、自取和邮寄:问诊后,诊所会通过电子邮件发送处方的安全付款链接,有效期 14 天。可在营业时间内(周一至周六 9:30–17:30)到诊所自取,或邮寄至加拿大全境,运费统一 $75。具体送达时间尚未确认,诊所可以之后跟进。",
+      "content": "中药处方的付款、自取和邮寄:问诊后,诊所会通过电子邮件发送处方的安全付款链接,有效期 14 天。可在营业时间内(周一至周六 9:30–17:30;周日 10:00–17:00)到诊所自取,或邮寄至加拿大全境,运费统一 $75。具体送达时间尚未确认,诊所可以之后跟进。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/online-consultation",
@@ -494,7 +498,7 @@
       }
     },
     {
-      "content": "马瑛中医提供的治疗:针灸与拔罐(马瑛医师)、电针与 TENS、艾灸、推拿,以及中药浓缩颗粒(Dr. Chunxuan Hua)。各项治疗的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
+      "content": "马瑛中医提供的治疗:针灸与拔罐(马瑛医师)、电针与 TENS、刺络拔罐/放血疗法、耳穴疗法、艾灸、推拿,以及中药浓缩颗粒(Dr. Chunxuan Hua)。网站上每项治疗都有单独页面。艾灸的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/treatments/acupuncture",
@@ -521,12 +525,131 @@
       }
     },
     {
-      "content": "马瑛中医各项服务(初诊、复诊、K-Beauty、K-Slim、中药处方)的价格暂时没有。唯一确认的金额是中药处方邮寄至加拿大全境的统一运费 $75。如需了解详情,请致电 778-886-2380 咨询诊所。也可以在免费线上问诊时询问。",
+      "content": "马瑛中医费用(加元):常规针灸——初诊(70 分钟)$125;复诊(50 分钟)$100。面部针灸——初诊 $130;复诊 $100。Acu-Herbal SLIM 体重管理——初次评估 $50;首次针灸 $120;复诊 $100。中药浓缩颗粒——3 天 $45;1 周 $100–105。中药处方邮寄至加拿大全境运费统一 $75。线上(视频)问诊免费。未列出的项目请不要报价,可致电 778-886-2380 咨询诊所。可以告知颗粒的价格,但本助手仍不能推荐中药、药方或剂量,需由医师在问诊后决定。",
       "metadata": {
         "category": "policy",
-        "source_url": "{{SITE_URL}}/zh/contact",
+        "source_url": "{{SITE_URL}}/zh/about/hours-fees",
         "lang": "zh",
         "service": "pricing-zh"
+      }
+    },
+    {
+      "content": "About YING MA Acupuncture & TCM Clinic: the clinic was established in May 2023. It developed an integrated treatment approach that combines therapeutic massage (Tuina), moxibustion and acupuncture, aiming to adapt traditional Chinese medicine practices to the needs of modern healthcare and provide comprehensive, individualized treatment.",
+      "metadata": {
+        "category": "general",
+        "source_url": "{{SITE_URL}}/about",
+        "service": "about"
+      }
+    },
+    {
+      "content": "关于马瑛中医:诊所成立于 2023 年 5 月。诊所发展出结合治疗性按摩(推拿)、艾灸和针灸的一体化调理方式,希望让传统中医疗法适应现代医疗的需要,提供全面、个体化的治疗。",
+      "metadata": {
+        "category": "general",
+        "source_url": "{{SITE_URL}}/zh/about",
+        "lang": "zh",
+        "service": "about-zh"
+      }
+    },
+    {
+      "content": "Acupuncture at YING MA Acupuncture & TCM Clinic (provided by Dr. Ying Ma). For sports injuries, acupuncture uses fine needles to stimulate the body's natural healing processes, which may help relieve pain, reduce muscle tension and support recovery from injury. What to expect: patients generally report reduced localized pain and an overall sense of relaxation and well-being; these are common responses. The clinic strongly advises avoiding high-intensity exercise on the day of treatment and the following day. Individual outcomes can't be promised.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/treatments/acupuncture",
+        "service": "treatment-acupuncture"
+      }
+    },
+    {
+      "content": "针灸(马瑛医师):用于运动损伤时,以细针刺激身体自身的修复过程,可能有助于缓解疼痛、减轻肌肉紧张,并支持损伤后的恢复。治疗后的常见反应:患者通常会感到局部疼痛减轻、整体放松舒适。诊所强烈建议在治疗当天及次日避免高强度运动。效果因人而异。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/acupuncture",
+        "lang": "zh",
+        "service": "treatment-acupuncture-zh"
+      }
+    },
+    {
+      "content": "Electro-acupuncture & TENS at YING MA Acupuncture & TCM Clinic: electro-acupuncture combines traditional acupuncture with gentle electrical stimulation, and may help relieve pain, relax tight muscles and support recovery from injuries. It is commonly used for muscle pain, sports injuries and certain musculoskeletal conditions. After treatment people may notice reduced pain or discomfort in the treated area, looser muscles, easier movement, temporary tenderness or a slight aching feeling around the treated area, and feel relaxed or slightly tired. Responses vary and results can't be promised.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/treatments/electro-acupuncture-tens",
+        "service": "treatment-electro-acupuncture"
+      }
+    },
+    {
+      "content": "电针与 TENS:电针将传统针灸与温和的电刺激相结合,可能有助于缓解疼痛、放松紧绷的肌肉并支持损伤后的恢复,常用于肌肉疼痛、运动损伤及部分肌肉骨骼问题。治疗后,有人会觉得治疗部位疼痛与不适减轻、肌肉更松弛、活动更轻松,也可能出现暂时的触痛或轻微酸胀感,并感到放松或略有倦意。每个人反应不同,效果因人而异。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/electro-acupuncture-tens",
+        "lang": "zh",
+        "service": "treatment-electro-acupuncture-zh"
+      }
+    },
+    {
+      "content": "Cupping at YING MA Acupuncture & TCM Clinic (provided by Dr. Ying Ma): cupping uses special cups to create gentle suction on the skin, which may help relieve muscle tension, improve local circulation and reduce discomfort. What to expect: treated muscles may feel looser; some people notice less muscle soreness; temporary red, purple or pink circular marks may appear on the skin and usually fade within 1 to 2 weeks; the area may feel slightly sensitive for a short time; and you may feel relaxed or slightly tired afterwards. Individual outcomes can't be promised.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/treatments/cupping",
+        "service": "treatment-cupping"
+      }
+    },
+    {
+      "content": "拔罐(马瑛医师):以专用罐具在皮肤上形成温和的负压,可能有助于缓解肌肉紧张、改善局部循环并减轻不适。治疗后:治疗部位的肌肉可能感觉更松弛,部分人觉得肌肉酸痛减轻;皮肤上可能出现暂时的红色、紫色或粉色圆形印记,通常在 1–2 周内消退;治疗部位可能在短时间内略显敏感;也可能感到放松或略有倦意。效果因人而异。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/cupping",
+        "lang": "zh",
+        "service": "treatment-cupping-zh"
+      }
+    },
+    {
+      "content": "Tui-na at YING MA Acupuncture & TCM Clinic: Chinese Tuina is a traditional therapeutic massage technique that uses hands-on methods such as pressing, kneading and stretching, and may help relieve muscle tension, reduce pain and improve mobility. After treatment you may notice looser, more relaxed muscles, less soreness or stiffness, easier movement, temporary muscle tenderness similar to after exercise, and feel calm, relaxed or slightly tired. Individual outcomes can't be promised.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/treatments/tui-na",
+        "service": "treatment-tui-na"
+      }
+    },
+    {
+      "content": "推拿:中医推拿是一种传统的治疗性按摩手法,以按压、揉捏、拉伸等手法,可能有助于缓解肌肉紧张、减轻疼痛并改善活动度。治疗后,您可能会觉得肌肉更松弛、酸痛与僵硬减轻、活动更轻松,也可能出现类似运动后的暂时肌肉触痛,并感到平静、放松或略有倦意。效果因人而异。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/tui-na",
+        "lang": "zh",
+        "service": "treatment-tui-na-zh"
+      }
+    },
+    {
+      "content": "Wet cupping / bloodletting at YING MA Acupuncture & TCM Clinic: bloodletting therapy is a traditional Chinese medicine technique that involves a small, controlled release of blood at specific points, to help relieve localized pain and inflammation. In British Columbia, it must be performed by appropriately licensed and authorized practitioners within their professional scope of practice. Whether it suits a particular person is for a practitioner to decide; individual outcomes can't be promised.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/treatments/wet-cupping-bloodletting",
+        "service": "treatment-wet-cupping"
+      }
+    },
+    {
+      "content": "刺络拔罐/放血疗法:放血疗法是一种传统中医技术,在特定穴位做小量、可控的放血,以帮助缓解局部疼痛与炎症。在不列颠哥伦比亚省,此疗法必须由具备相应执照和授权的医师在其执业范围内进行。是否适合某个人,由医师判断;效果因人而异。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/wet-cupping-bloodletting",
+        "lang": "zh",
+        "service": "treatment-wet-cupping-zh"
+      }
+    },
+    {
+      "content": "Auricular therapy at YING MA Acupuncture & TCM Clinic: auricular therapy is a traditional Chinese medicine technique that stimulates specific points on the ear using small seeds, beads or needles, to help regulate body functions, relieve discomfort and promote overall well-being. Whether it suits a particular person is for a practitioner to decide; individual outcomes can't be promised.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/treatments/auricular-therapy",
+        "service": "treatment-auricular"
+      }
+    },
+    {
+      "content": "耳穴疗法:耳穴疗法是一种传统中医技术,以小籽、小珠或针刺激耳部特定穴位,有助于调节身体功能、缓解不适并促进整体健康。是否适合某个人,由医师判断;效果因人而异。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/treatments/auricular-therapy",
+        "lang": "zh",
+        "service": "treatment-auricular-zh"
       }
     }
   ]

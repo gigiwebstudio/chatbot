@@ -15,7 +15,7 @@ import { detectLanguage, type SafetyPack, type SupportedLanguage } from "./types
 // speech inserts words between the concepts ("what herbs would be good for").
 const HERB_OR_DIAGNOSIS_PATTERNS: RegExp[] = [
   // English
-  /\b(which|what|any)\s+(chinese\s+|herbal\s+)?(herbs?|herbal\s+(medicine|formulas?|remed\w*|granules?)|formulas?|granules?|supplements?)\b.{0,40}\b(should|can|could|would|do|does|for|good|best|help|take|use)\b/i,
+  /\b(which|what|any)\s+(chinese\s+|herbal\s+)?(herbs?|herbal\s+(medicine|formulas?|remed\w*|granules?)|formulas?|granules?|supplements?)\b(?!.{0,40}\b(cost|costs|price|prices|fee|fees)\b).{0,40}\b(should|can|could|would|do|does|for|good|best|help|take|use)\b/i,
   /\b(recommend|suggest|prescribe|give me)\b.{0,30}\b(herbs?|herbal|formulas?|granules?|supplements?)\b/i,
   /\b(dose|dosage)\b/i,
   // Only the "how much should I take" reading - "how much is shipping for

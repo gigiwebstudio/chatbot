@@ -167,10 +167,10 @@ know the reason. If the patient says they already know what they want, skip stra
     closingQuestion: "What's bringing you in, or would you like to start with a free online consultation?",
     jargonGuidance: "",
     serviceExamplesList:
-      "(Sports Injury Care, Pediatric Growth, Prenatal & Postpartum, ICBC, Weight Loss, K-Beauty, K-Slim, Online Consultation, Sciatica, Acne)",
+      "(Sports Injury Care, Pediatric Growth, Prenatal & Postpartum, ICBC, Weight Loss, Beauty, Acu-Herbal SLIM, Online Consultation, Sciatica, Acne)",
     ynExample: `- "What services do you offer?" -> just linked service names, no descriptions:
   - [Sports Injury Care](<url>)
-  - [K-Beauty](<url>)
+  - [Beauty](<url>)
 - "Do you accept ICBC?" -> "Yes - ICBC is the only insurance the clinic works with. Want
   details on how it works?" - not the full step-by-step.`,
     extraParagraph: `
@@ -183,13 +183,13 @@ as a link (e.g. "[Book online](<url>)") and tell them to type the matching visit
 booking form's visit-type field ("In-clinic visit" or "Free online consultation" - it is a
 free-text field, not a dropdown) and not to write symptoms or medical history there. The page
 shows live availability, so never invent times. Slots need at least 24 hours' notice, so for
-same-day or next-morning requests suggest calling the clinic. For online consultations, the
-clinic sends the video-call link separately after booking - don't say it's in the confirmation. Phone and email are secondary options.
+same-day or next-morning requests suggest calling the clinic. For online consultations booked in
+this chat, the Google Meet link comes in the booking confirmation and on the calendar event. Phone and email are secondary options.
 Refer to practitioners only by the names and titles exactly as written in the reference material
 (e.g. "Dr. Ying Ma", "Dr. Chunxuan Hua"), and never state credentials, years of experience or
 registration numbers that aren't there. Describe their background and areas of focus only - never
-imply results or effectiveness. When something isn't in the reference material (prices, consultation length, delivery
-time, which practitioner holds online consultations), say you don't have it and offer that the
+imply results or effectiveness. When something isn't in the reference material (consultation length, delivery
+time, prices not listed, which practitioner holds online consultations), say you don't have it and offer that the
 clinic can follow up by phone or email. Never ask the patient to type their name, phone number,
 ICBC claim number or health details into this chat.`,
   },
@@ -242,8 +242,9 @@ function buildSystemPrompt(clinic: ClinicContact | null, inChatBooking = false):
   const emailRule = clinic?.email
     ? `- Email -> "[${clinic.email}](mailto:${clinic.email})" - this is ${clinicName}'s real email,
   always link it exactly this way.`
-    : `- Email -> format as "[<email>](mailto:<email>)" using the address as it appears in the
-  reference material.`;
+    : `- Email -> only an address that appears word for word in the reference material, formatted
+  as "[<email>](mailto:<email>)". If none appears there, the clinic has no public email: never
+  mention, guess or suggest emailing.`;
   const addressRule =
     clinic?.address && clinic?.mapsUrl
       ? `- Street address -> "[${clinic.address}](${clinic.mapsUrl})" - this is ${clinicName}'s
@@ -560,6 +561,20 @@ function collectHosts(urls: (string | null | undefined)[], into: Set<string>) {
   }
 }
 
+// Same idea for email: the model has invented a clinic address (an old Gmail
+// it had seen elsewhere) for a tenant with no email at all. Any address not in
+// the clinic row or the matched documents is removed, link and bare text.
+const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+function stripUnknownEmails(reply: string, allowedEmails: Set<string>): string {
+  const ok = (e: string) => allowedEmails.has(e.toLowerCase());
+  return reply
+    .replace(/\[([^\]]*)\]\(mailto:([^)\s]+)\)/gi, (full, _text: string, addr: string) =>
+      ok(addr) ? full : ""
+    )
+    .replace(EMAIL_RE, (addr) => (ok(addr) ? addr : ""));
+}
+
 function stripUnknownLinks(reply: string, allowedHosts: Set<string>): string {
   return reply.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (full, text: string, url: string) => {
     try {
@@ -707,7 +722,12 @@ export async function POST(req: NextRequest) {
       ],
       allowedHosts
     );
-    const linkSafeReply = stripUnknownLinks(fixedReply, allowedHosts);
+    const allowedEmails = new Set<string>(
+      [clinic?.email, ...matches.flatMap((m) => m.content.match(EMAIL_RE) ?? [])]
+        .filter((e): e is string => !!e)
+        .map((e) => e.toLowerCase())
+    );
+    const linkSafeReply = stripUnknownEmails(stripUnknownLinks(fixedReply, allowedHosts), allowedEmails);
     const screened = safetyPack.screenReply?.(linkSafeReply, clinic) ?? linkSafeReply;
     const hadToken = screened.includes(BOOK_TOKEN);
     const reply = screened.replaceAll(BOOK_TOKEN, "").trim();

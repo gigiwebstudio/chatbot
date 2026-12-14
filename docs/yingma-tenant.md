@@ -24,15 +24,17 @@ The panel's close button posts `window.parent.postMessage({ source: "clinic-chat
 
 Code: `src/app/widget/page.tsx` (params), `src/components/ChatWidget.tsx` (`mode`, `lang`, `intent`, `accent`).
 
-## Booking: one Google Calendar appointment schedule
+## Booking: in-chat form + Google Calendar API
 
-There is no JaneApp and no Calendar API integration. Booking is a Google Calendar **appointment schedule** owned by the clinic's own Google account; the chatbot only hands over its link. Google shows live availability (working hours, buffers, lead time and existing events are configured by the clinic in Google Calendar), collects the patient's details, creates the event on the clinic's calendar and sends the confirmation. Patient details never pass through this app or its logs.
+Patients book inside the chat (`src/components/BookingPanel.tsx`). The app talks to the clinic's Google Calendar through the API (`src/lib/booking/google.ts`); there is no Google appointment-schedule link and no JaneApp.
 
-- The link lives in `supabase/seed/yingma.json` (`clinic.booking_url` and the `booking` documents, EN and zh).
-- A personal Google account can only have **one** appointment schedule, so visits and online consultations share it. The booking form has required phone and "visit type" fields; the visit-type field is **free text** (the form editor has no multiple choice), so the bot tells patients to type "In-clinic visit" or "Free online consultation". There is no fixed Meet link: for online consultations the clinic sends the patient the video link separately after booking (the clinic must agree to this).
-- Current schedule settings (set by the clinic in Google Calendar, copied into the booking documents - update both if they change): Mon-Sat 9:30-17:30 America/Vancouver, 30-minute slots, 10-minute buffer, at least 24 hours' notice, up to 60 days ahead.
-- To revoke or change: delete or edit the schedule in Google Calendar (the clinic owns it). Replace the URL in the seed and re-ingest.
-- If the clinic later moves to Google Workspace (multiple schedules, custom domain), add a second URL and split the booking documents per visit type.
+- **Connection:** the clinic owner authorizes once at `/api/google/connect?clinicId=…&secret=…` (OAuth, scopes: calendar events + freebusy). The refresh token is stored AES-256-GCM encrypted in `calendar_connections`. Currently connected to Agora's **test** Google account (see Remaining work).
+- **Slots** (`src/lib/booking/slots.ts`): opening hours from `clinic.config.booking.hours` minus the calendar's busy time (freeBusy), with `slotStepMinutes` 30, `bufferMinutes` 10, `leadHours` 24, `maxDaysAhead` 60. Hours are ours, not Google's: to change bookable days/times edit `hours` in the seed and re-ingest; nothing changes in Google Calendar. Any event on the connected calendar blocks that time.
+- **Hours now:** Mon-Sat 09:30-17:30, Sun 10:00-17:00 (Sunday added 2026-12-14), America/Vancouver. The booking documents (EN/zh) state the same - update both if they change.
+- **Services:** `clinic.config.booking.services` (online consultation 30 min, visits 60 min - durations are placeholders until the clinic confirms).
+- **Booking** (`/api/booking`): Turnstile + rate limit, then creates the event on the clinic's calendar; online consultations get a Google Meet link on the event. The patient gets a confirmation email via Resend (Google Calendar link + .ics, Meet link for online), the clinic gets a detail-free alert (`notifications.clinicNotifyTo`). If our email fails, Google's own invitation is the fallback. 30-minute popup reminder.
+- Patient details live only in the calendar event and the patient's own email; nothing is stored in Supabase or logs.
+- **To disconnect:** `/api/google/disconnect` (same secret), or revoke the app in the Google account.
 
 ## Safety (tcm_clinic pack, `src/lib/safety/tcm_clinic.ts`)
 
@@ -45,7 +47,7 @@ The "Dr." title is pending a CHCPBC check. It appears only in the practitioner/h
 
 ## Knowledge base
 
-`supabase/seed/yingma.json`: 22 English + 22 Chinese documents (`metadata.lang: "zh"`; their `service` slugs end in `-zh`, which keeps link correction language-aware). Only facts present on the website; unknowns (prices, consultation length, delivery time, who holds online consultations) are explicit "not available, the clinic can follow up" documents.
+`supabase/seed/yingma.json`: 29 English + 29 Chinese documents (`metadata.lang: "zh"`; their `service` slugs end in `-zh`, which keeps link correction language-aware). Only facts present on the website (content update of 2026-12-14: Sunday hours, published fees, Beauty / Acu-Herbal SLIM renames, treatment and condition descriptions); unknowns (consultation length, session length/number of sessions for Beauty, delivery time, who holds online consultations) are explicit "not available, the clinic can follow up" documents.
 
 The website base URL is the single `clinic.site_url` value (`{{SITE_URL}}` in documents); change it and re-ingest when the clinic gets its own domain.
 
@@ -60,7 +62,11 @@ npm run dev
 npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0ffc1120e926
 ```
 
-`scripts/test-chat.ts` → `TCM_CLINIC_SCENARIOS`: emergencies, herb/dose/diagnosis refusal, outcome claims, no online herb sales, ICBC-only, hours, services, online consultation flow, shipping fee, booking, pricing — in English and 中文. Emergency and out-of-scope cases are asserted automatically; the rest need a human read.
+`scripts/test-chat.ts` → `TCM_CLINIC_SCENARIOS`: emergencies, herb/dose/diagnosis refusal, outcome claims, no online herb sales, ICBC-only, hours, services, online consultation flow, shipping fee, booking, pricing (now answerable), Sunday hours, treatments, conditions — in English and 中文. Emergency and out-of-scope cases are asserted automatically; the rest need a human read.
+
+## Status (2026-12-14)
+- Content update of 2026-12-14 ingested into production on 2026-12-14 (58 documents).
+- Open item: the website lists "consultation without treatment, up to 30 min, $50", which conflicts with the free online consultation. **Deliberately not in the KB**; the bot keeps saying the online consultation is free. Add it only after the clinic answers.
 
 ## Status (2026-12-04)
 - Live at `booking.agoraproduction.ca` (Vercel project `chatbot-tegk`; `chatbot-tegk.vercel.app` also works). The website's `NEXT_PUBLIC_CHATBOT_IFRAME_URL` points at it.
@@ -71,7 +77,7 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 ## Remaining work
 
 ### Before launch (blocking)
-1. **Clinic calendar:** the clinic owner connects the Google account the clinic will use for its calendar (address in the client notes, not in this repo) at `/api/google/connect?clinicId=…&secret=…`. This replaces the test connection.
+1. **Clinic calendar:** the clinic owner connects the Google account the clinic will use for its calendar (a calendar without personal events, since every event blocks booking time) (address in the client notes, not in this repo) at `/api/google/connect?clinicId=…&secret=…`. This replaces the test connection.
 2. **Rotate secrets first** (see Security below), then do step 1 - rotating `BOOKING_TOKEN_KEY` invalidates the stored token, so connect after rotating.
 3. **Clinic alerts:** set `notifications.clinicNotifyTo` in the seed to the clinic's address, re-ingest.
 4. **Clinic domain** (not chosen yet): verify it in Resend, set `BOOKING_EMAIL_FROM="Bookings <booking@<clinic-domain>>"` on Vercel (replaces the test sender), set `site_url` in the seed and re-ingest, switch the website's domain.
@@ -79,10 +85,15 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 
 ### From the client
 - Service durations (now: online consultation 30 min, everything else 60 min - placeholders in `clinic.config.booking.services`).
-- Which practitioner holds online consultations; prices; herbal delivery time; service descriptions still marked TODO on the website.
+- Answer the $50 "consultation without treatment" vs free online consultation question.
+- Beauty: session length in minutes and recommended number of sessions (fees are per visit).
+- Which practitioner does which service (Beauty, Acu-Herbal SLIM, electro-acupuncture/TENS, tui-na, moxibustion, bloodletting, auricular therapy, online consultation), and whether patients can choose their practitioner (the booking form has no practitioner choice today).
+- Cancellation policy: notice (24 or 48 hours), late-cancellation and no-show fees, how to cancel, whether it applies to online consultations.
+- Herbal delivery time; moxibustion description still TODO on the website.
 - CHCPBC check on the "Dr." title and the practitioner "areas of focus" wording; proofreading of Chinese copy.
 
 ### Later / optional
+- **Supabase keep-alive** (decided 2026-12-14): a scheduled request so the free-plan project doesn't go idle. On 2026-12-14 the API briefly returned Cloudflare `526` (host `…hibernation-pool…supabase.com`) and then recovered by itself; the dashboard showed nothing to resume.
 - Korean KB documents (UI strings for `ko` already exist).
 - Keep the KB in sync with website content changes (re-run `npm run ingest -- supabase/seed/yingma.json`).
 
