@@ -3,6 +3,14 @@
 Tenant slug `yingma`, vertical `tcm_clinic`, clinic id `2d506dc4-58ad-4c17-bd7c-0ffc1120e926`.
 Website: `../yingma-website` (EN + 简体中文), which owns the launcher button.
 
+## Start here (state at 2026-12-15)
+Live on the clinic's own accounts: website `https://masclinic.ca` (iframe → `booking.agoraproduction.ca`), calendar on the Google account `info@masclinic.ca` (calendars "Ying MA Clinic Appointment" + "Blocked Time", both shared with the owner), booking emails from `booking@masclinic.ca` (Resend), clinic mail `info@masclinic.ca` forwarded to the owner's Gmail. Secrets rotated, KB re-ingested (64 docs), regression tests pass. Details in "Status (2026-12-15)" below.
+
+Next:
+1. Share the owner guide (https://claude.ai/artifact/4PHiwBUmz7Whviqt7GrSoY, private until shared) with Dr. Ma; Dr. Ma adds `info@masclinic.ca` to the Meet app and joins one test online consultation as info@.
+2. Full phone test on masclinic.ca: in-clinic + online booking → confirmation email (inbox, not spam), clinic alert, reply lands in the owner's Gmail, Blocked Time event (all-day set to Busy) hides slots. Delete test events after.
+3. Launch day (website repo): `NEXT_PUBLIC_SITE_ENV=production` + redeploy to drop `noindex`; CHCPBC / Chinese copy checks. Cross-project order: `../yingma-website/docs/launch-plan.md`.
+
 ## Panel mode (host-provided launcher)
 
 The website opens the chatbot itself in an iframe, so the widget renders only the open chat panel.
@@ -115,7 +123,7 @@ Done on 2026-12-15: secrets rotated, clinic calendar connected (`info@masclinic.
 - Keep the KB in sync with website content changes (re-run `npm run ingest -- supabase/seed/yingma.json`).
 
 ## Security notes (review 2026-12-04)
-- **Secrets rotated 2026-12-15:** `GOOGLE_CLIENT_SECRET`, `BOOKING_ADMIN_SECRET` (again after the clinic connected), `BOOKING_TOKEN_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` (now a sending-only key for masclinic.ca). New values were entered through a local script with hidden input and never shown in the session. To rotate again: update `.env.local` and the `chatbot-tegk` Vercel env, redeploy; rotating `BOOKING_TOKEN_KEY` means the clinic must reconnect the calendar.
+- **Secrets rotated 2026-12-15:** `GOOGLE_CLIENT_SECRET`, `BOOKING_ADMIN_SECRET` (again after the clinic connected), `BOOKING_TOKEN_KEY`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` (now a sending-only key for masclinic.ca). New values were entered through a local script with hidden input and never shown in the session. To rotate again: `bash scripts/rotate-secrets.sh [google|turnstile|resend|admin]` in your own terminal (updates `.env.local` and the `chatbot-tegk` production env without printing values; YING MA connect links go to `~/yingma-connect-links.txt`), then redeploy; rotating `BOOKING_TOKEN_KEY` means the clinic must reconnect the calendar.
 - `BOOKING_ADMIN_SECRET` travels in the connect/disconnect URL (it ends up in Vercel request logs and browser history). Share the connect link only directly with the clinic owner, and rotate the secret after the clinic has connected.
 - Public endpoints: `/api/chat` (60 msgs / 10 min per hashed IP, message ≤ 2000 chars, history capped), `/api/booking/slots` (60 / 10 min), `/api/booking` (5 / hour + Turnstile + honeypot; production fails closed without a Turnstile secret). The limiter fails open if the database is unreachable.
 - The booking form can make the clinic send a confirmation email to whatever address is typed. Mitigations: Turnstile, rate limit, and the name field rejects URLs/addresses so the email can't carry a stranger's link.
