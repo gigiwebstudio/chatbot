@@ -41,13 +41,13 @@ Patients book inside the chat (`src/components/BookingPanel.tsx`). The app talks
 1. Emergency gate (EN/KO/ZH, shared with the `clinic` pack) → 911 + clinic contact, before any LLM call.
 2. Herb / formula / dose / diagnosis gate (EN/ZH/KO regexes) → canned reply pointing to the free online consultation, before any LLM call. Response has `outOfScope: true`.
 3. Outcome-claim screen on the LLM reply (`cure`, `guarantee`, 治愈, 保证, …) → replaced with a safe reply.
-4. Prompt rules (`VERTICAL_PROMPTS.tcm_clinic` in `src/app/api/chat/route.ts`): no diagnosis or herb advice, no testimonials, ICBC is the only insurance, no online herb sales, practitioners are named only as in the KB ("Dr. Ying Ma", "Dr. Chunxuan Hua"; zh 马瑛医师).
+4. Prompt rules (`VERTICAL_PROMPTS.tcm_clinic` in `src/app/api/chat/route.ts`): keep answers short (simple question → a sentence or two; anything clinical → offer a visit / the free online consultation, acupuncture → Dr. Ying Ma, herbs → Dr. Chunxuan Hua); no diagnosis or herb advice, no testimonials, ICBC is the only insurance, no online herb sales, practitioners are named only as in the KB ("Dr. Ying Ma", "Dr. Chunxuan Hua"; zh 马瑛医师).
 
 The "Dr." title is pending a CHCPBC check. It appears only in the practitioner/herbal documents of `supabase/seed/yingma.json` (`Dr. Ying Ma`, `Dr. Chunxuan Hua`; zh uses 马瑛医师) — change it there and re-ingest.
 
 ## Knowledge base
 
-`supabase/seed/yingma.json`: 29 English + 29 Chinese documents (`metadata.lang: "zh"`; their `service` slugs end in `-zh`, which keeps link correction language-aware). Only facts present on the website (content update of 2026-12-14: Sunday hours, published fees, Beauty / Acu-Herbal SLIM renames, treatment and condition descriptions); unknowns (consultation length, session length/number of sessions for Beauty, delivery time, who holds online consultations) are explicit "not available, the clinic can follow up" documents.
+`supabase/seed/yingma.json`: 32 English + 32 Chinese documents (`metadata.lang: "zh"`; their `service` slugs end in `-zh`, which keeps link correction language-aware). Only facts present on the website (content update of 2026-12-14: Sunday hours, published fees, Beauty / Acu-Herbal SLIM renames, treatment and condition descriptions); client answers of 2026-12-14, round 2: consultation fee, cancellation, treatment length, who does what, Beauty course, shipping times, ICBC direct billing, eczema; unknowns (ICBC claim steps / what to bring, moxibustion description) are explicit "not available, the clinic can follow up" documents.
 
 The website base URL is the single `clinic.site_url` value (`{{SITE_URL}}` in documents); change it and re-ingest when the clinic gets its own domain.
 
@@ -66,7 +66,8 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 
 ## Status (2026-12-14)
 - Content update of 2026-12-14 ingested into production on 2026-12-14 (58 documents).
-- Open item: the website lists "consultation without treatment, up to 30 min, $50", which conflicts with the free online consultation. **Deliberately not in the KB**; the bot keeps saying the online consultation is free. Add it only after the clinic answers.
+- Client answers (round 2, 2026-12-14) are in the seed: in-clinic consultation $50 (up to 30 min, no treatment) and online consultation free (30 min, Dr. Chunxuan Hua); 24-hour cancellation, late cancellations not refunded; regular acupuncture 70/50 min, other treatments about 1 hour; Dr. Ying Ma does all acupuncture and hands-on treatments, Dr. Hua all herbal medicine; Beauty course 5-10 sessions; shipping regular $30 / 5-6 business days, express $75 / 2-3 business days; ICBC billed directly; eczema. **Not yet ingested** (waiting for confirmation).
+- Fixed: the zh practitioner documents were two copies of Dr. Ying Ma's; the second is now Chunxuan Hua 医师.
 
 ## Status (2026-12-04)
 - Live at `booking.agoraproduction.ca` (Vercel project `chatbot-tegk`; `chatbot-tegk.vercel.app` also works). The website's `NEXT_PUBLIC_CHATBOT_IFRAME_URL` points at it.
@@ -84,13 +85,12 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 5. **Website contact email:** decide whether the old Gmail on the website is removed or replaced (chatbot currently shows phone only).
 
 ### From the client
-- Service durations (now: online consultation 30 min, everything else 60 min - placeholders in `clinic.config.booking.services`).
-- Answer the $50 "consultation without treatment" vs free online consultation question.
-- Beauty: session length in minutes and recommended number of sessions (fees are per visit).
-- Which practitioner does which service (Beauty, Acu-Herbal SLIM, electro-acupuncture/TENS, tui-na, moxibustion, bloodletting, auricular therapy, online consultation), and whether patients can choose their practitioner (the booking form has no practitioner choice today).
-- Cancellation policy: notice (24 or 48 hours), late-cancellation and no-show fees, how to cancel, whether it applies to online consultations.
-- Herbal delivery time; moxibustion description still TODO on the website.
-- CHCPBC check on the "Dr." title and the practitioner "areas of focus" wording; proofreading of Chinese copy.
+- "Express facial skin care" (20-30 min): not in the KB and the bot must not mention it until confirmed.
+- ICBC claim steps and what to bring.
+- Moxibustion description; other conditions besides eczema; other skin conditions; pediatric growth/height wording (regulatory).
+- Clinic email address for patients (the website says cancel "by phone or email"; the bot says phone only, because the clinic has no published address yet - see the domain item above).
+- Booking durations: `clinic.config.booking.services` still uses 60 min for every visit. Regular acupuncture is 70 min initial / 50 min follow-up, other treatments about 1 hour - decide whether to split initial/follow-up acupuncture in the booking form.
+- CHCPBC check on the "Dr." title and the practitioner "areas of focus" wording; Chinese name for Dr. Chunxuan Hua; proofreading of Chinese copy.
 
 ### Later / optional
 - **Supabase keep-alive** (decided 2026-12-14): a scheduled request so the free-plan project doesn't go idle. On 2026-12-14 the API briefly returned Cloudflare `526` (host `…hibernation-pool…supabase.com`) and then recovered by itself; the dashboard showed nothing to resume.
