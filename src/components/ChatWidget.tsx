@@ -110,6 +110,16 @@ const UI_STRINGS: Record<
   },
 };
 
+// Input placeholder override for verticals whose knowledge base isn't in all
+// three languages (YING MA's is English + Chinese only, so don't invite Korean).
+const PLACEHOLDER_BY_VERTICAL: Record<string, Partial<Record<Lang, string>>> = {
+  tcm_clinic: {
+    en: "Type in English or 中文...",
+    zh: "可用中文或 English 输入...",
+    ko: "English 또는 中文로 입력하세요...",
+  },
+};
+
 // Localized quick replies for verticals that serve a multilingual audience
 // (falls back to QUICK_REPLIES_BY_VERTICAL, English-only, when a vertical/lang
 // pair isn't listed here).
@@ -617,7 +627,7 @@ export default function ChatWidget({
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                placeholder={ui.placeholder}
+                placeholder={PLACEHOLDER_BY_VERTICAL[vertical]?.[lang] ?? ui.placeholder}
                 // 16px (text-base) is the iOS Safari/WebKit threshold below
                 // which focusing an input auto-zooms the page - stay at that
                 // on narrow (phone) viewports, but match the rest of the UI's

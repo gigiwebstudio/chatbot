@@ -597,6 +597,25 @@ function stripUnknownLinks(reply: string, allowedHosts: Set<string>): string {
   });
 }
 
+// Bilingual tenants (supabase/seed/yingma.json) keep every document twice: an
+// English edition and a Chinese one (metadata.lang "zh"). Given both, the
+// model sometimes answered an English question in Chinese because the zh twin
+// ranked first. Keep the edition in the patient's language: Chinese documents
+// for a Chinese message, the English ones otherwise (Korean is answered from
+// English). Tenants without zh documents are unaffected.
+function pickLanguageEdition<T extends { metadata?: Record<string, unknown> | null }>(
+  matches: T[],
+  lang: string
+): T[] {
+  const isZh = (m: T) => m.metadata?.lang === "zh";
+  if (!matches.some(isZh)) return matches;
+  if (lang === "zh") {
+    const zh = matches.filter(isZh);
+    return zh.length >= 3 ? zh : [...zh, ...matches.filter((m) => !isZh(m))];
+  }
+  return matches.filter((m) => !isZh(m));
+}
+
 function buildContext(
   documents: { content: string; similarity: number }[]
 ): string {
@@ -689,7 +708,10 @@ export async function POST(req: NextRequest) {
     // judgment is left to Claude via the system prompt ("say so honestly" when
     // the answer isn't in the reference material), which can read the
     // retrieved text and decide.
-    const matches = await matchDocuments(clinicId, queryEmbedding, 8, 0.2);
+    const matches = pickLanguageEdition(
+      await matchDocuments(clinicId, queryEmbedding, 12, 0.2),
+      detectLanguage(message)
+    ).slice(0, 8);
     const context = buildContext(matches);
 
     // 3. Ask Claude Haiku, grounded in the retrieved context
