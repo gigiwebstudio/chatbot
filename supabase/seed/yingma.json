@@ -7,7 +7,7 @@
     "address": "16670 21A Ave, Surrey, BC V3Z 9X9",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=16670+21A+Ave+Surrey+BC+V3Z+9X9",
     "vertical": "tcm_clinic",
-    "site_url": "https://yingma-website.vercel.app",
+    "site_url": "https://masclinic.ca",
     "config": {
       "booking": {
         "provider": "google_calendar",

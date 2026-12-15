@@ -71,7 +71,7 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 - Domain `masclinic.ca` (Squarespace DNS) verified in Resend (us-east-1); `BOOKING_EMAIL_FROM="Bookings <booking@masclinic.ca>"`, sending-only key `clinic-chatbot-masclinic`. DMARC is Squarespace's default (`p=none`).
 - `info@masclinic.ca` forwards to the owner's Gmail (Squarespace forwarding / Mailgun MX). Seed: `clinic.email` and `notifications.clinicNotifyTo` = `info@masclinic.ca`; contact and cancellation documents (EN/zh) now give the email too. Patient confirmations reply-to `info@`.
 - Re-ingested into production (64 documents, includes the round-2 client answers).
-- Still `site_url = https://yingma-website.vercel.app`: change it and re-ingest once the website is served on masclinic.ca.
+- Website now served on `https://masclinic.ca` (`www` → apex 308). `site_url = https://masclinic.ca`, re-ingested; all 44 KB link paths return 200 on the new domain. Squarespace web records were replaced with Vercel's; the mail records (Mailgun MX/SPF, `_dmarc`, Resend `send` / `rsend` / `resend._domainkey`) stay.
 
 ## Status (2026-12-14)
 - Content update of 2026-12-14 ingested into production on 2026-12-14 (58 documents).
