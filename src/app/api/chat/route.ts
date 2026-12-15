@@ -221,6 +221,10 @@ const BOOK_TOKEN = "[[BOOK]]";
 // Deterministic backstop for the model forgetting the token: obvious
 // "I want to book" wording in the patient's message still shows the button.
 const BOOK_INTENT_RE = /\b(book|booking|appointment|reserve|schedule)\b|预约|預約|约诊|約診|挂号|掛號|예약/i;
+// Cancelling or changing an existing booking mentions "appointment"/预约/예약
+// too, but goes to the clinic by phone/email - no "Book now" button then.
+const CANCEL_INTENT_RE =
+  /\b(cancel\w*|reschedul\w*|postpone\w*|no[- ]show)\b|\bchange\b[^.?!]*\b(appointment|booking|time|date)\b|\bmove\b[^.?!]*\b(appointment|booking)\b|取消|改约|改約|改期|更改预约|更改預約|취소|변경|미루/i;
 
 function buildBookingParagraph(v: VerticalPromptConfig): string {
   return `
@@ -740,7 +744,9 @@ export async function POST(req: NextRequest) {
     const hadToken = screened.includes(BOOK_TOKEN);
     const reply = screened.replaceAll(BOOK_TOKEN, "").trim();
     const action =
-      inChatBooking && (hadToken || BOOK_INTENT_RE.test(message)) ? ("book" as const) : undefined;
+      inChatBooking && !CANCEL_INTENT_RE.test(message) && (hadToken || BOOK_INTENT_RE.test(message))
+        ? ("book" as const)
+        : undefined;
 
     return NextResponse.json({
       reply,
