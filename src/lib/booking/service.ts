@@ -23,5 +23,8 @@ export async function loadBookingContext(clinicId: string): Promise<BookingConte
 
 export async function loadBusy(ctx: BookingContext): Promise<Busy[]> {
   const { from, to } = windowFor(ctx.cfg);
-  return freeBusy(ctx.accessToken, ctx.conn.calendarId, from, to, ctx.cfg.timezone);
+  // The booking calendar plus any "block" calendars (time off, holidays): busy
+  // time on any of them is not offered.
+  const ids = [ctx.conn.calendarId, ...(ctx.cfg.blockCalendarIds ?? [])];
+  return freeBusy(ctx.accessToken, ids, from, to, ctx.cfg.timezone);
 }

@@ -128,11 +128,12 @@ export async function deleteConnection(clinicId: string) {
 
 export async function freeBusy(
   accessToken: string,
-  calendarId: string,
+  calendarIds: string[],
   from: Date,
   to: Date,
   timeZone: string
 ): Promise<Busy[]> {
+  const ids = [...new Set(calendarIds)];
   const res = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {
     method: "POST",
     headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
@@ -140,17 +141,23 @@ export async function freeBusy(
       timeMin: from.toISOString(),
       timeMax: to.toISOString(),
       timeZone,
-      items: [{ id: calendarId }],
+      items: ids.map((id) => ({ id })),
     }),
   });
   const data = await res.json();
   if (!res.ok) throw new Error(`Google freeBusy failed: ${data.error?.message ?? res.status}`);
-  const cal = data.calendars?.[calendarId];
-  if (cal?.errors?.length) throw new Error(`Google freeBusy calendar error: ${cal.errors[0].reason}`);
-  return ((cal?.busy ?? []) as { start: string; end: string }[]).map((b) => ({
-    start: new Date(b.start),
-    end: new Date(b.end),
-  }));
+  // Fail closed: if any calendar can't be read (deleted, unshared, typo in a
+  // block calendar id), offer nothing rather than slots that may be blocked.
+  const busy: Busy[] = [];
+  for (const id of ids) {
+    const cal = data.calendars?.[id];
+    if (!cal) throw new Error(`Google freeBusy: no result for calendar ${id}`);
+    if (cal.errors?.length) throw new Error(`Google freeBusy calendar error (${id}): ${cal.errors[0].reason}`);
+    for (const b of (cal.busy ?? []) as { start: string; end: string }[]) {
+      busy.push({ start: new Date(b.start), end: new Date(b.end) });
+    }
+  }
+  return busy;
 }
 
 export interface NewEvent {

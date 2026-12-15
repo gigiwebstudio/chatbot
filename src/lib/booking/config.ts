@@ -28,6 +28,11 @@ export interface BookingConfig {
   location?: string; // street address, put on in-clinic events
   clinicName?: string; // used in event titles
   services: BookingService[];
+  // Extra Google calendars whose busy time also blocks booking (e.g. a
+  // "time off" calendar). Ids from Calendar settings -> "Integrate calendar";
+  // the connected account must be able to see them. Bookings still go to the
+  // connected calendar only.
+  blockCalendarIds?: string[];
   // Booking emails via Resend (only when RESEND_API_KEY + BOOKING_EMAIL_FROM
   // are set; otherwise Google's own invitation is sent instead).
   notifications?: {
