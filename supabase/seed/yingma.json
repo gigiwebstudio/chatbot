@@ -150,6 +150,9 @@
             }
           }
         ],
+        "blockCalendarIds": [
+          "e2891b6a103f63ee54919b7f23ee2df74624119679ac58adb465e301f9fe0911@group.calendar.google.com"
+        ],
         "notifications": {
           "senderName": "YING MA Acupuncture & TCM Clinic",
           "clinicNotifyTo": [
