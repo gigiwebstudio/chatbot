@@ -12,6 +12,8 @@ import {
 } from "@/lib/supabase";
 import { detectLanguage, getSafetyPack } from "@/lib/safety";
 import { getBookingConfig } from "@/lib/booking/config";
+import { fillSchedulePlaceholders, loadSchedule, SCHEDULE_PLACEHOLDER_RE, type ClinicSchedule } from "@/lib/booking/schedule";
+import { dateInZone } from "@/lib/booking/tz";
 import { getConnection } from "@/lib/booking/google";
 import { clientKey, withinRateLimit } from "@/lib/booking/guards";
 
@@ -616,6 +618,33 @@ function pickLanguageEdition<T extends { metadata?: Record<string, unknown> | nu
   return matches.filter((m) => !isZh(m));
 }
 
+// Hours in the knowledge base are placeholders filled from the clinic's live
+// schedule (the order platform's "Hours & closures" tab), so the chat never
+// quotes hours that staff have since changed. Only fetched when a retrieved
+// document needs it.
+async function fillLiveSchedule<T extends { content: string; metadata?: Record<string, unknown> | null }>(
+  clinicId: string,
+  matches: T[]
+): Promise<T[]> {
+  if (!matches.some((m) => SCHEDULE_PLACEHOLDER_RE.test(m.content))) return matches;
+  let schedule: ClinicSchedule | null = null;
+  let timezone = "America/Vancouver";
+  try {
+    const cfg = await getBookingConfig(clinicId);
+    if (cfg) {
+      timezone = cfg.timezone;
+      schedule = await loadSchedule(cfg);
+    }
+  } catch (err) {
+    console.error("Live schedule unavailable for chat:", err instanceof Error ? err.message : err);
+  }
+  const today = dateInZone(new Date(), timezone);
+  return matches.map((m) => ({
+    ...m,
+    content: fillSchedulePlaceholders(m.content, m.metadata?.lang === "zh" ? "zh" : "en", schedule, today),
+  }));
+}
+
 function buildContext(
   documents: { content: string; similarity: number }[]
 ): string {
@@ -708,10 +737,10 @@ export async function POST(req: NextRequest) {
     // judgment is left to Claude via the system prompt ("say so honestly" when
     // the answer isn't in the reference material), which can read the
     // retrieved text and decide.
-    const matches = pickLanguageEdition(
-      await matchDocuments(clinicId, queryEmbedding, 12, 0.2),
-      detectLanguage(message)
-    ).slice(0, 8);
+    const matches = await fillLiveSchedule(
+      clinicId,
+      pickLanguageEdition(await matchDocuments(clinicId, queryEmbedding, 12, 0.2), detectLanguage(message)).slice(0, 8)
+    );
     const context = buildContext(matches);
 
     // 3. Ask Claude Haiku, grounded in the retrieved context

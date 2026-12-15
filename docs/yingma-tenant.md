@@ -4,11 +4,11 @@ Tenant slug `yingma`, vertical `tcm_clinic`, clinic id `2d506dc4-58ad-4c17-bd7c-
 Website: `../yingma-website` (EN + 简体中文), which owns the launcher button.
 
 ## Start here (state at 2026-12-15)
-Live on the clinic's own accounts: website `https://masclinic.ca` (iframe → `booking.agoraproduction.ca`), calendar on the Google account `info@masclinic.ca` (calendars "Ying MA Clinic Appointment" + "Blocked Time", both shared with the owner), booking emails from `booking@masclinic.ca` (Resend), clinic mail `info@masclinic.ca` forwarded to the owner's Gmail. Secrets rotated, KB re-ingested (64 docs), regression tests pass. Details in "Status (2026-12-15)" below.
+Live on the clinic's own accounts: website `https://masclinic.ca` (iframe → `booking.agoraproduction.ca`), calendar on the Google account `info@masclinic.ca` (calendar "Ying MA Clinic Appointment", shared with the owner; the old "Blocked Time" calendar is retired), opening hours / closures / blocked times on the order platform's "Hours & closures" tab, booking emails from `booking@masclinic.ca` (Resend), clinic mail `info@masclinic.ca` forwarded to the owner's Gmail. Secrets rotated, KB re-ingested (64 docs), regression tests pass. Details in "Status (2026-12-15)" below.
 
 Next:
 1. Share the owner guide (https://claude.ai/artifact/4PHiwBUmz7Whviqt7GrSoY, private until shared) with Dr. Ma; Dr. Ma adds `info@masclinic.ca` to the Meet app and joins one test online consultation as info@.
-2. Full phone test on masclinic.ca: in-clinic + online booking → confirmation email (inbox, not spam), clinic alert, reply lands in the owner's Gmail, Blocked Time event (all-day set to Busy) hides slots. Delete test events after.
+2. Full phone test on masclinic.ca: in-clinic + online booking → confirmation email (inbox, not spam), clinic alert, reply lands in the owner's Gmail, a closure and a blocked time added on the order platform's "Hours & closures" tab hide those slots (within a minute). Delete test events/blocks after.
 3. Launch day (website repo): `NEXT_PUBLIC_SITE_ENV=production` + redeploy to drop `noindex`; CHCPBC / Chinese copy checks. Cross-project order: `../yingma-website/docs/launch-plan.md`.
 
 ## Panel mode (host-provided launcher)
@@ -37,9 +37,11 @@ Code: `src/app/widget/page.tsx` (params), `src/components/ChatWidget.tsx` (`mode
 Patients book inside the chat (`src/components/BookingPanel.tsx`). The app talks to the clinic's Google Calendar through the API (`src/lib/booking/google.ts`); there is no Google appointment-schedule link and no JaneApp.
 
 - **Connection:** the clinic owner authorizes once at `/api/google/connect?clinicId=…&secret=…` (OAuth, scopes: calendar events + freebusy). The refresh token is stored AES-256-GCM encrypted in `calendar_connections`. Connected to the clinic's Google account `info@masclinic.ca` (since 2026-12-15); its primary calendar is named "Ying MA Clinic Appointment" and is shared (edit access) with the owner's personal Gmail.
-- **Slots** (`src/lib/booking/slots.ts`): opening hours from `clinic.config.booking.hours` minus the calendar's busy time (freeBusy), with `slotStepMinutes` 30, `bufferMinutes` 10, `leadHours` 24, `maxDaysAhead` 60. Hours are ours, not Google's: to change bookable days/times edit `hours` in the seed and re-ingest; nothing changes in Google Calendar. Any event on the connected calendar blocks that time.
-- **Time off / blocks:** a separate "Blocked Time" calendar in the `info@masclinic.ca` account (shared with the owner's personal Gmail) is listed in `clinic.config.booking.blockCalendarIds`. Any busy event on it hides those slots; bookings still go to the primary calendar. All-day events must be set to "Busy" (Google's default for all-day is "Free"). If that calendar is deleted or unshared, no slots are offered at all (fail closed) - remove the id from the seed and re-ingest.
-- **Hours now:** Mon-Sat 09:30-17:30, Sun 10:00-17:00 (Sunday added 2026-12-14), America/Vancouver. The booking documents (EN/zh) state the same - update both if they change.
+- **One schedule (since 2026-12-15):** opening hours, whole-day closures and part-day blocked times are edited by clinic staff on the order platform: `/admin/t/yingma/hours` ("Hours & closures", location "YING MA Clinic" `b2e8951f-5062-4df6-8f68-c562b224b841`). The same hours are the herb pickup hours. The chatbot reads them from `GET <ORDER_PLATFORM_URL>/api/schedule` (Bearer `ORDER_PLATFORM_SCHEDULE_TOKEN` = the platform's `SCHEDULE_API_TOKEN`; set both with `bash scripts/rotate-secrets.sh schedule`), cached 60 s per server instance. Config: `clinic.config.booking.schedule = { source: "order_platform", tenant: "yingma", locationId }` (`src/lib/booking/schedule.ts`). If the schedule can't be read, no slots are offered (fail closed) and the chat says to call for hours.
+- **Slots** (`src/lib/booking/slots.ts`): every opening range of the day, minus closures, minus blocked times (exactly, no buffer), minus the Google calendar's busy time (freeBusy, with `bufferMinutes` 10); `slotStepMinutes` 30, `leadHours` 24, `maxDaysAhead` 60. Any event the owner puts on the connected calendar still blocks that time.
+- **Hours in answers:** the KB documents say `{{OPENING_HOURS}}` / `{{UPCOMING_CLOSURES}}` instead of fixed hours; the chat fills them per question from the live schedule in the document's language (closures in the next 60 days). Nothing to re-ingest when hours change. The website (`../yingma-website` `src/content/clinic.ts`) still states hours statically.
+- **Retired:** the Google "Blocked Time" calendar and `blockCalendarIds` (its two events, Dec 24 from 1 pm and Dec 25, moved to the dashboard). Tenants without `schedule` still use static `booking.hours` (+ optional `blockCalendarIds`).
+- **Hours now:** Mon-Sat 09:30-17:30, Sun 10:00-17:00, America/Vancouver (on the dashboard).
 - **Services:** `clinic.config.booking.services` (online consultation 30 min, visits 60 min - durations are placeholders until the clinic confirms).
 - **Booking** (`/api/booking`): Turnstile + rate limit, then creates the event on the clinic's calendar; online consultations get a Google Meet link on the event. The patient gets a confirmation email via Resend (Google Calendar link + .ics, Meet link for online), the clinic gets a detail-free alert (`notifications.clinicNotifyTo`). If our email fails, Google's own invitation is the fallback. 30-minute popup reminder.
 - Patient details live only in the calendar event and the patient's own email; nothing is stored in Supabase or logs.
@@ -72,6 +74,7 @@ npm run ingest -- supabase/seed/yingma.json   # re-embeds this clinic only
 ## Tests
 
 ```
+npm run test:schedule   # slot math + hours wording, no network
 npm run dev
 npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0ffc1120e926
 ```

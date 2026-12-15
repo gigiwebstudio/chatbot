@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     // (inside opening hours, past the lead time, not overlapping anything
     // booked since the patient loaded the list).
     const busy = await loadBusy(ctx);
-    const offered = computeSlots(ctx.cfg, service, busy).some((d) => d.slots.includes(start.toISOString()));
+    const offered = computeSlots(ctx.cfg, ctx.schedule, service, busy).some((d) => d.slots.includes(start.toISOString()));
     if (!offered) return bad("That time was just taken. Please pick another.", 409);
 
     const end = new Date(start.getTime() + service.minutes * 60_000);

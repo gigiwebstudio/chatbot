@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     if (!service) return NextResponse.json({ error: "Unknown service" }, { status: 400 });
     const busy = await loadBusy(ctx);
     return NextResponse.json(
-      { timezone: ctx.cfg.timezone, days: computeSlots(ctx.cfg, service, busy) },
+      { timezone: ctx.cfg.timezone, days: computeSlots(ctx.cfg, ctx.schedule, service, busy) },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (err) {

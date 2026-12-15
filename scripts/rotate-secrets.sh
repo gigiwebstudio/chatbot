@@ -8,6 +8,8 @@
 #   bash scripts/rotate-secrets.sh admin      # rotate BOOKING_ADMIN_SECRET only (after the clinic has connected)
 #   bash scripts/rotate-secrets.sh google     # re-enter GOOGLE_CLIENT_SECRET only
 #   bash scripts/rotate-secrets.sh turnstile  # re-enter TURNSTILE_SECRET_KEY only
+#   bash scripts/rotate-secrets.sh schedule   # new shared token chatbot <-> order platform
+#                                             # (ORDER_PLATFORM_SCHEDULE_TOKEN here = SCHEDULE_API_TOKEN there)
 #
 # Interactive (hidden input) - run it in a real terminal, not through Claude's
 # shell, so pasted values never reach a session log. Connect/disconnect links
@@ -78,6 +80,27 @@ EOF
   echo "  ✓ connect/disconnect links written to $URL_FILE (only you can read it)"
 }
 
+# The order platform (agency team) serves /api/schedule; the chatbot reads it.
+OP_SCOPE="team_XPAp5b8evy9bWrwMwp1LZkxe"
+OP_PROJECT="order-platform"
+OP_URL="https://order-platform-jet.vercel.app"
+OP_ENV_FILE="../order-platform/.env.local"
+
+schedule_token() {
+  NEWVAL=$(openssl rand -hex 32)
+  rotate ORDER_PLATFORM_SCHEDULE_TOKEN
+  local tmp; tmp=$(mktemp -d)
+  ( cd "$tmp" && $VC link --yes --project "$OP_PROJECT" --scope "$OP_SCOPE" >/dev/null \
+      && printf '%s' "$NEWVAL" | $VC env add SCHEDULE_API_TOKEN production --sensitive --force --yes --scope "$OP_SCOPE" >/dev/null )
+  rm -rf "$tmp"
+  echo "  ✓ SCHEDULE_API_TOKEN (order-platform Vercel)"
+  if [ -f "$OP_ENV_FILE" ]; then ENV_FILE="$OP_ENV_FILE" set_local SCHEDULE_API_TOKEN; echo "  ✓ SCHEDULE_API_TOKEN (order-platform .env.local)"; fi
+  NEWVAL="$OP_URL"; set_local ORDER_PLATFORM_URL
+  printf '%s' "$OP_URL" | $VC env add ORDER_PLATFORM_URL production --force --yes --scope "$SCOPE" >/dev/null
+  echo "  ✓ ORDER_PLATFORM_URL = $OP_URL (.env.local + Vercel)"
+  echo "  Redeploy BOTH apps (order-platform first)."
+}
+
 MODE="${1:-all}"
 case "$MODE" in
   all)
@@ -94,6 +117,8 @@ case "$MODE" in
     ask x "New TURNSTILE_SECRET_KEY (paste once, then Enter)"; rotate TURNSTILE_SECRET_KEY; write_links ;;
   resend)
     ask x "New RESEND_API_KEY"; rotate RESEND_API_KEY ;;
+  schedule)
+    schedule_token ;;
   admin)
     NEWVAL=$(openssl rand -hex 24); rotate BOOKING_ADMIN_SECRET; write_links ;;
   *) echo "unknown mode: $MODE"; exit 1 ;;

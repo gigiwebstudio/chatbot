@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/lib/supabase";
+import type { OrderPlatformScheduleRef } from "./schedule";
 
 // Per-tenant booking configuration, stored in clinics.config.booking (jsonb)
 // and seeded from supabase/seed/<clinic>.json -> clinic.config. A tenant picks
@@ -19,8 +20,13 @@ export interface BookingService {
 export interface BookingConfig {
   provider: "google_calendar" | "link" | "janeapp";
   timezone: string; // IANA, e.g. "America/Vancouver"
-  // "HH:mm" open/close per weekday; a missing day = closed.
-  hours: Partial<Record<Weekday, [string, string]>>;
+  // Where opening hours, closures and blocked times come from. Set = read live
+  // from the order platform's "Hours & closures" tab (one place for clinic
+  // staff); unset = the static `hours` below.
+  schedule?: OrderPlatformScheduleRef;
+  // "HH:mm" open/close per weekday; a missing day = closed. Ignored when
+  // `schedule` is set.
+  hours?: Partial<Record<Weekday, [string, string]>>;
   slotStepMinutes: number; // spacing of offered start times
   bufferMinutes: number; // keep this much free before/after another event
   leadHours: number; // earliest bookable time = now + leadHours
@@ -29,7 +35,7 @@ export interface BookingConfig {
   clinicName?: string; // used in event titles
   services: BookingService[];
   // Extra Google calendars whose busy time also blocks booking (e.g. a
-  // "time off" calendar). Ids from Calendar settings -> "Integrate calendar";
+  // "time off" calendar). Not needed with `schedule` (blocked times live there). Ids from Calendar settings -> "Integrate calendar";
   // the connected account must be able to see them. Bookings still go to the
   // connected calendar only.
   blockCalendarIds?: string[];

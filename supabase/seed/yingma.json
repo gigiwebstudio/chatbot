@@ -13,35 +13,10 @@
         "provider": "google_calendar",
         "clinicName": "YING MA Acupuncture & TCM Clinic",
         "timezone": "America/Vancouver",
-        "hours": {
-          "mon": [
-            "09:30",
-            "17:30"
-          ],
-          "tue": [
-            "09:30",
-            "17:30"
-          ],
-          "wed": [
-            "09:30",
-            "17:30"
-          ],
-          "thu": [
-            "09:30",
-            "17:30"
-          ],
-          "fri": [
-            "09:30",
-            "17:30"
-          ],
-          "sat": [
-            "09:30",
-            "17:30"
-          ],
-          "sun": [
-            "10:00",
-            "17:00"
-          ]
+        "schedule": {
+          "source": "order_platform",
+          "tenant": "yingma",
+          "locationId": "b2e8951f-5062-4df6-8f68-c562b224b841"
         },
         "slotStepMinutes": 30,
         "bufferMinutes": 10,
@@ -150,9 +125,6 @@
             }
           }
         ],
-        "blockCalendarIds": [
-          "e2891b6a103f63ee54919b7f23ee2df74624119679ac58adb465e301f9fe0911@group.calendar.google.com"
-        ],
         "notifications": {
           "senderName": "YING MA Acupuncture & TCM Clinic",
           "clinicNotifyTo": [
@@ -177,14 +149,14 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and Sunday, 10:00am to 5:00pm. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380. Email: info@masclinic.ca.",
+      "content": "YING MA Acupuncture & TCM Clinic opening hours (days of the week and holiday closures): {{OPENING_HOURS}}.{{UPCOMING_CLOSURES}} The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380. Email: info@masclinic.ca.",
       "metadata": {
         "category": "hours_location",
         "source_url": "{{SITE_URL}}/about/hours-fees"
       }
     },
     {
-      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours (Monday to Saturday, 9:30am to 5:30pm; Sunday, 10:00am to 5:00pm). Sunday times can be booked in the form the same way as any other day. Don't invent appointment times or availability. To cancel or reschedule, call the clinic at least 24 hours ahead; cancellations with less than 24 hours' notice are not refunded.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours ({{OPENING_HOURS}}). Every open day, weekends included, can be booked in the form the same way. Don't invent appointment times or availability. To cancel or reschedule, call the clinic at least 24 hours ahead; cancellations with less than 24 hours' notice are not refunded.",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/contact"
@@ -279,7 +251,7 @@
       }
     },
     {
-      "content": "Payment, pickup and shipping for herbal prescriptions at YING MA Acupuncture & TCM Clinic: after the online consultation, the clinic emails a secure payment link for the prescription, valid for 14 days. Pickup at the clinic is free, during opening hours (Monday to Saturday, 9:30am to 5:30pm; Sunday, 10:00am to 5:00pm). Shipping anywhere in Canada: regular shipping is $30 and takes 5 to 6 business days; express shipping is $75 and takes 2 to 3 business days.",
+      "content": "Payment, pickup and shipping for herbal prescriptions at YING MA Acupuncture & TCM Clinic: after the online consultation, the clinic emails a secure payment link for the prescription, valid for 14 days. Pickup at the clinic is free, during opening hours ({{OPENING_HOURS}}). Shipping anywhere in Canada: regular shipping is $30 and takes 5 to 6 business days; express shipping is $75 and takes 2 to 3 business days.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -353,7 +325,7 @@
       }
     },
     {
-      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日 10:00–17:00。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。电子邮件:info@masclinic.ca。",
+      "content": "马瑛中医营业时间(每周营业日及节假日休息):{{OPENING_HOURS}}。{{UPCOMING_CLOSURES}}地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。电子邮件:info@masclinic.ca。",
       "metadata": {
         "category": "hours_location",
         "source_url": "{{SITE_URL}}/zh/about/hours-fees",
@@ -361,7 +333,7 @@
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内(周一至周六 9:30–17:30;周日 10:00–17:00)致电 778-886-2380。周日的时间也可以和其他日子一样在表单中预约。不要自己编造可预约的时间。如需取消或改约,请至少提前 24 小时致电诊所;不足 24 小时取消,费用恕不退还。",
+      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内({{OPENING_HOURS}})致电 778-886-2380。所有营业日(包括周末)都可以同样在表单中预约。不要自己编造可预约的时间。如需取消或改约,请至少提前 24 小时致电诊所;不足 24 小时取消,费用恕不退还。",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -468,7 +440,7 @@
       }
     },
     {
-      "content": "中药处方的付款、自取和邮寄:问诊后,诊所会通过电子邮件发送处方的安全付款链接,有效期 14 天。可在营业时间内(周一至周六 9:30–17:30;周日 10:00–17:00)到诊所免费自取。邮寄至加拿大全境:普通邮寄 $30,约 5–6 个工作日;加急邮寄 $75,约 2–3 个工作日。",
+      "content": "中药处方的付款、自取和邮寄:问诊后,诊所会通过电子邮件发送处方的安全付款链接,有效期 14 天。可在营业时间内({{OPENING_HOURS}})到诊所免费自取。邮寄至加拿大全境:普通邮寄 $30,约 5–6 个工作日;加急邮寄 $75,约 2–3 个工作日。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/online-consultation",
