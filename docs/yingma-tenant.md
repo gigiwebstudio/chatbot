@@ -64,6 +64,14 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 
 `scripts/test-chat.ts` → `TCM_CLINIC_SCENARIOS`: emergencies, herb/dose/diagnosis refusal, outcome claims, no online herb sales, ICBC-only, hours, services, online consultation flow, shipping fee, booking, pricing (now answerable), Sunday hours, treatments, conditions — in English and 中文. Emergency and out-of-scope cases are asserted automatically; the rest need a human read.
 
+## Status (2026-12-15)
+- Secrets rotated (`GOOGLE_CLIENT_SECRET`, `BOOKING_TOKEN_KEY`, `BOOKING_ADMIN_SECRET` twice, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`) in `.env.local` and the `chatbot-tegk` production env; old Google secret and the old `clinic-chatbot` Resend key deleted.
+- Google Calendar is now connected to a Google account whose sign-in is `info@masclinic.ca` (non-Gmail account, no mailbox; its mail goes through the info@ forwarding to the owner's Gmail). This makes `info@` the event organizer, so Google's own invitation/cancellation emails show the clinic address instead of the owner's personal Gmail. Replaces the Agora test connection and a brief connection to the owner's personal account (revoked).
+- Domain `masclinic.ca` (Squarespace DNS) verified in Resend (us-east-1); `BOOKING_EMAIL_FROM="Bookings <booking@masclinic.ca>"`, sending-only key `clinic-chatbot-masclinic`. DMARC is Squarespace's default (`p=none`).
+- `info@masclinic.ca` forwards to the owner's Gmail (Squarespace forwarding / Mailgun MX). Seed: `clinic.email` and `notifications.clinicNotifyTo` = `info@masclinic.ca`; contact and cancellation documents (EN/zh) now give the email too. Patient confirmations reply-to `info@`.
+- Re-ingested into production (64 documents, includes the round-2 client answers).
+- Still `site_url = https://yingma-website.vercel.app`: change it and re-ingest once the website is served on masclinic.ca.
+
 ## Status (2026-12-14)
 - Content update of 2026-12-14 ingested into production on 2026-12-14 (58 documents).
 - Client answers (round 2, 2026-12-14) are in the seed: in-clinic consultation $50 (up to 30 min, no treatment) and online consultation free (30 min, Dr. Chunxuan Hua); 24-hour cancellation, late cancellations not refunded; regular acupuncture 70/50 min, other treatments about 1 hour; Dr. Ying Ma does all acupuncture and hands-on treatments, Dr. Hua all herbal medicine; Beauty course 5-10 sessions; shipping regular $30 / 5-6 business days, express $75 / 2-3 business days; ICBC billed directly; eczema. **Not yet ingested** (waiting for confirmation).

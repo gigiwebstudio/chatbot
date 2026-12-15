@@ -3,6 +3,7 @@
     "slug": "yingma",
     "name": "YING MA Acupuncture & TCM Clinic",
     "phone": "778-886-2380",
+    "email": "info@masclinic.ca",
     "address": "16670 21A Ave, Surrey, BC V3Z 9X9",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=16670+21A+Ave+Surrey+BC+V3Z+9X9",
     "vertical": "tcm_clinic",
@@ -151,7 +152,9 @@
         ],
         "notifications": {
           "senderName": "YING MA Acupuncture & TCM Clinic",
-          "clinicNotifyTo": [],
+          "clinicNotifyTo": [
+            "info@masclinic.ca"
+          ],
           "brandColor": "#2E5A4C"
         },
         "reminders": {
@@ -164,14 +167,14 @@
   },
   "documents": [
     {
-      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. The clinic offers acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, moxibustion, tui-na, auricular therapy, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, the Beauty program (therapeutic facial acupuncture), the Acu-Herbal SLIM weight program, and a free online consultation.",
+      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. Email: info@masclinic.ca. The clinic offers acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, moxibustion, tui-na, auricular therapy, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, the Beauty program (therapeutic facial acupuncture), the Acu-Herbal SLIM weight program, and a free online consultation.",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/contact"
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and Sunday, 10:00am to 5:00pm. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380.",
+      "content": "YING MA Acupuncture & TCM Clinic is open Monday to Saturday, 9:30am to 5:30pm, and Sunday, 10:00am to 5:00pm. The clinic is at 16670 21A Ave, Surrey, BC V3Z 9X9 (South Surrey). Phone: 778-886-2380. Email: info@masclinic.ca.",
       "metadata": {
         "category": "hours_location",
         "source_url": "{{SITE_URL}}/about/hours-fees"
@@ -339,7 +342,7 @@
       }
     },
     {
-      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。诊所提供针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、艾灸、推拿、耳穴疗法、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、美容调理与面部针灸(Beauty)、Acu-Herbal SLIM 体重管理疗程,以及免费线上问诊。",
+      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。电子邮件:info@masclinic.ca。诊所提供针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、艾灸、推拿、耳穴疗法、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、美容调理与面部针灸(Beauty)、Acu-Herbal SLIM 体重管理疗程,以及免费线上问诊。",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -347,7 +350,7 @@
       }
     },
     {
-      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日 10:00–17:00。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。",
+      "content": "马瑛中医营业时间:周一至周六 9:30–17:30,周日 10:00–17:00。地址:16670 21A Ave, Surrey, BC V3Z 9X9(南素里)。电话:778-886-2380。电子邮件:info@masclinic.ca。",
       "metadata": {
         "category": "hours_location",
         "source_url": "{{SITE_URL}}/zh/about/hours-fees",
@@ -670,7 +673,7 @@
       }
     },
     {
-      "content": "Cancellation policy at YING MA Acupuncture & TCM Clinic: to cancel or reschedule, let the clinic know by phone (778-886-2380) at least 24 hours before the appointment. Cancellations with less than 24 hours' notice are not refunded.",
+      "content": "Cancellation policy at YING MA Acupuncture & TCM Clinic: to cancel or reschedule, let the clinic know by phone (778-886-2380) or email (info@masclinic.ca) at least 24 hours before the appointment. Cancellations with less than 24 hours' notice are not refunded.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/about/hours-fees",
@@ -678,7 +681,7 @@
       }
     },
     {
-      "content": "马瑛中医取消政策:如需取消或改约,请至少在预约前 24 小时致电 778-886-2380 告知诊所。预约前不足 24 小时取消,费用恕不退还。",
+      "content": "马瑛中医取消政策:如需取消或改约,请至少在预约前 24 小时致电 778-886-2380 或发邮件至 info@masclinic.ca 告知诊所。预约前不足 24 小时取消,费用恕不退还。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/about/hours-fees",
