@@ -4,7 +4,7 @@ Tenant slug `yingma`, vertical `tcm_clinic`, clinic id `2d506dc4-58ad-4c17-bd7c-
 Website: `../yingma-website` (EN + 简体中文), which owns the launcher button.
 
 ## Start here (state at 2026-12-16)
-**2026-12-16, built but NOT deployed/ingested yet:** two practitioners booked separately (one Google calendar each), in-person consultation ($50, free if a treatment/herbs follow), online consultation = herbal medicine only, only Dr. Hua prescribes herbs, `intent=consultation`. See "Status (2026-12-16)" for the manual calendar steps and deploy order.
+**2026-12-16, live (deployed `636541a`, re-ingested 66 docs):** two practitioners booked separately (one Google calendar each), in-person consultation ($50, free if a treatment/herbs follow), online consultation = herbal medicine only, only Dr. Hua prescribes herbs, `intent=consultation`. See "Status (2026-12-16)" for the manual calendar steps and deploy order.
 
 Live on the clinic's own accounts: website `https://masclinic.ca` (iframe → `booking.agoraproduction.ca`), calendar on the Google account `info@masclinic.ca` (calendar "Ying MA Clinic Appointment", shared with the owner; the old "Blocked Time" calendar is retired), opening hours / closures / blocked times on the order platform's "Hours & closures" tab, booking emails from `booking@masclinic.ca` (Resend), clinic mail `info@masclinic.ca` forwarded to the owner's Gmail. Secrets rotated, KB re-ingested (64 docs), regression tests pass. Details in "Status (2026-12-15)" below.
 
@@ -97,7 +97,9 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 ## Status (2026-12-16)
 Client answers 2026-12-16: two practitioners booked separately and at the same time; only Dr. Chunxuan Hua prescribes herbs; new in-person consultation (30 min, $50, free if a treatment or herbal medicine follows, paid at the clinic; treatment → Dr. Ma, herbal → Dr. Hua); online consultation always free, herbal medicine only (Dr. Hua); both work the clinic's hours, share one Gmail.
 
-Done in the repo (not deployed, not ingested, production `clinics` row unchanged):
+Deployed 2026-12-16 (`636541a`, production `chatbot-tegk`), then re-ingested (66 documents). Live check: `/api/booking/config` lists the new services, slots load for both calendars, `visit-general` → "Unknown service"; the chat answers "Can Dr. Ma prescribe herbs?", "How much is a consultation?" and 可以在线咨询针灸吗? correctly. Still to do: the user's own booking test (same slot for both practitioners, Meet, one-sided block), `npm run test:chat`, website deploy of the consultation buttons, then share the owner guide.
+
+Changes:
 - Code: per-service `calendarId` / `practitioner` (slots, race re-check, event, Google invite fallback, emails); `intent=consultation` (opens the form on the two consultation services; back → full visit list); tests in `npm run test:schedule` (16 pass, incl. same slot for Ma and Hua, Ma busy doesn't block Hua, fallback without `calendarId`).
 - Seed: services table above; Dr. Hua's calendar `59aade9180e5c1950c5ee5d1beb7b18c90e2ed36a081b3efedb54820894546ee@group.calendar.google.com`; `visit-general` removed.
 - KB (EN + zh): fees, practitioner roles, Dr. Ma / Dr. Hua bios, online consultation (herbs only), herbal medicine, no-online-herbs, treatments, Beauty and SLIM (start in person), eczema, booking (both bookable at once), new in-person consultation document. Herb-gate and outcome-claim replies, prompt rules, new `TCM_CLINIC_SCENARIOS` (consultation cost, acupuncture online, Dr. Ma + herbs, not sure — EN + 中文).
