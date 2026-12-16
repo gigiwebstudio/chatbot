@@ -155,7 +155,7 @@ Done on 2026-12-15: secrets rotated, clinic calendar connected (`info@masclinic.
 - CHCPBC check on the "Dr." title and the practitioner "areas of focus" wording; Chinese name for Dr. Chunxuan Hua; proofreading of Chinese copy.
 
 ### Later / optional
-- **Supabase keep-alive** (decided 2026-12-14): a scheduled request so the free-plan project doesn't go idle. On 2026-12-14 the API briefly returned Cloudflare `526` (host `…hibernation-pool…supabase.com`) and then recovered by itself; the dashboard showed nothing to resume.
+- ~~**Supabase keep-alive**~~ done 2026-12-16: Vercel cron (`vercel.json`) calls `/api/keepalive` daily at 15:00 UTC, one read of `clinics`. Honors `CRON_SECRET` if set. Only the chatbot's Supabase project; order-platform uses a different one. (On 2026-12-14 the API briefly returned Cloudflare `526` from the hibernation pool and recovered by itself.)
 - Korean KB documents (UI strings for `ko` already exist; the tcm_clinic placeholder would then need Korean again).
 - **Gmail "Send as" for info@** uses Gmail's own servers, so those mails are DKIM-signed as gmail.com and fail DMARC alignment (delivered anyway, `p=none`). If they start landing in spam, switch the Send-as SMTP to Resend (`smtp.resend.com`, a masclinic.ca key).
 - **Blocking time from the order-platform admin** instead of Google Calendar: possible (a blocks table the chatbot reads, or the admin writing to the Blocked Time calendar), not needed while the calendar works for the clinic.
