@@ -152,6 +152,13 @@ const INTENT_MESSAGES: Record<string, Record<Lang, string>> = {
     zh: "我想预约到店就诊。",
     ko: "클리닉 방문 예약을 하고 싶어요.",
   },
+  // In-person consultation: opens the booking form on the visit services
+  // whose id starts with "consultation" (YING MA: treatment vs herbal).
+  consultation: {
+    en: "I'd like to book an in-person consultation at the clinic.",
+    zh: "我想预约到诊问诊。",
+    ko: "클리닉 방문 상담을 예약하고 싶어요.",
+  },
   "online-consultation": {
     en: "I'd like to book a free online consultation.",
     zh: "我想预约免费线上咨询。",
@@ -215,6 +222,7 @@ export default function ChatWidget({
   const [bookingInfo, setBookingInfo] = useState<BookingInfo | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingKind, setBookingKind] = useState<"online" | "visit" | undefined>();
+  const [bookingServicePrefix, setBookingServicePrefix] = useState<string | undefined>();
   // True only during the close animation - the panel stays mounted (and
   // `open` stays true) for its duration, then closeChat() flips `open` to
   // actually unmount it once the exit animation has had time to finish.
@@ -333,7 +341,7 @@ export default function ChatWidget({
   // Returns false when in-chat booking isn't available for this clinic (not
   // configured, or the clinic hasn't connected its calendar yet) so callers
   // can fall back to the normal chat answer.
-  async function openBooking(kind?: "online" | "visit"): Promise<boolean> {
+  async function openBooking(kind?: "online" | "visit", servicePrefix?: string): Promise<boolean> {
     let info = bookingInfo;
     if (!info) {
       try {
@@ -347,6 +355,7 @@ export default function ChatWidget({
       }
     }
     setBookingKind(kind);
+    setBookingServicePrefix(servicePrefix);
     setBookingOpen(true);
     return true;
   }
@@ -361,8 +370,9 @@ export default function ChatWidget({
     const text = intent ? INTENT_MESSAGES[intent]?.[lang] : undefined;
     if (!text) return;
     const kind = intent === "online-consultation" ? "online" : "visit";
+    const servicePrefix = intent === "consultation" ? "consultation" : undefined;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time mount kickoff (fetches, then sets state)
-    void openBooking(kind).then((ok) => {
+    void openBooking(kind, servicePrefix).then((ok) => {
       if (!ok) void sendMessage(text);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -427,6 +437,7 @@ export default function ChatWidget({
     // "Start over" also leaves the booking form (back to the first screen).
     setBookingOpen(false);
     setBookingKind(undefined);
+    setBookingServicePrefix(undefined);
     setMessages([]);
     setInput("");
     setError(null);
@@ -509,6 +520,7 @@ export default function ChatWidget({
               info={bookingInfo}
               lang={lang}
               initialKind={bookingKind}
+              initialServicePrefix={bookingServicePrefix}
               sessionId={getSessionId()}
               onBack={() => setBookingOpen(false)}
               onDone={(summary) =>

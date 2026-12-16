@@ -27,6 +27,10 @@ interface Props {
   info: BookingInfo;
   lang: Lang;
   initialKind?: "online" | "visit";
+  // Narrows the first service list to ids starting with this (e.g.
+  // "consultation" -> in-person consultation: treatment vs herbal). Back
+  // from that list shows the full choice.
+  initialServicePrefix?: string;
   sessionId: string;
   onBack: () => void;
   onDone: (summary: string) => void;
@@ -42,6 +46,7 @@ const T: Record<Lang, Record<string, string>> = {
     visit: "Visit at the clinic",
     visitSub: "In person",
     chooseService: "What is the visit for?",
+    chooseConsultation: "What would you like to talk about?",
     chooseTime: "Pick a time",
     chooseDate: "Pick a day",
     change: "Change",
@@ -78,6 +83,7 @@ const T: Record<Lang, Record<string, string>> = {
     visit: "到诊所就诊",
     visitSub: "现场就诊",
     chooseService: "请问就诊项目是?",
+    chooseConsultation: "请问想咨询哪方面?",
     chooseTime: "请选择时间",
     chooseDate: "请选择日期",
     change: "更改",
@@ -113,6 +119,7 @@ const T: Record<Lang, Record<string, string>> = {
     visit: "클리닉 방문",
     visitSub: "직접 방문",
     chooseService: "어떤 진료로 방문하시나요?",
+    chooseConsultation: "어떤 상담을 원하시나요?",
     chooseTime: "시간을 선택하세요",
     chooseDate: "날짜를 선택하세요",
     change: "변경",
@@ -167,6 +174,7 @@ export default function BookingPanel({
   info,
   lang,
   initialKind,
+  initialServicePrefix,
   sessionId,
   onBack,
   onDone,
@@ -184,7 +192,13 @@ export default function BookingPanel({
           ? "online"
           : "visit"
   );
-  const kindServices = info.services.filter((s) => s.kind === kind);
+  const [prefix, setPrefix] = useState<string | null>(() =>
+    initialServicePrefix &&
+    info.services.some((s) => s.id.startsWith(initialServicePrefix) && (!initialKind || s.kind === initialKind))
+      ? initialServicePrefix
+      : null
+  );
+  const kindServices = info.services.filter((s) => s.kind === kind && (!prefix || s.id.startsWith(prefix)));
   const [chosen, setChosen] = useState<BookingServiceInfo | null>(null);
   const [days, setDays] = useState<SlotDay[] | null>(null);
   const [day, setDay] = useState<string | null>(null);
@@ -315,9 +329,11 @@ export default function BookingPanel({
       setDay(null);
       setMonth(null);
       if (chosen) return setChosen(null); // back to the service list
+      if (prefix) return setPrefix(null); // single narrowed service -> full list
       if (hasOnline && hasVisit) return setKind(null);
       return onBack();
     }
+    if (prefix) return setPrefix(null); // narrowed list -> full list of this kind
     if (kind && hasOnline && hasVisit) return setKind(null);
     onBack();
   }
@@ -417,7 +433,7 @@ export default function BookingPanel({
         </div>
       ) : !service ? (
         <div>
-          {header(t.chooseService)}
+          {header(prefix ? t.chooseConsultation : t.chooseService)}
           <div className="flex flex-col gap-2">
             {kindServices.map((s) => (
               <button key={s.id} className={btnCls} onClick={() => setChosen(s)}>

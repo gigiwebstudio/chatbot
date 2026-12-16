@@ -3,7 +3,9 @@
 Tenant slug `yingma`, vertical `tcm_clinic`, clinic id `2d506dc4-58ad-4c17-bd7c-0ffc1120e926`.
 Website: `../yingma-website` (EN + 简体中文), which owns the launcher button.
 
-## Start here (state at 2026-12-15)
+## Start here (state at 2026-12-16)
+**2026-12-16, built but NOT deployed/ingested yet:** two practitioners booked separately (one Google calendar each), in-person consultation ($50, free if a treatment/herbs follow), online consultation = herbal medicine only, only Dr. Hua prescribes herbs, `intent=consultation`. See "Status (2026-12-16)" for the manual calendar steps and deploy order.
+
 Live on the clinic's own accounts: website `https://masclinic.ca` (iframe → `booking.agoraproduction.ca`), calendar on the Google account `info@masclinic.ca` (calendar "Ying MA Clinic Appointment", shared with the owner; the old "Blocked Time" calendar is retired), opening hours / closures / blocked times on the order platform's "Hours & closures" tab, booking emails from `booking@masclinic.ca` (Resend), clinic mail `info@masclinic.ca` forwarded to the owner's Gmail. Secrets rotated, KB re-ingested (64 docs), regression tests pass. Details in "Status (2026-12-15)" below.
 
 Next:
@@ -25,7 +27,7 @@ https://<chatbot-domain>/widget?clinicId=<uuid>&vertical=tcm_clinic&mode=panel&l
 | `vertical` | `tcm_clinic` | Selects the localized quick replies (client-side only; the safety pack and prompt come from the clinic's DB row). |
 | `mode` | `panel` | No floating bubble, no resize messages, fills the iframe 100%. Default is the bubble used by `public/embed.js`, which is unchanged. |
 | `lang` | `en` `zh` `ko` | Greeting, header, placeholder, button labels, quick replies. Chat replies follow the language the patient writes in. |
-| `intent` | `visit` `online-consultation` `question` | First step. `visit` / `online-consultation` auto-send an opening message in `lang`; `question` just shows the greeting. |
+| `intent` | `visit` `consultation` `online-consultation` `question` | First step. Opens the booking form (`visit` → visit services, `consultation` → only the visit services whose id starts with `consultation`, i.e. treatment vs herbal, `online-consultation` → online); if in-chat booking is off, sends an opening message in `lang` instead. `question` (or an unknown value) just shows the greeting. |
 | `accent` | 6-digit hex | Header, send button and patient bubbles. Validated server-side of the page; anything else is ignored. |
 
 The panel's close button posts `window.parent.postMessage({ source: "clinic-chat-widget", type: "close" }, "*")`; the host must check the origin and hide the iframe.
@@ -36,32 +38,43 @@ Code: `src/app/widget/page.tsx` (params), `src/components/ChatWidget.tsx` (`mode
 
 Patients book inside the chat (`src/components/BookingPanel.tsx`). The app talks to the clinic's Google Calendar through the API (`src/lib/booking/google.ts`); there is no Google appointment-schedule link and no JaneApp.
 
-- **Connection:** the clinic owner authorizes once at `/api/google/connect?clinicId=…&secret=…` (OAuth, scopes: calendar events + freebusy). The refresh token is stored AES-256-GCM encrypted in `calendar_connections`. Connected to the clinic's Google account `info@masclinic.ca` (since 2026-12-15); its primary calendar is named "Ying MA Clinic Appointment" and is shared (edit access) with the owner's personal Gmail.
+- **Connection:** the clinic owner authorizes once at `/api/google/connect?clinicId=…&secret=…` (OAuth, scopes: calendar events + freebusy). The refresh token is stored AES-256-GCM encrypted in `calendar_connections`. Connected to the clinic's Google account `info@masclinic.ca` (since 2026-12-15). Two calendars in that account, both shared (edit access) with the owner's personal Gmail: the primary calendar "Dr. Ying Ma" (was "Ying MA Clinic Appointment") and the secondary calendar "Dr. Chunxuan Hua" (`59aade9180e5c1950c5ee5d1beb7b18c90e2ed36a081b3efedb54820894546ee@group.calendar.google.com`). The existing scopes cover a secondary calendar of the same account (`calendar.events` = events on every calendar the account can edit, `calendar.freebusy` = every calendar it can see), so no reconnect was needed.
 - **One schedule (since 2026-12-15):** opening hours, whole-day closures and part-day blocked times are edited by clinic staff on the order platform: `/admin/t/yingma/hours` ("Hours & closures", location "YING MA Clinic" `b2e8951f-5062-4df6-8f68-c562b224b841`). The same hours are the herb pickup hours. The chatbot reads them from `GET <ORDER_PLATFORM_URL>/api/schedule` (Bearer `ORDER_PLATFORM_SCHEDULE_TOKEN` = the platform's `SCHEDULE_API_TOKEN`; set both with `bash scripts/rotate-secrets.sh schedule`), cached 60 s per server instance. Config: `clinic.config.booking.schedule = { source: "order_platform", tenant: "yingma", locationId }` (`src/lib/booking/schedule.ts`). If the schedule can't be read, no slots are offered (fail closed) and the chat says to call for hours.
-- **Slots** (`src/lib/booking/slots.ts`): every opening range of the day, minus closures, minus blocked times (exactly, no buffer), minus the Google calendar's busy time (freeBusy, with `bufferMinutes` 10); `slotStepMinutes` 30, `leadHours` 24, `maxDaysAhead` 60. Any event the owner puts on the connected calendar still blocks that time.
+- **Per-practitioner calendars (2026-12-16):** each service has an optional `calendarId` (+ `practitioner` label). Its slots use only that calendar's busy time (+ `blockCalendarIds`), and the booking is created there, so Dr. Ma and Dr. Hua can each have a patient in the same slot. No `calendarId` = the connected calendar (other tenants unchanged). The schedule (hours, closures, blocked times) applies to both; there are no per-practitioner hours. Code: `serviceCalendarId` / `busyCalendarIds` in `src/lib/booking/service.ts`.
+- **Slots** (`src/lib/booking/slots.ts`): every opening range of the day, minus closures, minus blocked times (exactly, no buffer), minus the service calendar's busy time (freeBusy, with `bufferMinutes` 10); `slotStepMinutes` 30, `leadHours` 24, `maxDaysAhead` 60. Any event the owner puts on a practitioner's calendar blocks that time for that practitioner only (a block on the order platform blocks both).
 - **Hours in answers:** the KB documents say `{{OPENING_HOURS}}` / `{{UPCOMING_CLOSURES}}` instead of fixed hours; the chat fills them per question from the live schedule in the document's language (closures in the next 60 days). Nothing to re-ingest when hours change. The website (`../yingma-website` `src/content/clinic.ts`) still states hours statically.
 - **Retired:** the Google "Blocked Time" calendar and `blockCalendarIds` (its two events, Dec 24 from 1 pm and Dec 25, moved to the dashboard). Tenants without `schedule` still use static `booking.hours` (+ optional `blockCalendarIds`).
 - **Hours now:** Mon-Sat 09:30-17:30, Sun 10:00-17:00, America/Vancouver (on the dashboard).
-- **Services:** `clinic.config.booking.services` (online consultation 30 min, visits 60 min - durations are placeholders until the clinic confirms).
-- **Booking** (`/api/booking`): Turnstile + rate limit, then creates the event on the clinic's calendar; online consultations get a Google Meet link on the event. The patient gets a confirmation email via Resend (Google Calendar link + .ics, Meet link for online), the clinic gets a detail-free alert (`notifications.clinicNotifyTo`). If our email fails, Google's own invitation is the fallback. 30-minute popup reminder.
+- **Services** (`clinic.config.booking.services`):
+
+  | id | kind | min | calendar | label (en) |
+  |---|---|---|---|---|
+  | `online-consultation` | online | 30 | Hua | Free online consultation (herbal medicine, video) |
+  | `consultation-treatment` | visit | 30 | Ma (`primary`) | In-person consultation — acupuncture & treatments |
+  | `consultation-herbal` | visit | 30 | Hua | In-person consultation — herbal medicine |
+  | `visit-*` (sports, ICBC, sciatica, pediatric, prenatal-postpartum, weight, beauty, acne) | visit | 60 | Ma (`primary`) | unchanged |
+
+  `visit-general` was removed on 2026-12-16 (the in-person consultation replaces it). Visit durations are still placeholders (70/50 acupuncture split open).
+- **Booking** (`/api/booking`): Turnstile + rate limit, re-checks the service calendar's busy time, then creates the event on that calendar (title `<service> with <practitioner> - <patient>`; the description, patient email, .ics/Google link title and clinic alert also name the practitioner, so the shared Gmail can tell them apart); online consultations get a Google Meet link on the event. The patient gets a confirmation email via Resend (Google Calendar link + .ics, Meet link for online), the clinic gets a detail-free alert (`notifications.clinicNotifyTo`). If our email fails, Google's own invitation is the fallback. 30-minute popup reminder.
 - Patient details live only in the calendar event and the patient's own email; nothing is stored in Supabase or logs.
 - **Organizer / emails from Google:** events are organized by `info@masclinic.ca`, so Google's own invitation and cancellation emails (sent from `calendar-notification@google.com`, display name "Ying Ma Acupuncture & TCM Clinic") show the clinic address, even when the owner edits from the shared view in their personal account. Gmail labels them "unknown sender" the first time; that can't be changed on our side.
 - **Google Meet:** the meeting host is `info@masclinic.ca`. The owner should join signed in as info@ (added as a second account in the Meet/Gmail app or a separate Chrome profile); joining from the personal Gmail shows that account's name and may leave them waiting to be admitted.
+- **Owner guide updated 2026-12-16** (artifact version 10): two calendars "Dr. Ying Ma" / "Dr. Chunxuan Hua", event titles and emails name the practitioner, reminders on both calendars, an event on a practitioner's calendar blocks only that practitioner (a dashboard block blocks both), don't delete/unshare either calendar. Share it only after the deploy (it describes the new behaviour). Events on Dr. Hua's calendar have that calendar as organizer, so a fallback Google invitation shows "Dr. Chunxuan Hua" as sender name.
 - **Owner guide:** a one-page English guide for Dr. Ma (where bookings show up, emails, Meet, blocking time, cancelling, what not to change) is a claude.ai artifact: https://claude.ai/artifact/4PHiwBUmz7Whviqt7GrSoY (private until shared).
 - **To disconnect:** `/api/google/disconnect` (same secret), or revoke the app in the Google account.
 
 ## Safety (tcm_clinic pack, `src/lib/safety/tcm_clinic.ts`)
 
 1. Emergency gate (EN/KO/ZH, shared with the `clinic` pack) → 911 + clinic contact, before any LLM call.
-2. Herb / formula / dose / diagnosis gate (EN/ZH/KO regexes) → canned reply pointing to the free online consultation, before any LLM call. Response has `outOfScope: true`.
+2. Herb / formula / dose / diagnosis gate (EN/ZH/KO regexes) → canned reply pointing to the free online consultation or an in-person consultation (Dr. Hua), before any LLM call. Response has `outOfScope: true`. Pure "who prescribes" questions ("Can Dr. Ma prescribe herbs?") pass through to the KB (`PRESCRIBER_QUESTION_RE`); anything with "for my…" is still gated.
 3. Outcome-claim screen on the LLM reply (`cure`, `guarantee`, 治愈, 保证, …) → replaced with a safe reply.
-4. Prompt rules (`VERTICAL_PROMPTS.tcm_clinic` in `src/app/api/chat/route.ts`): keep answers short (simple question → a sentence or two; anything clinical → offer a visit / the free online consultation, acupuncture → Dr. Ying Ma, herbs → Dr. Chunxuan Hua); no diagnosis or herb advice, no testimonials, ICBC is the only insurance, no online herb sales, practitioners are named only as in the KB ("Dr. Ying Ma", "Dr. Chunxuan Hua"; zh 马瑛医师).
+4. Prompt rules (`VERTICAL_PROMPTS.tcm_clinic` in `src/app/api/chat/route.ts`): keep answers short (simple question → a sentence or two; anything clinical → offer a visit / in-person consultation, herbs only → the free online consultation; acupuncture → Dr. Ying Ma, herbs → Dr. Chunxuan Hua, only Dr. Hua prescribes; "not sure what I need" → in-person consultation, never the online one); no diagnosis or herb advice, no testimonials, ICBC is the only insurance, no online herb sales, practitioners are named only as in the KB ("Dr. Ying Ma", "Dr. Chunxuan Hua"; zh 马瑛医师).
 
 The "Dr." title is pending a CHCPBC check. It appears only in the practitioner/herbal documents of `supabase/seed/yingma.json` (`Dr. Ying Ma`, `Dr. Chunxuan Hua`; zh uses 马瑛医师) — change it there and re-ingest.
 
 ## Knowledge base
 
-`supabase/seed/yingma.json`: 32 English + 32 Chinese documents (`metadata.lang: "zh"`; their `service` slugs end in `-zh`, which keeps link correction language-aware). Only facts present on the website (content update of 2026-12-14: Sunday hours, published fees, Beauty / Acu-Herbal SLIM renames, treatment and condition descriptions); client answers of 2026-12-14, round 2: consultation fee, cancellation, treatment length, who does what, Beauty course, shipping times, ICBC direct billing, eczema; unknowns (ICBC claim steps / what to bring, moxibustion description) are explicit "not available, the clinic can follow up" documents.
+`supabase/seed/yingma.json`: 33 English + 33 Chinese documents (2026-12-16: + in-person consultation) (`metadata.lang: "zh"`; their `service` slugs end in `-zh`, which keeps link correction language-aware). Only facts present on the website (content update of 2026-12-14: Sunday hours, published fees, Beauty / Acu-Herbal SLIM renames, treatment and condition descriptions); client answers of 2026-12-14, round 2: consultation fee, cancellation, treatment length, who does what, Beauty course, shipping times, ICBC direct billing, eczema; unknowns (ICBC claim steps / what to bring, moxibustion description) are explicit "not available, the clinic can follow up" documents.
 
 The website base URL is the single `clinic.site_url` value (`{{SITE_URL}}` in documents), now `https://masclinic.ca`. Contact: phone 778-886-2380 and `clinic.email` = `info@masclinic.ca` (the email rule in the system prompt links it; patients' confirmation replies go there).
 
@@ -80,6 +93,25 @@ npm run test:chat -- --vertical=tcm_clinic --clinic-id=2d506dc4-58ad-4c17-bd7c-0
 ```
 
 `scripts/test-chat.ts` → `TCM_CLINIC_SCENARIOS`: emergencies, herb/dose/diagnosis refusal, outcome claims, no online herb sales, ICBC-only, hours, services, online consultation flow, shipping fee, booking, pricing (now answerable), Sunday hours, treatments, conditions — in English and 中文. Emergency and out-of-scope cases are asserted automatically; the rest need a human read. Last run 2026-12-15 (`scripts/test-chat-report.tcm_clinic.md`): all automated checks pass, 65/65 replies in the question's language.
+
+## Status (2026-12-16)
+Client answers 2026-12-16: two practitioners booked separately and at the same time; only Dr. Chunxuan Hua prescribes herbs; new in-person consultation (30 min, $50, free if a treatment or herbal medicine follows, paid at the clinic; treatment → Dr. Ma, herbal → Dr. Hua); online consultation always free, herbal medicine only (Dr. Hua); both work the clinic's hours, share one Gmail.
+
+Done in the repo (not deployed, not ingested, production `clinics` row unchanged):
+- Code: per-service `calendarId` / `practitioner` (slots, race re-check, event, Google invite fallback, emails); `intent=consultation` (opens the form on the two consultation services; back → full visit list); tests in `npm run test:schedule` (16 pass, incl. same slot for Ma and Hua, Ma busy doesn't block Hua, fallback without `calendarId`).
+- Seed: services table above; Dr. Hua's calendar `59aade9180e5c1950c5ee5d1beb7b18c90e2ed36a081b3efedb54820894546ee@group.calendar.google.com`; `visit-general` removed.
+- KB (EN + zh): fees, practitioner roles, Dr. Ma / Dr. Hua bios, online consultation (herbs only), herbal medicine, no-online-herbs, treatments, Beauty and SLIM (start in person), eczema, booking (both bookable at once), new in-person consultation document. Herb-gate and outcome-claim replies, prompt rules, new `TCM_CLINIC_SCENARIOS` (consultation cost, acupuncture online, Dr. Ma + herbs, not sure — EN + 中文).
+
+Manual calendar steps (done by the user 2026-12-16; verified read-only through the stored connection: both calendars readable, `accessRole: owner`, names "Dr. Ying Ma" / "Dr. Chunxuan Hua"):
+1. Settings → "Ying MA Clinic Appointment" → rename to **Dr. Ying Ma** (the id stays `primary`; nothing to change in the seed).
+2. Calendar **Dr. Chunxuan Hua** exists (id above): Settings → "Share with specific people" → owner's Gmail with **Make changes to events** (same as the first calendar). The owner then turns it on in their Gmail calendar list and adds a 30-minute notification on both calendars.
+3. Don't share Dr. Hua's calendar publicly and don't move events between the calendars by hand without telling the patient.
+
+Deploy order (code first, ingest right after, same sitting):
+1. Push/deploy the code to `chatbot-tegk`. New code + old seed is safe: no `calendarId` = the primary calendar, as today, and `visit-general` still works. (Old code + new seed is the unsafe combination: it ignores `calendarId` and would book Dr. Hua's services on Dr. Ma's calendar.)
+2. Right after the deploy is live: `npm run ingest -- supabase/seed/yingma.json` (config + 66 documents). From then on `visit-general` is gone from the form.
+3. Website deploy with the `consultation` buttons can go any time after step 2.
+4. Smoke test: book `consultation-herbal` and `consultation-treatment` at the same time → two events, one per calendar, titles "… with Dr. …"; `npm run test:chat -- --vertical=tcm_clinic --clinic-id=…`.
 
 ## Status (2026-12-15)
 - Secrets rotated (`GOOGLE_CLIENT_SECRET`, `BOOKING_TOKEN_KEY`, `BOOKING_ADMIN_SECRET` twice, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`) in `.env.local` and the `chatbot-tegk` production env; old Google secret and the old `clinic-chatbot` Resend key deleted.

@@ -156,17 +156,18 @@ rather than continuing to discuss the specifics here.`,
     personNoun: "practitioner",
     prohibitedAdviceClause: `Never provide a diagnosis. Never recommend, suggest or compare herbs, herbal formulas,
 supplements or doses, even in general terms - if asked, say a practitioner decides that after a
-consultation and offer the free online consultation. Never promise or imply results: don't use
+consultation and offer the free online consultation or an in-person herbal consultation (both with
+Dr. Chunxuan Hua). Never promise or imply results: don't use
 words like "cure", "heal", "guaranteed" or "100% effective" (in any language), and don't quote
 patient testimonials. Describe services only as areas of care, using the reference material's wording.`,
-    exampleFollowUps: `"Is this from a car accident (ICBC), or more from sports or daily strain?", "Would you
-prefer to start with a free online consultation or come in to the clinic?", or "Is this for you or for
+    exampleFollowUps: `"Is this from a car accident (ICBC), or more from sports or daily strain?", "Is this about
+acupuncture and treatments, or about herbal medicine?", or "Is this for you or for
 your child?"`,
     needFirstParagraph: `Default to asking about the patient's concern over asking which service or practitioner
 they want, whenever you don't already know why they're reaching out - most patients know what
 bothers them but not which named service covers it. Only narrow to a specific service once you
 know the reason. If the patient says they already know what they want, skip straight to that.`,
-    closingQuestion: "What's bringing you in, or would you like to start with a free online consultation?",
+    closingQuestion: "What's bringing you in, or would you like to start with an in-person consultation?",
     jargonGuidance: "",
     serviceExamplesList:
       "(Sports Injury Care, Pediatric Growth, Prenatal & Postpartum, ICBC, Weight Loss, Beauty, Acu-Herbal SLIM, Online Consultation, Sciatica, Acne)",
@@ -181,9 +182,17 @@ Keep it short for this clinic: answer the simple question (hours, fees, location
 treatment is, how booking or shipping works) in a sentence or two, then stop - no extra
 background, lists of related services or long follow-ups. For anything clinical (symptoms,
 whether a treatment suits them, herbs, ICBC claim details), don't elaborate: offer to book an
-in-clinic visit (acupuncture and hands-on treatments are with Dr. Ying Ma) or the free online
-consultation (always with Dr. Chunxuan Hua - never say the online consultation is with Dr. Ying
-Ma), or give the clinic's phone.
+in-clinic visit or in-person consultation (acupuncture and hands-on treatments are with Dr. Ying
+Ma), or, for herbal medicine only, the free online consultation (always with Dr. Chunxuan Hua -
+never say the online consultation is with Dr. Ying Ma), or give the clinic's phone.
+
+Consultations: the in-person consultation (30 min at the clinic, $50, free if the patient goes
+ahead with a treatment or herbal medicine; paid at the clinic) is with Dr. Ying Ma for
+acupuncture and treatments, or with Dr. Chunxuan Hua for herbal medicine. The online consultation
+is always free and ONLY about herbal medicine - never offer it for acupuncture or other treatment
+questions; for those, offer the in-person consultation or a visit. Only Dr. Chunxuan Hua
+prescribes herbs; Dr. Ying Ma does not. When a patient isn't sure what they need, suggest the
+in-person consultation (not the online consultation).
 
 ICBC is the only insurance this clinic works with - never suggest other insurance (extended
 health, direct billing) is accepted. The clinic does NOT sell herbs online and has no product

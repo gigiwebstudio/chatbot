@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { localize, type Lang } from "@/lib/booking/config";
 import { clientIp, clientKey, UUID_RE, verifyTurnstile, withinRateLimit } from "@/lib/booking/guards";
 import { createEvent, GoogleAuthError, resendGoogleInvite } from "@/lib/booking/google";
-import { loadBookingContext, loadBusy } from "@/lib/booking/service";
+import { loadBookingContext, loadBusy, serviceCalendarId } from "@/lib/booking/service";
 import { computeSlots } from "@/lib/booking/slots";
 import { emailEnabled, sendClinicAlert, sendPatientConfirmation } from "@/lib/booking/notify";
 import { getClinicContact, insertEvent } from "@/lib/supabase";
@@ -68,15 +68,22 @@ export async function POST(req: NextRequest) {
     const service = ctx.cfg.services.find((s) => s.id === serviceId);
     if (!service) return bad("Unknown service");
 
-    // Re-check against FRESH busy data: the slot must still be one we'd offer
-    // (inside opening hours, past the lead time, not overlapping anything
-    // booked since the patient loaded the list).
-    const busy = await loadBusy(ctx);
+    // The service's own calendar (one per practitioner) or the connected one.
+    const calendarId = serviceCalendarId(ctx.conn, service);
+    // Re-check against FRESH busy data of that calendar, right before creating
+    // the event: the slot must still be one we'd offer (inside opening hours,
+    // past the lead time, not overlapping anything booked since the patient
+    // loaded the list).
+    const busy = await loadBusy(ctx, service);
     const offered = computeSlots(ctx.cfg, ctx.schedule, service, busy).some((d) => d.slots.includes(start.toISOString()));
     if (!offered) return bad("That time was just taken. Please pick another.", 409);
 
     const end = new Date(start.getTime() + service.minutes * 60_000);
     const label = localize(service.label, "en");
+    // "... with Dr. Chunxuan Hua": tells the practitioners' events and emails
+    // apart when they share one inbox.
+    const practitioner = service.practitioner?.trim() || undefined;
+    const withWho = practitioner ? ` with ${practitioner}` : "";
     // Our own confirmation email replaces Google's invitation when Resend is
     // configured; otherwise Google emails the patient as before.
     const ownEmail = emailEnabled();
@@ -87,6 +94,7 @@ export async function POST(req: NextRequest) {
     const clinicName = ctx.cfg.clinicName ?? "Clinic";
     const description = [
         `Visit type: ${label} (${service.minutes} min)`,
+        ...(practitioner ? [`Practitioner: ${practitioner}`] : []),
         `Patient: ${name}`,
         `Phone: ${phone}`,
         `Email: ${email}`,
@@ -96,11 +104,11 @@ export async function POST(req: NextRequest) {
       ]
         .filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""))
         .join("\n");
-    const result = await createEvent(ctx.accessToken, ctx.conn.calendarId, {
+    const result = await createEvent(ctx.accessToken, calendarId, {
       // Deterministic id (hex is valid) -> a double-click/retry of the SAME
       // booking returns 409 from Google instead of creating a second event.
       id: eventId,
-      summary: `${label} - ${name}`,
+      summary: `${label}${withWho} - ${name}`,
       description,
       location: service.kind === "visit" ? ctx.cfg.location : undefined,
       start,
@@ -129,6 +137,7 @@ export async function POST(req: NextRequest) {
         serviceLabel: localize(service.label, lang),
         serviceLabelEn: label,
         kind: service.kind,
+        practitioner,
         minutes: service.minutes,
         start,
         end,
@@ -143,7 +152,7 @@ export async function POST(req: NextRequest) {
         sendClinicAlert(input, n.clinicNotifyTo ?? []),
       ]);
       if (patient.status === "rejected" || patient.value === false) {
-        await resendGoogleInvite(ctx.accessToken, ctx.conn.calendarId, eventId, description);
+        await resendGoogleInvite(ctx.accessToken, calendarId, eventId, description);
       }
     }
 

@@ -97,6 +97,7 @@ const T: Record<Lang, Record<string, string>> = {
     intro: "Your appointment is booked.",
     when: "When",
     what: "Appointment",
+    with: "With",
     where: "Where",
     video: "Video call",
     join: "Join the video call",
@@ -112,6 +113,7 @@ const T: Record<Lang, Record<string, string>> = {
     intro: "您的预约已确认。",
     when: "时间",
     what: "项目",
+    with: "医师",
     where: "地点",
     video: "视频问诊",
     join: "进入视频问诊",
@@ -127,6 +129,7 @@ const T: Record<Lang, Record<string, string>> = {
     intro: "예약이 완료되었습니다.",
     when: "일시",
     what: "예약 항목",
+    with: "담당",
     where: "장소",
     video: "화상 상담",
     join: "화상 상담 입장하기",
@@ -153,6 +156,7 @@ export interface BookingEmailInput {
   serviceLabel: string; // in the patient's language
   serviceLabelEn: string;
   kind: "online" | "visit";
+  practitioner?: string; // e.g. "Dr. Chunxuan Hua" (name as published, not translated)
   minutes: number;
   start: Date;
   end: Date;
@@ -180,7 +184,7 @@ export async function sendPatientConfirmation(b: BookingEmailInput): Promise<boo
   const color = /^#[0-9a-f]{6}$/i.test(b.brandColor ?? "") ? b.brandColor! : "#171717";
   const when = whenText(b.lang, b.start, b.timeZone);
   const where = b.kind === "online" ? t.video : b.location ?? "";
-  const title = `${b.clinicName} - ${b.serviceLabel}`;
+  const title = `${b.clinicName} - ${b.serviceLabel}${b.practitioner ? ` (${b.practitioner})` : ""}`;
   const calDetails = [b.kind === "online" && b.meetLink ? `${t.join}: ${b.meetLink}` : "", b.clinicPhone ? `${b.clinicName}: ${b.clinicPhone}` : ""]
     .filter(Boolean)
     .join("\n");
@@ -208,6 +212,7 @@ export async function sendPatientConfirmation(b: BookingEmailInput): Promise<boo
   <p style="margin:0 0 16px">${esc(t.intro)}</p>
   <table style="border-collapse:collapse;font-size:15px;margin-bottom:16px">
     ${row(t.what, `${esc(b.serviceLabel)} (${b.minutes} min)`)}
+    ${b.practitioner ? row(t.with, esc(b.practitioner)) : ""}
     ${row(t.when, esc(when))}
     ${row(t.where, esc(where))}
   </table>
@@ -226,6 +231,7 @@ export async function sendPatientConfirmation(b: BookingEmailInput): Promise<boo
     t.intro,
     "",
     `${t.what}: ${b.serviceLabel} (${b.minutes} min)`,
+    ...(b.practitioner ? [`${t.with}: ${b.practitioner}`] : []),
     `${t.when}: ${when}`,
     `${t.where}: ${where}`,
     b.kind === "online" && b.meetLink ? `${t.join}: ${b.meetLink}` : "",
@@ -256,8 +262,9 @@ export async function sendClinicAlert(b: BookingEmailInput, to: string[]): Promi
   if (to.length === 0) return true;
   const whenEn = whenText("en", b.start, b.timeZone);
   const whenZh = whenText("zh", b.start, b.timeZone);
+  const withWho = b.practitioner ? ` with ${b.practitioner}` : "";
   const lines = [
-    `New booking / 新预约: ${b.serviceLabelEn} (${b.minutes} min)`,
+    `New booking / 新预约: ${b.serviceLabelEn}${withWho} (${b.minutes} min)`,
     `${whenEn}`,
     `${whenZh}`,
     b.kind === "online" ? "Online (Google Meet link is on the calendar event) / 线上问诊(Meet 链接在日历活动中)" : "In clinic / 到诊所就诊",
@@ -267,7 +274,7 @@ export async function sendClinicAlert(b: BookingEmailInput, to: string[]): Promi
   return send({
     from: fromWithName(b.senderName ?? b.clinicName),
     to,
-    subject: `New booking / 新预约 - ${b.serviceLabelEn} - ${whenEn}`,
+    subject: `New booking / 新预约 - ${b.serviceLabelEn}${withWho} - ${whenEn}`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6">${lines.map((l) => (l ? `<p style="margin:0">${esc(l)}</p>` : "<br>")).join("")}</div>`,
     text: lines.join("\n"),
   });

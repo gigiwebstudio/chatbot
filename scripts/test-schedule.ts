@@ -12,6 +12,7 @@ import {
   type ClinicSchedule,
 } from "../src/lib/booking/schedule";
 import { computeSlots } from "../src/lib/booking/slots";
+import { busyCalendarIds, serviceCalendarId } from "../src/lib/booking/service";
 
 const TZ = "America/Vancouver";
 const cfg: BookingConfig = {
@@ -128,4 +129,71 @@ test("placeholders filled from the schedule, with a fallback", () => {
   );
   assert.match(fillSchedulePlaceholders(doc, "en", null, "2026-12-15"), /call the clinic/);
   assert.equal(fillSchedulePlaceholders("no placeholders", "en", null, "2026-12-15"), "no placeholders");
+});
+
+// ---------- per-practitioner calendars (YING MA, 2026-12-16) ----------
+// Each service's Google busy time comes only from its own calendar (plus any
+// block calendars). Simulated freeBusy: busy intervals per calendar id.
+const HUA_CAL = "hua-calendar@group.calendar.google.com";
+const conn = { calendarId: "primary" };
+const maVisit: BookingService = { ...visit, id: "visit-sciatica", calendarId: "primary", practitioner: "Dr. Ying Ma" };
+const huaConsult: BookingService = {
+  id: "consultation-herbal",
+  kind: "visit",
+  label: { en: "In-person consultation - herbal medicine" },
+  minutes: 30,
+  calendarId: HUA_CAL,
+  practitioner: "Dr. Chunxuan Hua",
+};
+const busyFor = (cal: Record<string, { start: Date; end: Date }[]>, ids: string[]) => ids.flatMap((id) => cal[id] ?? []);
+const at = (hhmm: string) => new Date(`2026-12-21T${hhmm}:00-08:00`);
+
+test("service calendar: own calendarId, else the connected calendar", () => {
+  assert.equal(serviceCalendarId(conn, huaConsult), HUA_CAL);
+  assert.equal(serviceCalendarId(conn, visit), "primary");
+  assert.equal(serviceCalendarId({ calendarId: "clinic@example.com" }, { ...visit, calendarId: "  " }), "clinic@example.com");
+});
+
+test("busy calendars: the service's own plus block calendars, never the other practitioner's", () => {
+  const withBlocks = { ...cfg, blockCalendarIds: ["timeoff@group.calendar.google.com"] };
+  assert.deepEqual(busyCalendarIds(withBlocks, conn, huaConsult), [HUA_CAL, "timeoff@group.calendar.google.com"]);
+  assert.deepEqual(busyCalendarIds(cfg, conn, maVisit), ["primary"]);
+  assert.ok(!busyCalendarIds(cfg, conn, maVisit).includes(HUA_CAL));
+});
+
+test("same slot bookable for Ma and Hua", () => {
+  const cals = { primary: [], [HUA_CAL]: [] };
+  const ma = computeSlots(cfg, yingma, maVisit, busyFor(cals, busyCalendarIds(cfg, conn, maVisit)), NOW)[0].slots;
+  const hua = computeSlots(cfg, yingma, huaConsult, busyFor(cals, busyCalendarIds(cfg, conn, huaConsult)), NOW)[0].slots;
+  const tenAm = at("10:00").toISOString();
+  assert.ok(ma.includes(tenAm) && hua.includes(tenAm));
+});
+
+test("Ma busy doesn't block Hua (and vice versa)", () => {
+  const cals = {
+    primary: [{ start: at("10:00"), end: at("11:00") }], // Dr. Ma has a patient 10-11
+    [HUA_CAL]: [{ start: at("14:00"), end: at("14:30") }], // Dr. Hua 14:00-14:30
+  };
+  const ma = computeSlots(cfg, yingma, maVisit, busyFor(cals, busyCalendarIds(cfg, conn, maVisit)), NOW)[0].slots.map(local);
+  const hua = computeSlots(cfg, yingma, huaConsult, busyFor(cals, busyCalendarIds(cfg, conn, huaConsult)), NOW)[0].slots.map(local);
+  assert.ok(!ma.includes("10:00"));
+  assert.ok(hua.includes("10:00") && hua.includes("10:30"));
+  assert.ok(!hua.includes("14:00"));
+  assert.ok(ma.includes("14:00")); // Hua's 14:00 doesn't touch Ma
+});
+
+test("schedule closures and blocked times still apply to every practitioner", () => {
+  const blocked = { ...yingma, timeBlocks: [{ date: "2026-12-21", startsAt: "12:00", endsAt: "13:00" }] };
+  for (const s of [maVisit, huaConsult]) {
+    const slots = computeSlots(cfg, blocked, s, [], NOW)[0].slots.map(local);
+    assert.ok(!slots.includes("12:00"), s.id);
+    assert.deepEqual(computeSlots(cfg, { ...yingma, closures: ["2026-12-21"] }, s, [], NOW), []);
+  }
+});
+
+test("fallback without calendarId: busy time of the connected calendar blocks the service", () => {
+  const cals = { primary: [{ start: at("10:00"), end: at("11:00") }] };
+  const slots = computeSlots(cfg, yingma, visit, busyFor(cals, busyCalendarIds(cfg, conn, visit)), NOW)[0].slots.map(local);
+  assert.ok(!slots.includes("10:00"));
+  assert.ok(slots.includes("11:30"));
 });

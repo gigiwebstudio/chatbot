@@ -6,8 +6,8 @@ import { computeSlots } from "@/lib/booking/slots";
 
 export const runtime = "nodejs";
 
-// Available start times for one service: opening hours minus the clinic's
-// Google Calendar busy time. Reads only free/busy - no event details.
+// Available start times for one service: opening hours minus the busy time
+// of that service's Google calendar (one per practitioner, if configured). Reads only free/busy - no event details.
 export async function GET(req: NextRequest) {
   const clinicId = req.nextUrl.searchParams.get("clinicId") ?? "";
   const serviceId = req.nextUrl.searchParams.get("service") ?? "";
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     if (!ctx) return NextResponse.json({ error: "Booking is not available" }, { status: 503 });
     const service = ctx.cfg.services.find((s) => s.id === serviceId);
     if (!service) return NextResponse.json({ error: "Unknown service" }, { status: 400 });
-    const busy = await loadBusy(ctx);
+    const busy = await loadBusy(ctx, service);
     return NextResponse.json(
       { timezone: ctx.cfg.timezone, days: computeSlots(ctx.cfg, ctx.schedule, service, busy) },
       { headers: { "Cache-Control": "no-store" } }

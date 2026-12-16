@@ -15,6 +15,14 @@ export interface BookingService {
   kind: "online" | "visit";
   label: { en: string; zh?: string; ko?: string };
   minutes: number;
+  // Google calendar this service is booked on (its busy time is the only
+  // Google busy time that blocks it). Unset = the connected calendar, so
+  // tenants with one calendar are unchanged. Lets two practitioners be booked
+  // at the same time: one calendar each, same account. "primary" works too.
+  calendarId?: string;
+  // Shown in the event title, the description and the booking emails
+  // ("... with Dr. Chunxuan Hua"), e.g. when practitioners share one inbox.
+  practitioner?: string;
 }
 
 export interface BookingConfig {
@@ -36,8 +44,8 @@ export interface BookingConfig {
   services: BookingService[];
   // Extra Google calendars whose busy time also blocks booking (e.g. a
   // "time off" calendar). Not needed with `schedule` (blocked times live there). Ids from Calendar settings -> "Integrate calendar";
-  // the connected account must be able to see them. Bookings still go to the
-  // connected calendar only.
+  // the connected account must be able to see them. They block every service;
+  // bookings go to the service's own calendar (or the connected one).
   blockCalendarIds?: string[];
   // Booking emails via Resend (only when RESEND_API_KEY + BOOKING_EMAIL_FROM
   // are set; otherwise Google's own invitation is sent instead).

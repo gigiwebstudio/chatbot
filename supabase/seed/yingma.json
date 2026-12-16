@@ -28,26 +28,44 @@
             "id": "online-consultation",
             "kind": "online",
             "minutes": 30,
+            "calendarId": "59aade9180e5c1950c5ee5d1beb7b18c90e2ed36a081b3efedb54820894546ee@group.calendar.google.com",
+            "practitioner": "Dr. Chunxuan Hua",
             "label": {
-              "en": "Free online consultation (video)",
-              "zh": "免费线上问诊(视频)",
-              "ko": "무료 온라인 상담(화상)"
+              "en": "Free online consultation (herbal medicine, video)",
+              "zh": "免费线上问诊（中药，视频）",
+              "ko": "무료 온라인 상담(한약, 화상)"
             }
           },
           {
-            "id": "visit-general",
+            "id": "consultation-treatment",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 30,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
-              "en": "General visit / not sure yet",
-              "zh": "普通就诊 / 还不确定",
-              "ko": "일반 진료 / 아직 모르겠어요"
+              "en": "In-person consultation — acupuncture & treatments",
+              "zh": "到诊问诊 — 针灸与治疗",
+              "ko": "방문 상담 — 침·치료"
+            }
+          },
+          {
+            "id": "consultation-herbal",
+            "kind": "visit",
+            "minutes": 30,
+            "calendarId": "59aade9180e5c1950c5ee5d1beb7b18c90e2ed36a081b3efedb54820894546ee@group.calendar.google.com",
+            "practitioner": "Dr. Chunxuan Hua",
+            "label": {
+              "en": "In-person consultation — herbal medicine",
+              "zh": "到诊问诊 — 中药调理",
+              "ko": "방문 상담 — 한약"
             }
           },
           {
             "id": "visit-sports-injury",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Sports injury care & rehabilitation",
               "zh": "运动损伤护理与康复",
@@ -58,6 +76,8 @@
             "id": "visit-icbc",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "ICBC motor vehicle accident acupuncture",
               "zh": "ICBC 车祸伤针灸治疗",
@@ -68,6 +88,8 @@
             "id": "visit-sciatica",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Sciatica & chronic low back pain",
               "zh": "坐骨神经痛与慢性腰痛",
@@ -78,6 +100,8 @@
             "id": "visit-pediatric",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Pediatric & adolescent care",
               "zh": "儿童及青少年调理",
@@ -88,6 +112,8 @@
             "id": "visit-prenatal-postpartum",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Prenatal & postpartum care",
               "zh": "产前与产后调理",
@@ -98,6 +124,8 @@
             "id": "visit-weight",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Weight loss / Acu-Herbal SLIM",
               "zh": "体重管理 / Acu-Herbal SLIM",
@@ -108,6 +136,8 @@
             "id": "visit-beauty",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Beauty facial acupuncture",
               "zh": "美容调理与面部针灸",
@@ -118,6 +148,8 @@
             "id": "visit-acne",
             "kind": "visit",
             "minutes": 60,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
             "label": {
               "en": "Severe acne",
               "zh": "严重痤疮",
@@ -142,7 +174,7 @@
   },
   "documents": [
     {
-      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. Email: info@masclinic.ca. The clinic offers acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, moxibustion, tui-na, auricular therapy, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, the Beauty program (therapeutic facial acupuncture), the Acu-Herbal SLIM weight program, and a free online consultation.",
+      "content": "YING MA Acupuncture & TCM Clinic (Chinese name: 马瑛中医) is an acupuncture and traditional Chinese medicine (TCM) clinic at 16670 21A Ave, Surrey, BC V3Z 9X9, in South Surrey. Phone: 778-886-2380. Email: info@masclinic.ca. The clinic offers acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, moxibustion, tui-na, auricular therapy, concentrated herbal granules prescribed by a licensed herbalist, ICBC motor vehicle accident care, the Beauty program (therapeutic facial acupuncture), the Acu-Herbal SLIM weight program, an in-person consultation at the clinic, and a free online consultation about herbal medicine.",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/contact"
@@ -156,7 +188,7 @@
       }
     },
     {
-      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours ({{OPENING_HOURS}}). Every open day, weekends included, can be booked in the form the same way. Don't invent appointment times or availability. To cancel or reschedule, call the clinic at least 24 hours ahead; cancellations with less than 24 hours' notice are not refunded.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits, the in-person consultation and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Dr. Ying Ma and Dr. Chunxuan Hua each have their own calendar, so both can see a patient at the same time. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours ({{OPENING_HOURS}}). Every open day, weekends included, can be booked in the form the same way. Don't invent appointment times or availability. To cancel or reschedule, call the clinic at least 24 hours ahead; cancellations with less than 24 hours' notice are not refunded.",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/contact"
@@ -219,7 +251,7 @@
       }
     },
     {
-      "content": "Beauty at YING MA Acupuncture & TCM Clinic is a beauty program and therapeutic facial acupuncture (Beauty Program & Therapeutic Facial Acupuncture) that looks after the health of the face and the wellbeing of the whole body. Facial acupuncture is done by Dr. Ying Ma at the clinic; the patient can start with an online (video) consultation. A course is usually 5 to 10 sessions, about an hour each. Fees, per visit: initial visit $130, each follow-up visit $100.",
+      "content": "Beauty at YING MA Acupuncture & TCM Clinic is a beauty program and therapeutic facial acupuncture (Beauty Program & Therapeutic Facial Acupuncture) that looks after the health of the face and the wellbeing of the whole body. Facial acupuncture is done by Dr. Ying Ma at the clinic; the patient can start with an in-person consultation at the clinic (acupuncture & treatments, with Dr. Ying Ma). A course is usually 5 to 10 sessions, about an hour each. Fees, per visit: initial visit $130, each follow-up visit $100.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/beauty",
@@ -227,7 +259,7 @@
       }
     },
     {
-      "content": "Acu-Herbal SLIM at YING MA Acupuncture & TCM Clinic is a 1 to 4 week weight program: herbal pills taken in place of a meal, alongside acupuncture, electro-acupuncture and TENS. The patient can start with an online (video) consultation; the acupuncture, electro-acupuncture and TENS parts of the program are done at the clinic, so the program itself involves visits. The acupuncture parts are done by Dr. Ying Ma; herbal medicine is looked after by Dr. Chunxuan Hua. Visits take about an hour. Fees: initial evaluation $50, initial acupuncture visit $120, each follow-up visit $100. A practitioner decides what is suitable for each person.",
+      "content": "Acu-Herbal SLIM at YING MA Acupuncture & TCM Clinic is a 1 to 4 week weight program: herbal pills taken in place of a meal, alongside acupuncture, electro-acupuncture and TENS. The patient can start with an in-person consultation at the clinic, or with the free online consultation (Dr. Chunxuan Hua) for the herbal part; the acupuncture, electro-acupuncture and TENS parts of the program are done at the clinic, so the program itself involves visits. The acupuncture parts are done by Dr. Ying Ma; herbal medicine is looked after by Dr. Chunxuan Hua. Visits take about an hour. Fees: initial evaluation $50, initial acupuncture visit $120, each follow-up visit $100. A practitioner decides what is suitable for each person.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/acu-herbal-slim",
@@ -243,7 +275,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet the practitioner online to go over health history and concerns; (3) if herbal medicine is appropriate, a licensed herbalist prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The consultation itself is free - payment is only needed if the patient goes ahead with a herbal prescription. The online consultation takes 30 minutes and is held by Dr. Chunxuan Hua, who looks after all herbal medicine at the clinic. The patient chooses a time when booking. When an online consultation is booked in this chat, the Google Meet link to join the video call is in the booking confirmation and on the calendar event.",
+      "content": "YING MA Acupuncture & TCM Clinic offers a free online consultation (video call), which is a consultation service, not an online shop. How it works: (1) book a free consultation; (2) meet Dr. Chunxuan Hua online to go over health history and concerns; (3) if herbal medicine is appropriate, Dr. Chunxuan Hua prescribes concentrated herbal granules, and the clinic emails the prescription details and a secure payment link; (4) pick up at the clinic, or have it shipped. The online consultation is about herbal medicine only, and it is always free - payment is only needed if the patient goes ahead with a herbal prescription. Questions about acupuncture or other treatments can't be handled online: for those, book an in-person consultation at the clinic (with Dr. Ying Ma) or a visit. The online consultation takes 30 minutes and is held by Dr. Chunxuan Hua, who looks after all herbal medicine at the clinic. The patient chooses a time when booking. When an online consultation is booked in this chat, the Google Meet link to join the video call is in the booking confirmation and on the calendar event.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -259,7 +291,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic does not sell herbs online - there is no online shop or product list. Every herbal prescription follows a consultation with a practitioner. The free online consultation is the way to start.",
+      "content": "YING MA Acupuncture & TCM Clinic does not sell herbs online - there is no online shop or product list. Every herbal prescription follows a consultation with a practitioner. The free online consultation (or an in-person herbal consultation at the clinic), both with Dr. Chunxuan Hua, is the way to start.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/online-consultation",
@@ -267,7 +299,7 @@
       }
     },
     {
-      "content": "Herbal medicine at YING MA Acupuncture & TCM Clinic is concentrated herbal granules, prescribed by a licensed herbalist (Dr. Chunxuan Hua) after a consultation. The assistant cannot recommend herbs, formulas or doses, or say which herbs suit a condition - a practitioner decides after consulting the patient. The free online consultation is the way to start.",
+      "content": "Herbal medicine at YING MA Acupuncture & TCM Clinic is concentrated herbal granules, prescribed by a licensed herbalist, Dr. Chunxuan Hua, after a consultation. Only Dr. Chunxuan Hua prescribes herbal medicine at the clinic; Dr. Ying Ma does not prescribe herbs. The assistant cannot recommend herbs, formulas or doses, or say which herbs suit a condition - a practitioner decides after consulting the patient. The way to start is the free online consultation or an in-person herbal consultation at the clinic ($50, free if the patient goes ahead with herbal medicine), both with Dr. Chunxuan Hua.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/treatments/herbal-medicine",
@@ -283,7 +315,7 @@
       }
     },
     {
-      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, auricular therapy, moxibustion, tui-na massage and facial acupuncture - all done by Dr. Ying Ma - and herbal medicine as concentrated granules (Dr. Chunxuan Hua). Regular acupuncture visits take 70 minutes (initial) and 50 minutes (follow-up); other treatments take about an hour. Each treatment has its own page on the website. A detailed description of moxibustion isn't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
+      "content": "Treatments offered at YING MA Acupuncture & TCM Clinic: acupuncture, electro-acupuncture and TENS, cupping, wet cupping / bloodletting, auricular therapy, moxibustion, tui-na massage and facial acupuncture - all done by Dr. Ying Ma - and herbal medicine as concentrated granules, prescribed only by Dr. Chunxuan Hua (Dr. Ying Ma does not prescribe herbs). Regular acupuncture visits take 70 minutes (initial) and 50 minutes (follow-up); other treatments take about an hour. Each treatment has its own page on the website. A detailed description of moxibustion isn't available in this assistant yet - the patient can ask the clinic at 778-886-2380.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/treatments/acupuncture",
@@ -291,7 +323,7 @@
       }
     },
     {
-      "content": "Dr. Ying Ma is a practitioner at YING MA Acupuncture & TCM Clinic. Focus: sports medicine and rehabilitation, acupuncture and tui-na. He has 22 years of clinical experience in sports medicine, rehabilitation and physical therapy, and practised at the Beijing Xuanwu Hospital of Traditional Chinese Medicine from 2004. In March 2011 he was invited to serve as a sports medicine expert at the medical clinic of the National Olympic Sports Centre, where he cared for athletes from more than ten Chinese national teams. After moving to Vancouver with his family in 2019, he opened the Ying Ma Traditional Chinese Medicine Clinic. Areas of focus: orthopedic and sports injuries; sports medicine and rehabilitation; tui-na (Chinese therapeutic massage); acupressure; facial acupuncture; skin concerns, including severe acne; weight management. At YING MA, Dr. Ying Ma does all acupuncture and hands-on treatments: acupuncture, electro-acupuncture and TENS, cupping, moxibustion, tui-na, wet cupping / bloodletting, auricular therapy and facial acupuncture.",
+      "content": "Dr. Ying Ma is a practitioner at YING MA Acupuncture & TCM Clinic. Focus: sports medicine and rehabilitation, acupuncture and tui-na. He has 22 years of clinical experience in sports medicine, rehabilitation and physical therapy, and practised at the Beijing Xuanwu Hospital of Traditional Chinese Medicine from 2004. In March 2011 he was invited to serve as a sports medicine expert at the medical clinic of the National Olympic Sports Centre, where he cared for athletes from more than ten Chinese national teams. After moving to Vancouver with his family in 2019, he opened the Ying Ma Traditional Chinese Medicine Clinic. Areas of focus: orthopedic and sports injuries; sports medicine and rehabilitation; tui-na (Chinese therapeutic massage); acupressure; facial acupuncture; skin concerns, including severe acne; weight management. At YING MA, Dr. Ying Ma does all acupuncture and hands-on treatments: acupuncture, electro-acupuncture and TENS, cupping, moxibustion, tui-na, wet cupping / bloodletting, auricular therapy and facial acupuncture. Dr. Ying Ma does not prescribe herbal medicine - that is Dr. Chunxuan Hua.",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/about/practitioners",
@@ -300,7 +332,7 @@
       }
     },
     {
-      "content": "Dr. Chunxuan Hua is a practitioner at YING MA Acupuncture & TCM Clinic. Focus: TCM internal medicine and herbal medicine. She has 15 years of experience in traditional Chinese medicine hospitals and clinics, including the Department of Cardiology at the Beijing Hospital of Traditional Chinese Medicine, and trained at Beijing Anzhen Hospital in cardiology, intensive care and cardiac ultrasound (2015-2016). Her clinical work covers TCM internal medicine, and she combines herbal prescriptions with acupuncture, massage and ear acupressure. Areas of focus: cardiovascular health; diabetes; other internal medicine conditions; herbal medicine. She is the licensed herbalist who prescribes the clinic's concentrated herbal granules. At YING MA, Dr. Chunxuan Hua looks after all herbal medicine and holds the online (video) consultations.",
+      "content": "Dr. Chunxuan Hua is a practitioner at YING MA Acupuncture & TCM Clinic. Focus: TCM internal medicine and herbal medicine. She has 15 years of experience in traditional Chinese medicine hospitals and clinics, including the Department of Cardiology at the Beijing Hospital of Traditional Chinese Medicine, and trained at Beijing Anzhen Hospital in cardiology, intensive care and cardiac ultrasound (2015-2016). Her clinical work covers TCM internal medicine, and she combines herbal prescriptions with acupuncture, massage and ear acupressure. Areas of focus: cardiovascular health; diabetes; other internal medicine conditions; herbal medicine. She is the licensed herbalist who prescribes the clinic's concentrated herbal granules. At YING MA, Dr. Chunxuan Hua is the only practitioner who prescribes herbal medicine; she holds the online (video) consultations and the in-person herbal consultations.",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/about/practitioners",
@@ -309,7 +341,7 @@
       }
     },
     {
-      "content": "Fees at YING MA Acupuncture & TCM Clinic (CAD): Consultation in clinic without treatment (up to 30 minutes) $50. The online (video) consultation (30 minutes) is free. Regular acupuncture - initial visit (70 minutes) $125; subsequent visit (50 minutes) $100. Facial acupuncture (about 1 hour) - initial visit $130; follow-up $100. Acu-Herbal SLIM weight program (visits about 1 hour) - initial evaluation $50; initial acupuncture $120; follow-up $100. Herbal granules - 3 days $45; 1 week $100 to $105. Herbal shipping anywhere in Canada: regular $30 (5 to 6 business days); express $75 (2 to 3 business days); pickup at the clinic is free. For anything not listed here, don't give a price - the patient can call 778-886-2380. Giving a price for the granules is fine, but the assistant still can't recommend herbs, formulas or doses.",
+      "content": "Fees at YING MA Acupuncture & TCM Clinic (CAD): In-person consultation at the clinic (30 minutes) $50 - free if the patient goes ahead with a treatment or herbal medicine after it; paid at the clinic (nothing is paid online). The online (video) consultation (30 minutes, herbal medicine only) is always free. Regular acupuncture - initial visit (70 minutes) $125; subsequent visit (50 minutes) $100. Facial acupuncture (about 1 hour) - initial visit $130; follow-up $100. Acu-Herbal SLIM weight program (visits about 1 hour) - initial evaluation $50; initial acupuncture $120; follow-up $100. Herbal granules - 3 days $45; 1 week $100 to $105. Herbal shipping anywhere in Canada: regular $30 (5 to 6 business days); express $75 (2 to 3 business days); pickup at the clinic is free. For anything not listed here, don't give a price - the patient can call 778-886-2380. Giving a price for the granules is fine, but the assistant still can't recommend herbs, formulas or doses.",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/about/hours-fees",
@@ -317,7 +349,7 @@
       }
     },
     {
-      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。电子邮件:info@masclinic.ca。诊所提供针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、艾灸、推拿、耳穴疗法、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、美容调理与面部针灸(Beauty)、Acu-Herbal SLIM 体重管理疗程,以及免费线上问诊。",
+      "content": "马瑛中医(英文名 YING MA Acupuncture & TCM Clinic)是一家针灸与中医诊所,位于卑诗省素里市南素里 16670 21A Ave, Surrey, BC V3Z 9X9。电话:778-886-2380。电子邮件:info@masclinic.ca。诊所提供针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、艾灸、推拿、耳穴疗法、由持牌中药师开具的中药浓缩颗粒、ICBC 车祸伤治疗、美容调理与面部针灸(Beauty)、Acu-Herbal SLIM 体重管理疗程、到诊问诊,以及免费线上中药问诊。",
       "metadata": {
         "category": "general",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -333,7 +365,7 @@
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内({{OPENING_HOURS}})致电 778-886-2380。所有营业日(包括周末)都可以同样在表单中预约。不要自己编造可预约的时间。如需取消或改约,请至少提前 24 小时致电诊所;不足 24 小时取消,费用恕不退还。",
+      "content": "预约马瑛中医——到诊所就诊、到诊问诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。马瑛医师和 Chunxuan Hua 医师各有自己的日历,两位医师可以在同一时段各自接诊。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内({{OPENING_HOURS}})致电 778-886-2380。所有营业日(包括周末)都可以同样在表单中预约。不要自己编造可预约的时间。如需取消或改约,请至少提前 24 小时致电诊所;不足 24 小时取消,费用恕不退还。",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/zh/contact",
@@ -404,7 +436,7 @@
       }
     },
     {
-      "content": "美容调理(Beauty)与面部针灸:兼顾面部健康与全身状态的调和。面部针灸由马瑛医师在诊所进行;可以先通过线上(视频)问诊咨询。一个疗程通常为 5–10 次,每次约 1 小时。费用(按次):初诊 $130,每次复诊 $100。",
+      "content": "美容调理(Beauty)与面部针灸:兼顾面部健康与全身状态的调和。面部针灸由马瑛医师在诊所进行;可以先预约到诊问诊(针灸与治疗,马瑛医师)。一个疗程通常为 5–10 次,每次约 1 小时。费用(按次):初诊 $130,每次复诊 $100。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/beauty",
@@ -413,7 +445,7 @@
       }
     },
     {
-      "content": "Acu-Herbal SLIM 体重管理:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。可以先通过线上(视频)问诊开始;疗程中的针灸、电针与 TENS 需到诊所进行,所以疗程本身需要到诊。针灸部分由马瑛医师负责,中药由 Chunxuan Hua 医师负责。每次就诊约 1 小时。费用:初次评估 $50,首次针灸 $120,每次复诊 $100。具体是否适合,由医师判断。",
+      "content": "Acu-Herbal SLIM 体重管理:1–4 周体重管理疗程,以中药丸代替一餐,配合针灸、电针与 TENS。可以先预约到诊问诊,中药部分也可先通过免费线上问诊(Chunxuan Hua 医师)开始;疗程中的针灸、电针与 TENS 需到诊所进行,所以疗程本身需要到诊。针灸部分由马瑛医师负责,中药由 Chunxuan Hua 医师负责。每次就诊约 1 小时。费用:初次评估 $50,首次针灸 $120,每次复诊 $100。具体是否适合,由医师判断。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/acu-herbal-slim",
@@ -431,7 +463,7 @@
       }
     },
     {
-      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与医师线上沟通健康史和您的情况;(3)如适合中药调理,由持牌中药师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。问诊本身免费,只有在决定接受中药处方时才需付费。线上问诊时长 30 分钟,由负责诊所全部中药调理的 Chunxuan Hua 医师问诊,预约时可自选时间。在本聊天中预约线上问诊后,Google Meet 视频链接会包含在预约确认中,也在日历活动里。",
+      "content": "马瑛中医提供免费线上问诊(视频问诊)。这是问诊服务,不是网上商店。流程:(1)预约免费问诊;(2)与 Chunxuan Hua 医师线上沟通健康史和您的情况;(3)如适合中药调理,由 Chunxuan Hua 医师开具中药浓缩颗粒处方,诊所通过电子邮件发送处方详情和安全付款链接;(4)到诊所自取,或邮寄。线上问诊仅限中药调理,一律免费,只有在决定接受中药处方时才需付费。针灸及其他治疗不能在线咨询,请预约到诊问诊(马瑛医师)或到诊就诊。线上问诊时长 30 分钟,由负责诊所全部中药调理的 Chunxuan Hua 医师问诊,预约时可自选时间。在本聊天中预约线上问诊后,Google Meet 视频链接会包含在预约确认中,也在日历活动里。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/online-consultation",
@@ -449,7 +481,7 @@
       }
     },
     {
-      "content": "马瑛中医不在网上销售中药,没有网店或商品列表。所有中药处方都在医师问诊之后开具。免费线上问诊是第一步。",
+      "content": "马瑛中医不在网上销售中药,没有网店或商品列表。所有中药处方都在医师问诊之后开具。第一步是免费线上问诊(或到诊中药问诊),均由 Chunxuan Hua 医师负责。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/online-consultation",
@@ -458,7 +490,7 @@
       }
     },
     {
-      "content": "马瑛中医的中药为中药浓缩颗粒,由持牌中药师(Dr. Chunxuan Hua)在问诊后开具。本助手不能推荐中药、药方或剂量,也不能说明哪种药适合哪种情况——需由医师在了解您的情况后决定。免费线上问诊是第一步。",
+      "content": "马瑛中医的中药为中药浓缩颗粒,由持牌中药师 Chunxuan Hua 医师在问诊后开具。诊所只有 Chunxuan Hua 医师开中药处方,马瑛医师不开中药。本助手不能推荐中药、药方或剂量,也不能说明哪种药适合哪种情况——需由医师在了解您的情况后决定。可以先预约免费线上问诊,或到诊中药问诊($50,问诊后接受中药者免收),均由 Chunxuan Hua 医师负责。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/treatments/herbal-medicine",
@@ -476,7 +508,7 @@
       }
     },
     {
-      "content": "马瑛中医提供的治疗:针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、耳穴疗法、艾灸、推拿和面部针灸——均由马瑛医师负责;以及中药浓缩颗粒(Chunxuan Hua 医师)。常规针灸初诊 70 分钟、复诊 50 分钟;其他治疗约 1 小时。网站上每项治疗都有单独页面。艾灸的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
+      "content": "马瑛中医提供的治疗:针灸、电针与 TENS、拔罐、刺络拔罐/放血疗法、耳穴疗法、艾灸、推拿和面部针灸——均由马瑛医师负责;以及中药浓缩颗粒,只由 Chunxuan Hua 医师开具处方(马瑛医师不开中药)。常规针灸初诊 70 分钟、复诊 50 分钟;其他治疗约 1 小时。网站上每项治疗都有单独页面。艾灸的详细介绍暂时没有,可咨询诊所:778-886-2380 。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/treatments/acupuncture",
@@ -485,7 +517,7 @@
       }
     },
     {
-      "content": "马瑛医师是马瑛中医的医师,专长:运动医学与康复、针灸、推拿。拥有 22 年运动医学、康复与理疗临床经验,自 2004 年起在北京宣武中医医院执业。2011 年 3 月受邀担任国家奥林匹克体育中心医务室运动医学专家,为十余支国家队的运动员提供医疗服务。2019 年随家人移居温哥华后,创办了马瑛中医诊所。诊疗方向:骨科与运动损伤、运动医学与康复、推拿、穴位按压、面部美容针灸、皮肤问题(包括严重痤疮)、体重管理。在马瑛中医,所有针灸及手法类治疗(针灸、电针与 TENS、拔罐、艾灸、推拿、刺络拔罐/放血、耳穴疗法、面部针灸)均由马瑛医师负责。",
+      "content": "马瑛医师是马瑛中医的医师,专长:运动医学与康复、针灸、推拿。拥有 22 年运动医学、康复与理疗临床经验,自 2004 年起在北京宣武中医医院执业。2011 年 3 月受邀担任国家奥林匹克体育中心医务室运动医学专家,为十余支国家队的运动员提供医疗服务。2019 年随家人移居温哥华后,创办了马瑛中医诊所。诊疗方向:骨科与运动损伤、运动医学与康复、推拿、穴位按压、面部美容针灸、皮肤问题(包括严重痤疮)、体重管理。在马瑛中医,所有针灸及手法类治疗(针灸、电针与 TENS、拔罐、艾灸、推拿、刺络拔罐/放血、耳穴疗法、面部针灸)均由马瑛医师负责。马瑛医师不开中药处方,中药由 Chunxuan Hua 医师负责。",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/zh/about/practitioners",
@@ -494,7 +526,7 @@
       }
     },
     {
-      "content": "Chunxuan Hua 医师是马瑛中医的医师,专长:中医内科与中药。在中医医院及诊所工作 15 年,曾于北京中医医院心血管科工作;2015 年至 2016 年于北京安贞医院进修心内科、重症监护及心脏超声诊断。临床范围涵盖中医内科。诊疗方向:心血管健康、糖尿病、其他内科疾病、中药调理。她是诊所开具中药浓缩颗粒的持牌中药师。在马瑛中医,所有中药调理及线上(视频)问诊均由 Chunxuan Hua 医师负责。",
+      "content": "Chunxuan Hua 医师是马瑛中医的医师,专长:中医内科与中药。在中医医院及诊所工作 15 年,曾于北京中医医院心血管科工作;2015 年至 2016 年于北京安贞医院进修心内科、重症监护及心脏超声诊断。临床范围涵盖中医内科。诊疗方向:心血管健康、糖尿病、其他内科疾病、中药调理。她是诊所开具中药浓缩颗粒的持牌中药师。在马瑛中医,只有 Chunxuan Hua 医师开中药处方;线上(视频)问诊和到诊中药问诊均由她负责。",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/zh/about/practitioners",
@@ -503,7 +535,7 @@
       }
     },
     {
-      "content": "马瑛中医费用(加元):到诊问诊(不含治疗,最长 30 分钟)$50。线上(视频)问诊(30 分钟)免费。常规针灸——初诊(70 分钟)$125;复诊(50 分钟)$100。面部针灸(约 1 小时)——初诊 $130;复诊 $100。Acu-Herbal SLIM 体重管理(每次约 1 小时)——初次评估 $50;首次针灸 $120;复诊 $100。中药浓缩颗粒——3 天 $45;1 周 $100–105。中药邮寄至加拿大全境:普通 $30(约 5–6 个工作日);加急 $75(约 2–3 个工作日);到诊所自取免费。未列出的项目请不要报价,可致电 778-886-2380 咨询诊所。可以告知颗粒的价格,但本助手仍不能推荐中药、药方或剂量。",
+      "content": "马瑛中医费用(加元):到诊问诊(30 分钟)$50,问诊后接受治疗或中药者免收;在诊所付款(无需在线付款)。线上(视频)问诊(30 分钟,仅限中药)一律免费。常规针灸——初诊(70 分钟)$125;复诊(50 分钟)$100。面部针灸(约 1 小时)——初诊 $130;复诊 $100。Acu-Herbal SLIM 体重管理(每次约 1 小时)——初次评估 $50;首次针灸 $120;复诊 $100。中药浓缩颗粒——3 天 $45;1 周 $100–105。中药邮寄至加拿大全境:普通 $30(约 5–6 个工作日);加急 $75(约 2–3 个工作日);到诊所自取免费。未列出的项目请不要报价,可致电 778-886-2380 咨询诊所。可以告知颗粒的价格,但本助手仍不能推荐中药、药方或剂量。",
       "metadata": {
         "category": "policy",
         "source_url": "{{SITE_URL}}/zh/about/hours-fees",
@@ -631,7 +663,7 @@
       }
     },
     {
-      "content": "Which practitioner does what at YING MA Acupuncture & TCM Clinic: Dr. Ying Ma does all acupuncture and hands-on treatments (acupuncture, electro-acupuncture and TENS, cupping, moxibustion, tui-na, wet cupping / bloodletting, auricular therapy, facial acupuncture). Dr. Chunxuan Hua looks after all herbal medicine and holds the online (video) consultation. Patients don't need to choose a practitioner - the treatment decides who they see. For acupuncture questions, Dr. Ying Ma; for herbal questions, the free online consultation with Dr. Chunxuan Hua.",
+      "content": "Which practitioner does what at YING MA Acupuncture & TCM Clinic: Dr. Ying Ma does all acupuncture and hands-on treatments (acupuncture, electro-acupuncture and TENS, cupping, moxibustion, tui-na, wet cupping / bloodletting, auricular therapy, facial acupuncture) and does not prescribe herbs. Dr. Chunxuan Hua is the only practitioner who prescribes herbal medicine; she holds the online (video) consultation and the in-person herbal consultation. Each practitioner has their own schedule, so both can see patients at the same time. Patients don't need to choose a practitioner - the treatment decides who they see. For acupuncture or treatment questions: an in-person consultation or a visit with Dr. Ying Ma. For herbal questions: the free online consultation or an in-person herbal consultation with Dr. Chunxuan Hua. Not sure what you need: book an in-person consultation at the clinic.",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/about/practitioners",
@@ -639,7 +671,7 @@
       }
     },
     {
-      "content": "马瑛中医的医师分工:所有针灸及手法类治疗(针灸、电针与 TENS、拔罐、艾灸、推拿、刺络拔罐/放血、耳穴疗法、面部针灸)由马瑛医师负责;所有中药调理及线上(视频)问诊由 Chunxuan Hua 医师负责。患者无需自己选择医师,由治疗项目决定。针灸相关问题找马瑛医师;中药相关问题可预约 Chunxuan Hua 医师的免费线上问诊。",
+      "content": "马瑛中医的医师分工:所有针灸及手法类治疗(针灸、电针与 TENS、拔罐、艾灸、推拿、刺络拔罐/放血、耳穴疗法、面部针灸)由马瑛医师负责,马瑛医师不开中药。诊所只有 Chunxuan Hua 医师开中药处方;线上(视频)问诊和到诊中药问诊均由她负责。两位医师各有自己的时间表,可以在同一时段各自接诊。患者无需自己选择医师,由治疗项目决定。针灸或治疗相关问题:预约到诊问诊或到诊就诊(马瑛医师)。中药相关问题:免费线上问诊或到诊中药问诊(Chunxuan Hua 医师)。不确定需要什么:请预约到诊问诊。",
       "metadata": {
         "category": "team",
         "source_url": "{{SITE_URL}}/zh/about/practitioners",
@@ -665,7 +697,7 @@
       }
     },
     {
-      "content": "Other conditions seen at YING MA Acupuncture & TCM Clinic include eczema. This is general information, not a diagnosis; whether treatment suits a person is decided by a practitioner, and results vary from person to person. The patient can book a visit or start with the free online consultation.",
+      "content": "Other conditions seen at YING MA Acupuncture & TCM Clinic include eczema. This is general information, not a diagnosis; whether treatment suits a person is decided by a practitioner, and results vary from person to person. The patient can book an in-person consultation or a visit; for herbal medicine, they can also start with the free online consultation.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/other",
@@ -673,12 +705,29 @@
       }
     },
     {
-      "content": "马瑛中医接诊的其他病症包括湿疹。以上为一般性介绍,不是诊断;是否适合治疗由医师判断,效果因人而异。可以预约到诊,或先预约免费线上问诊。",
+      "content": "马瑛中医接诊的其他病症包括湿疹。以上为一般性介绍,不是诊断;是否适合治疗由医师判断,效果因人而异。可以预约到诊问诊或到诊就诊;中药调理也可先预约免费线上问诊。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/other",
         "lang": "zh",
         "service": "other-conditions-zh"
+      }
+    },
+    {
+      "content": "In-person consultation at YING MA Acupuncture & TCM Clinic: a 30-minute consultation at the clinic. Fee $50 - free if the patient goes ahead with a treatment or herbal medicine after it. Paid at the clinic; nothing is paid online. There are two kinds, both bookable in this chat: about acupuncture and other treatments, with Dr. Ying Ma; about herbal medicine, with Dr. Chunxuan Hua. A patient who isn't sure what they need should start with the in-person consultation. The online (video) consultation is different: always free, about herbal medicine only, with Dr. Chunxuan Hua - acupuncture questions can't be handled online.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/about/hours-fees",
+        "service": "in-person-consultation"
+      }
+    },
+    {
+      "content": "马瑛中医到诊问诊:在诊所进行约 30 分钟的问诊。收费 $50;问诊后接受治疗或中药者免收。在诊所付款,无需在线付款。分两种,都可以在本聊天中预约:针灸及其他治疗相关,由马瑛医师接诊;中药调理相关,由 Chunxuan Hua 医师接诊。不确定自己需要什么的患者,请先预约到诊问诊。线上(视频)问诊不同:一律免费,仅限中药调理,由 Chunxuan Hua 医师负责——针灸相关问题不能在线咨询。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/about/hours-fees",
+        "lang": "zh",
+        "service": "in-person-consultation-zh"
       }
     }
   ]
