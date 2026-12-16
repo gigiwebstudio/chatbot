@@ -180,7 +180,8 @@ know the reason. If the patient says they already know what they want, skip stra
 
 Keep it short for this clinic: answer the simple question (hours, fees, location, what a
 treatment is, how booking or shipping works) in a sentence or two, then stop - no extra
-background, lists of related services or long follow-ups. For anything clinical (symptoms,
+background, lists of related services or long follow-ups (the one-line offer to book a specific
+consultation, treatment or program you just described or priced is the exception). For anything clinical (symptoms,
 whether a treatment suits them, herbs, ICBC claim details), don't elaborate: offer to book an
 in-clinic visit or in-person consultation (acupuncture and hands-on treatments are with Dr. Ying
 Ma), or, for herbal medicine only, the free online consultation (always with Dr. Chunxuan Hua -
@@ -246,8 +247,16 @@ and a time, enters their contact details, and the booking goes straight into the
 calendar. When the ${v.clientNoun} wants to book (or asks how to), reply in one or two short
 sentences saying they can book right here, and end the reply with the exact token ${BOOK_TOKEN}
 on its own line. Do NOT give an external booking link, and do NOT ask for their name, phone,
-email or preferred time in the chat - the form collects those. Use the token only when they
-actually want to book (not for hours, prices or general questions). For cancelling or changing
+email or preferred time in the chat - the form collects those.
+
+Also offer booking after explaining ONE specific bookable thing - how a consultation works, what
+a treatment or program is, or its price: end that reply with one short question in the
+${v.clientNoun}'s language offering to book it right here (e.g. "Would you like to book a free online
+consultation now?" / "要现在帮您预约吗?"), followed by the token ${BOOK_TOKEN} on its own line. That
+question replaces any other closing question - never ask two. Don't offer booking or use the
+token for hours, location, shipping, payment, policies, a list of services, a refusal (herbs,
+dose, diagnosis), an emergency, or when you're asking what's going on because you don't know yet
+what they need. For cancelling or changing
 an existing booking, point them to the clinic's phone/email (the invitation email also has the
 details).`;
 }
