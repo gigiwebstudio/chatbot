@@ -82,6 +82,23 @@ export async function refreshAccessToken(refreshToken: string): Promise<string> 
   return data.access_token as string;
 }
 
+// Access tokens last about an hour; reuse one per refresh token until 5
+// minutes before it expires instead of asking Google on every request.
+const tokenCache = new Map<string, { token: string; until: number }>();
+
+export async function getAccessToken(refreshToken: string): Promise<string> {
+  const hit = tokenCache.get(refreshToken);
+  if (hit && hit.until > Date.now()) return hit.token;
+  const token = await refreshAccessToken(refreshToken);
+  tokenCache.set(refreshToken, { token, until: Date.now() + 50 * 60_000 });
+  return token;
+}
+
+// Drop a cached token (e.g. Google answered 401 with it).
+export function forgetAccessToken(refreshToken: string) {
+  tokenCache.delete(refreshToken);
+}
+
 export async function revokeToken(token: string): Promise<void> {
   await fetch("https://oauth2.googleapis.com/revoke", {
     method: "POST",

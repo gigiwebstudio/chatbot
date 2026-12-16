@@ -14,11 +14,16 @@ export async function GET(req: NextRequest) {
   if (!UUID_RE.test(clinicId) || !serviceId) {
     return NextResponse.json({ error: "`clinicId` and `service` are required" }, { status: 400 });
   }
-  if (!(await withinRateLimit("slots", clientKey(req), 60, 600))) {
-    return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
-  }
   try {
-    const ctx = await loadBookingContext(clinicId);
+    // The limiter check and the (mostly cached) setup run side by side; Google
+    // freeBusy only runs once the limiter said yes.
+    const [allowed, ctx] = await Promise.all([
+      withinRateLimit("slots", clientKey(req), 60, 600),
+      loadBookingContext(clinicId),
+    ]);
+    if (!allowed) {
+      return NextResponse.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
+    }
     if (!ctx) return NextResponse.json({ error: "Booking is not available" }, { status: 503 });
     const service = ctx.cfg.services.find((s) => s.id === serviceId);
     if (!service) return NextResponse.json({ error: "Unknown service" }, { status: 400 });

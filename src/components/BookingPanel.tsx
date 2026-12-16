@@ -165,6 +165,28 @@ declare global {
   }
 }
 
+// Free times per service, kept for 60 s and shared by every panel on the
+// page: going back and forth between steps doesn't wait for the server
+// again, and a short list can be fetched before the patient taps.
+const SLOTS_MS = 60_000;
+const slotsCache = new Map<string, { at: number; days: Promise<SlotDay[]> }>();
+
+function fetchSlots(clinicId: string, serviceId: string, fresh = false): Promise<SlotDay[]> {
+  const key = `${clinicId}|${serviceId}`;
+  const hit = slotsCache.get(key);
+  if (!fresh && hit && Date.now() - hit.at < SLOTS_MS) return hit.days;
+  const days = fetch(`/api/booking/slots?clinicId=${clinicId}&service=${encodeURIComponent(serviceId)}`).then(
+    async (res) => {
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      return data.days as SlotDay[];
+    }
+  );
+  slotsCache.set(key, { at: Date.now(), days });
+  days.catch(() => slotsCache.delete(key)); // never keep a failure
+  return days;
+}
+
 function label(s: BookingServiceInfo, lang: Lang) {
   return s.label[lang] ?? s.label.en;
 }
@@ -221,12 +243,11 @@ export default function BookingPanel({
   useEffect(() => {
     if (!serviceId) return;
     let cancelled = false;
-    fetch(`/api/booking/slots?clinicId=${clinicId}&service=${encodeURIComponent(serviceId)}`)
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok) throw new Error();
+    // reloadKey > 0 = after "that time was just taken": skip the cache.
+    fetchSlots(clinicId, serviceId, reloadKey > 0)
+      .then((d) => {
         if (cancelled) return;
-        setDays(data.days as SlotDay[]);
+        setDays(d);
       })
       .catch(() => {
         if (cancelled) return;
@@ -237,6 +258,14 @@ export default function BookingPanel({
       cancelled = true;
     };
   }, [clinicId, serviceId, reloadKey, t.failed]);
+
+  // A short choice (e.g. the two in-person consultations): fetch their free
+  // times while the patient reads the list.
+  const shortList = !service && kind && kindServices.length <= 3 ? kindServices.map((s) => s.id).join(",") : "";
+  useEffect(() => {
+    if (!shortList) return;
+    for (const id of shortList.split(",")) fetchSlots(clinicId, id).catch(() => {});
+  }, [clinicId, shortList]);
 
   // Cloudflare Turnstile (bot check) on the details step.
   const needsDetails = !!start && !done;
@@ -374,6 +403,8 @@ export default function BookingPanel({
         return;
       }
       if (!res.ok) throw new Error(data.error);
+      // That time is gone now - every service's cached times may include it.
+      slotsCache.clear();
       setDone(true);
       // Summary goes into the chat as an assistant message - service + time
       // only, never the patient's details.

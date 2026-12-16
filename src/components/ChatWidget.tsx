@@ -343,24 +343,40 @@ export default function ChatWidget({
   // Returns false when in-chat booking isn't available for this clinic (not
   // configured, or the clinic hasn't connected its calendar yet) so callers
   // can fall back to the normal chat answer.
-  async function openBooking(kind?: "online" | "visit", servicePrefix?: string): Promise<boolean> {
-    let info = bookingInfo;
-    if (!info) {
-      try {
-        const res = await fetch(`/api/booking/config?clinicId=${clinicId}`);
-        const data = await res.json();
-        if (!data.enabled) return false;
-        info = data as BookingInfo;
-        setBookingInfo(info);
-      } catch {
-        return false;
-      }
+  // /api/booking/config, fetched once per widget (also ahead of time, see
+  // the prefetch effect below) so "Book" opens without a wait.
+  const bookingInfoRef = useRef<Promise<BookingInfo | null> | null>(null);
+  function loadBookingInfo(): Promise<BookingInfo | null> {
+    if (!bookingInfoRef.current) {
+      bookingInfoRef.current = fetch(`/api/booking/config?clinicId=${clinicId}`)
+        .then((res) => res.json())
+        .then((data) => (data.enabled ? (data as BookingInfo) : null))
+        .catch(() => {
+          bookingInfoRef.current = null; // network hiccup: try again next time
+          return null;
+        });
     }
+    return bookingInfoRef.current;
+  }
+
+  // Returns false when in-chat booking isn't available for this clinic (not
+  // configured, or the clinic hasn't connected its calendar yet) so callers
+  // can fall back to the normal chat answer.
+  async function openBooking(kind?: "online" | "visit", servicePrefix?: string): Promise<boolean> {
+    const info = bookingInfo ?? (await loadBookingInfo());
+    if (!info) return false;
+    setBookingInfo(info);
     setBookingKind(kind);
     setBookingServicePrefix(servicePrefix);
     setBookingOpen(true);
     return true;
   }
+
+  // Warm the booking config as soon as the chat is visible.
+  useEffect(() => {
+    if (open || isPanel) void loadBookingInfo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, isPanel]);
 
   // Panel mode: count the open as a widget_opened event and, if the host
   // passed an intent, kick off that flow once - straight into the booking
@@ -373,7 +389,6 @@ export default function ChatWidget({
     if (!text) return;
     const kind = intent === "online-consultation" ? "online" : "visit";
     const servicePrefix = intent === "consultation" ? "consultation" : undefined;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time mount kickoff (fetches, then sets state)
     void openBooking(kind, servicePrefix).then((ok) => {
       if (!ok) void sendMessage(text);
     });

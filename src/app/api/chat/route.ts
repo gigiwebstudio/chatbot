@@ -14,7 +14,7 @@ import { detectLanguage, getSafetyPack } from "@/lib/safety";
 import { getBookingConfig } from "@/lib/booking/config";
 import { fillSchedulePlaceholders, loadSchedule, SCHEDULE_PLACEHOLDER_RE, type ClinicSchedule } from "@/lib/booking/schedule";
 import { dateInZone } from "@/lib/booking/tz";
-import { getConnection } from "@/lib/booking/google";
+import { loadBookingSetup } from "@/lib/booking/service";
 import { clientKey, withinRateLimit } from "@/lib/booking/guards";
 
 export const runtime = "nodejs";
@@ -226,9 +226,7 @@ ICBC claim number or health details into this chat.`,
 // (phone/email/link) exactly as before.
 async function isInChatBookingEnabled(clinicId: string): Promise<boolean> {
   try {
-    const cfg = await getBookingConfig(clinicId);
-    if (!cfg || cfg.provider !== "google_calendar") return false;
-    return (await getConnection(clinicId)) !== null;
+    return (await loadBookingSetup(clinicId)) !== null;
   } catch {
     return false;
   }

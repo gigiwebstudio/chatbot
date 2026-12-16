@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getBookingConfig } from "@/lib/booking/config";
-import { getConnection } from "@/lib/booking/google";
+import { loadBookingSetup } from "@/lib/booking/service";
 import { UUID_RE } from "@/lib/booking/guards";
 
 export const runtime = "nodejs";
@@ -16,9 +15,9 @@ export async function GET(req: NextRequest) {
   }
   const off = NextResponse.json({ enabled: false });
   try {
-    const cfg = await getBookingConfig(clinicId);
-    if (!cfg || cfg.provider !== "google_calendar") return off;
-    if (!(await getConnection(clinicId))) return off;
+    const setup = await loadBookingSetup(clinicId);
+    if (!setup) return off;
+    const { cfg } = setup;
     return NextResponse.json(
       {
         enabled: true,
