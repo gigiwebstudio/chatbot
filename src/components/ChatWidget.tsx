@@ -37,6 +37,8 @@ interface Message {
   // Set by /api/chat when the patient wants to book and this clinic uses
   // in-chat (Google Calendar) booking - renders a "Book now" button.
   action?: "book";
+  // Which booking choice the Book button opens (see /api/chat BOOK_TOKEN_RE).
+  bookTarget?: "online" | "consultation" | "visit";
 }
 
 // Matches the panel-exit animation's duration in globals.css - how long
@@ -406,7 +408,7 @@ export default function ChatWidget({
 
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: data.reply, escalate: data.escalate, action: data.action },
+        { role: "assistant", content: data.reply, escalate: data.escalate, action: data.action, bookTarget: data.bookTarget },
       ]);
       playNotificationSound();
     } catch (err) {
@@ -601,7 +603,12 @@ export default function ChatWidget({
                   )}
                   {m.action === "book" && (
                     <button
-                      onClick={() => void openBooking()}
+                      onClick={() =>
+                        void openBooking(
+                          m.bookTarget === "online" ? "online" : m.bookTarget ? "visit" : undefined,
+                          m.bookTarget === "consultation" ? "consultation" : undefined
+                        )
+                      }
                       className="mt-2 w-full rounded-xl bg-(--chat-accent,#171717) px-4 py-2.5 text-sm font-medium text-white"
                     >
                       {ui.book}

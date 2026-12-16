@@ -230,6 +230,10 @@ async function isInChatBookingEnabled(clinicId: string): Promise<boolean> {
 }
 
 const BOOK_TOKEN = "[[BOOK]]";
+// [[BOOK:online]] / [[BOOK:consultation]] / [[BOOK:visit]] open the form on
+// that choice instead of the first screen.
+const BOOK_TOKEN_RE = /\[\[BOOK(?::(online|consultation|visit))?\]\]/g;
+type BookTarget = "online" | "consultation" | "visit";
 // Deterministic backstop for the model forgetting the token: obvious
 // "I want to book" wording in the patient's message still shows the button.
 const BOOK_INTENT_RE = /\b(book|booking|appointment|reserve|schedule)\b|预约|預約|约诊|約診|挂号|掛號|예약/i;
@@ -246,17 +250,25 @@ booking by phone/email): this chat has a built-in booking form - the ${v.clientN
 and a time, enters their contact details, and the booking goes straight into the clinic's
 calendar. When the ${v.clientNoun} wants to book (or asks how to), reply in one or two short
 sentences saying they can book right here, and end the reply with the exact token ${BOOK_TOKEN}
-on its own line. Do NOT give an external booking link, and do NOT ask for their name, phone,
+on its own line (or one of the specific tokens below when they said what they want to book). Do NOT give an external booking link, and do NOT ask for their name, phone,
 email or preferred time in the chat - the form collects those.
 
-Also offer booking after explaining ONE specific bookable thing - how a consultation works, what
-a treatment or program is, or its price: end that reply with one short question in the
-${v.clientNoun}'s language offering to book it right here (e.g. "Would you like to book a free online
-consultation now?" / "要现在帮您预约吗?"), followed by the token ${BOOK_TOKEN} on its own line. That
-question replaces any other closing question - never ask two. Don't offer booking or use the
-token for hours, location, shipping, payment, policies, a list of services, a refusal (herbs,
-dose, diagnosis), an emergency, or when you're asking what's going on because you don't know yet
-what they need. For cancelling or changing
+BOOKING OFFER (required): when your reply explains or prices ONE specific consultation,
+treatment or program, its last line is a short question in the ${v.clientNoun}'s language offering to
+book it here, followed by a token on its own line that opens the form on that choice:
+- the free online consultation -> [[BOOK:online]]
+- the in-person consultation -> [[BOOK:consultation]]
+- a treatment, program or visit (acupuncture, Beauty, Acu-Herbal SLIM, ICBC, ...) -> [[BOOK:visit]]
+Examples:
+- "How does the free online consultation work?" -> the steps, then "Would you like to book a free
+  online consultation now?" and [[BOOK:online]]. Same in Chinese: "需要现在预约免费线上问诊吗?" and [[BOOK:online]].
+- "How much is a first acupuncture visit?" / "初诊多少钱?" -> the price, then "Would you like to book
+  a visit?" / "要现在预约吗?" and [[BOOK:visit]].
+- "How much is a consultation?" -> the prices, then "Would you like to book an in-person
+  consultation?" and [[BOOK:consultation]].
+That question replaces any other closing question - never ask two. No offer and no token for
+hours, location, shipping, payment, policies, a list of services, a refusal (herbs, dose,
+diagnosis), an emergency, or when you still need to ask what's going on. For cancelling or changing
 an existing booking, point them to the clinic's phone/email (the invitation email also has the
 details).`;
 }
@@ -810,8 +822,13 @@ export async function POST(req: NextRequest) {
     );
     const linkSafeReply = stripUnknownEmails(stripUnknownLinks(fixedReply, allowedHosts), allowedEmails);
     const screened = safetyPack.screenReply?.(linkSafeReply, clinic) ?? linkSafeReply;
-    const hadToken = screened.includes(BOOK_TOKEN);
-    const reply = screened.replaceAll(BOOK_TOKEN, "").trim();
+    const tokens = [...screened.matchAll(BOOK_TOKEN_RE)];
+    // Backstop for a forgotten token: the reply's last line offers booking.
+    const lastLine = screened.replace(BOOK_TOKEN_RE, "").trim().split("\n").pop() ?? "";
+    const offersBooking = /\bbook\b.*\?\s*$|预约.*[?？吗]\s*$|預約.*[?？嗎]\s*$|예약.*\?\s*$/i.test(lastLine);
+    const hadToken = tokens.length > 0 || offersBooking;
+    const bookTarget = tokens.map((t) => t[1] as BookTarget | undefined).find(Boolean);
+    const reply = screened.replace(BOOK_TOKEN_RE, "").trim();
     const action =
       inChatBooking && !CANCEL_INTENT_RE.test(message) && (hadToken || BOOK_INTENT_RE.test(message))
         ? ("book" as const)
@@ -820,6 +837,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       reply,
       action,
+      ...(action && bookTarget ? { bookTarget } : {}),
       sources: matches.map((m) => ({
         id: m.id,
         similarity: m.similarity,
