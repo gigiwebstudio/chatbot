@@ -52,9 +52,11 @@ Patients book inside the chat (`src/components/BookingPanel.tsx`). The app talks
   | `online-consultation` | online | 30 | Hua | Free online consultation (herbal medicine, video) |
   | `consultation-treatment` | visit | 30 | Ma (`primary`) | In-person consultation — acupuncture & treatments |
   | `consultation-herbal` | visit | 30 | Hua | In-person consultation — herbal medicine |
-  | `visit-*` (sports, ICBC, sciatica, pediatric, prenatal-postpartum, weight, beauty, acne) | visit | 60 | Ma (`primary`) | unchanged |
+  | `visit-acupuncture-followup` | visit | 50 | Ma (`primary`) | Acupuncture — follow-up visit (returning patients) |
+  | `visit-*` sports, ICBC, sciatica, pediatric, prenatal-postpartum, acne | visit | 70 | Ma (`primary`) | unchanged (= first acupuncture visit) |
+  | `visit-weight`, `visit-beauty` | visit | 60 | Ma (`primary`) | unchanged |
 
-  `visit-general` was removed on 2026-12-16 (the in-person consultation replaces it). Visit durations are still placeholders (70/50 acupuncture split open).
+  `visit-general` was removed on 2026-12-16 (the in-person consultation replaces it). Durations (client checklist #31): regular acupuncture 70 min first / 50 min follow-up, other treatments about 1 hour - the concern-based services are first visits (70), returning patients pick the follow-up (50).
 - **Booking** (`/api/booking`): Turnstile + rate limit, re-checks the service calendar's busy time, then creates the event on that calendar (title `<service> with <practitioner> - <patient>`; the description, patient email, .ics/Google link title and clinic alert also name the practitioner, so the shared Gmail can tell them apart); online consultations get a Google Meet link on the event. The patient gets a confirmation email via Resend (Google Calendar link + .ics, Meet link for online), the clinic gets a detail-free alert (`notifications.clinicNotifyTo`). If our email fails, Google's own invitation is the fallback. 30-minute popup reminder.
 - Patient details live only in the calendar event and the patient's own email; nothing is stored in Supabase or logs.
 - **Organizer / emails from Google:** events are organized by `info@masclinic.ca`, so Google's own invitation and cancellation emails (sent from `calendar-notification@google.com`, display name "Ying Ma Acupuncture & TCM Clinic") show the clinic address, even when the owner edits from the shared view in their personal account. Gmail labels them "unknown sender" the first time; that can't be changed on our side.
@@ -149,7 +151,7 @@ Done on 2026-12-15: secrets rotated, clinic calendar connected (`info@masclinic.
 - "Express facial skin care" (20-30 min): not in the KB and the bot must not mention it until confirmed.
 - ICBC claim steps and what to bring.
 - Moxibustion description; other conditions besides eczema; other skin conditions; pediatric growth/height wording (regulatory).
-- Booking durations: `clinic.config.booking.services` still uses 60 min for every visit. Regular acupuncture is 70 min initial / 50 min follow-up, other treatments about 1 hour - decide whether to split initial/follow-up acupuncture in the booking form.
+- ~~Booking durations~~: done 2026-12-16 (70 first / 50 follow-up / 60 Beauty & SLIM).
 - CHCPBC check on the "Dr." title and the practitioner "areas of focus" wording; Chinese name for Dr. Chunxuan Hua; proofreading of Chinese copy.
 
 ### Later / optional

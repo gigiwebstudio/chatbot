@@ -61,9 +61,21 @@
             }
           },
           {
+            "id": "visit-acupuncture-followup",
+            "kind": "visit",
+            "minutes": 50,
+            "calendarId": "primary",
+            "practitioner": "Dr. Ying Ma",
+            "label": {
+              "en": "Acupuncture — follow-up visit (returning patients)",
+              "zh": "针灸复诊(老患者)",
+              "ko": "침 재진 (재방문 환자)"
+            }
+          },
+          {
             "id": "visit-sports-injury",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 70,
             "calendarId": "primary",
             "practitioner": "Dr. Ying Ma",
             "label": {
@@ -75,7 +87,7 @@
           {
             "id": "visit-icbc",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 70,
             "calendarId": "primary",
             "practitioner": "Dr. Ying Ma",
             "label": {
@@ -87,7 +99,7 @@
           {
             "id": "visit-sciatica",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 70,
             "calendarId": "primary",
             "practitioner": "Dr. Ying Ma",
             "label": {
@@ -99,7 +111,7 @@
           {
             "id": "visit-pediatric",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 70,
             "calendarId": "primary",
             "practitioner": "Dr. Ying Ma",
             "label": {
@@ -111,7 +123,7 @@
           {
             "id": "visit-prenatal-postpartum",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 70,
             "calendarId": "primary",
             "practitioner": "Dr. Ying Ma",
             "label": {
@@ -147,7 +159,7 @@
           {
             "id": "visit-acne",
             "kind": "visit",
-            "minutes": 60,
+            "minutes": 70,
             "calendarId": "primary",
             "practitioner": "Dr. Ying Ma",
             "label": {
@@ -188,7 +200,7 @@
       }
     },
     {
-      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits, the in-person consultation and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. Dr. Ying Ma and Dr. Chunxuan Hua each have their own calendar, so both can see a patient at the same time. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours ({{OPENING_HOURS}}). Every open day, weekends included, can be booked in the form the same way. Don't invent appointment times or availability. To cancel or reschedule, call the clinic at least 24 hours ahead; cancellations with less than 24 hours' notice are not refunded.",
+      "content": "Appointments at YING MA Acupuncture & TCM Clinic - in-clinic visits, the in-person consultation and the free online consultation - can be booked right in this chat with the booking form: the patient picks a service, a day and a time, enters their contact details, and the booking goes straight into the clinic's calendar with a confirmation email. In the form, a first acupuncture visit is booked under the concern (70 minutes) and returning patients choose \"Acupuncture — follow-up visit\" (50 minutes); Beauty and Acu-Herbal SLIM visits are about an hour. Dr. Ying Ma and Dr. Chunxuan Hua each have their own calendar, so both can see a patient at the same time. Bookings need at least 24 hours' notice and can be made up to 60 days ahead, so same-day or next-morning times may not be bookable online - in that case suggest calling 778-886-2380 during opening hours ({{OPENING_HOURS}}). Every open day, weekends included, can be booked in the form the same way. Don't invent appointment times or availability. To cancel or reschedule, call the clinic at least 24 hours ahead; cancellations with less than 24 hours' notice are not refunded.",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/contact"
@@ -365,7 +377,7 @@
       }
     },
     {
-      "content": "预约马瑛中医——到诊所就诊、到诊问诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。马瑛医师和 Chunxuan Hua 医师各有自己的日历,两位医师可以在同一时段各自接诊。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内({{OPENING_HOURS}})致电 778-886-2380。所有营业日(包括周末)都可以同样在表单中预约。不要自己编造可预约的时间。如需取消或改约,请至少提前 24 小时致电诊所;不足 24 小时取消,费用恕不退还。",
+      "content": "预约马瑛中医——到诊所就诊、到诊问诊或免费线上问诊——可以直接在本聊天中的预约表单完成:选择项目、日期和时间,填写联系方式后,预约会直接进入诊所的日历,并发送确认邮件。表单中,针灸初诊按就诊项目预约(70 分钟),老患者复诊请选择「针灸复诊」(50 分钟);美容调理和 Acu-Herbal SLIM 每次约 1 小时。马瑛医师和 Chunxuan Hua 医师各有自己的日历,两位医师可以在同一时段各自接诊。需至少提前 24 小时预约,最多可预约 60 天内。当天或明天一早的时间可能无法在线预约,可在营业时间内({{OPENING_HOURS}})致电 778-886-2380。所有营业日(包括周末)都可以同样在表单中预约。不要自己编造可预约的时间。如需取消或改约,请至少提前 24 小时致电诊所;不足 24 小时取消,费用恕不退还。",
       "metadata": {
         "category": "booking",
         "source_url": "{{SITE_URL}}/zh/contact",
