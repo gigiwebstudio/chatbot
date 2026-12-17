@@ -223,7 +223,7 @@
       }
     },
     {
-      "content": "Pediatric & Adolescent Growth and Development care at YING MA Acupuncture & TCM Clinic uses gentle cupping, moxibustion and massage (tui-na) for children and teens. Areas of care include constipation, appetite, healthy weight gain, sleep, and period pain in teenage girls. Individual outcomes can't be promised; a practitioner assesses each child.",
+      "content": "Pediatric & Adolescent Growth and Development care at YING MA Acupuncture & TCM Clinic uses gentle cupping, moxibustion and massage (tui-na) for children and teens. Areas of care include constipation, appetite, healthy weight gain, sleep, and period pain in teenage girls. The clinic also runs a structured Adolescent Growth & Development Support Program (April to October; see {{SITE_URL}}/growth-program). Individual outcomes can't be promised; a practitioner assesses each child.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/pediatric-growth",
@@ -403,7 +403,7 @@
       }
     },
     {
-      "content": "儿童及青少年生长发育:以温和的拔罐、艾灸和推拿调理儿童及青少年,调理方向包括便秘、食欲、健康增重、睡眠,以及少女经期疼痛。效果因人而异,每位孩子都需由医师评估。",
+      "content": "儿童及青少年生长发育:以温和的拔罐、艾灸和推拿调理儿童及青少年,调理方向包括便秘、食欲、健康增重、睡眠,以及少女经期疼痛。诊所另设「青少年生长发育调理项目」(每年 4 月至 10 月,详见 {{SITE_URL}}/zh/growth-program)。效果因人而异,每位孩子都需由医师评估。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/pediatric-growth",
@@ -709,7 +709,7 @@
       }
     },
     {
-      "content": "Other conditions seen at YING MA Acupuncture & TCM Clinic include eczema. This is general information, not a diagnosis; whether treatment suits a person is decided by a practitioner, and results vary from person to person. The patient can book an in-person consultation or a visit; for herbal medicine, they can also start with the free online consultation.",
+      "content": "Other conditions seen at YING MA Acupuncture & TCM Clinic include eczema. Traditional Chinese Medicine helps manage eczema by addressing underlying imbalances in the body, reducing inflammation, relieving itching, and supporting skin health through acupuncture, herbal medicine, and other therapies. What to expect - potential improvements may include: reduced itching and skin irritation; less redness and inflammation; reduced frequency and severity of flare-ups; improved skin hydration and barrier function; better sleep and overall comfort; longer periods between eczema flare-ups. Treatment aims to relieve itching, reduce redness and inflammation, improve skin condition, and help reduce the frequency and severity of eczema flare-ups. This is general information, not a diagnosis; whether treatment suits a person is decided by a practitioner, and results vary from person to person. The patient can book an in-person consultation or a visit; for herbal medicine, they can also start with the free online consultation.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/other",
@@ -717,7 +717,7 @@
       }
     },
     {
-      "content": "马瑛中医接诊的其他病症包括湿疹。以上为一般性介绍,不是诊断;是否适合治疗由医师判断,效果因人而异。可以预约到诊问诊或到诊就诊;中药调理也可先预约免费线上问诊。",
+      "content": "马瑛中医接诊的其他病症包括湿疹。中医通过针灸、中药及其他疗法,调理身体内在的失衡,减轻炎症、缓解瘙痒并支持皮肤健康,从而帮助管理湿疹。可能的改善包括:瘙痒与皮肤刺激减轻;红肿与炎症减少;发作的频率与严重程度降低;皮肤保湿与屏障功能改善;睡眠与整体舒适度改善;湿疹发作的间隔延长。调理旨在缓解瘙痒,减轻红肿与炎症,改善皮肤状况,并帮助降低湿疹发作的频率与严重程度。以上为一般性介绍,不是诊断;是否适合治疗由医师判断,效果因人而异。可以预约到诊问诊或到诊就诊;中药调理也可先预约免费线上问诊。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/other",
@@ -740,6 +740,40 @@
         "source_url": "{{SITE_URL}}/zh/about/hours-fees",
         "lang": "zh",
         "service": "in-person-consultation-zh"
+      }
+    },
+    {
+      "content": "Adolescent Growth & Development Support Program at YING MA Acupuncture & TCM Clinic ({{SITE_URL}}/growth-program). Traditional Chinese Medicine (TCM) approach: bone alignment, muscle & meridian therapy, warming and supporting Yang Qi. The approach focuses on assessing and supporting both congenital constitution (inherited vitality) and acquired health (nutrition, digestion, and overall well-being) through the principles of TCM. Who may benefit: children and adolescents going through important stages of growth and development who may experience health concerns including weak digestion or poor appetite; restless or disturbed sleep; low body weight or a physically weak constitution; eczema; constipation; low energy and reduced vitality; poor nutritional status or a pale complexion; height significantly below the average for their age group. The TCM-based approach aims to support digestive health, overall vitality, physical well-being, and healthy development. The clinic believes children's growth and development should be approached carefully and responsibly. The use of growth hormone in minors requires proper medical assessment and should only be considered when clinically indicated. Parents are encouraged to seek appropriate medical evaluation rather than pursue growth-related treatments without professional guidance. Acupuncture is optional, not mandatory: for children who are uncomfortable with or do not wish to receive acupuncture, alternative non-invasive treatment options are provided. Hands-on treatment is with Dr. Ying Ma. Individual outcomes can't be promised; a practitioner assesses each child.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/growth-program",
+        "service": "growth-program"
+      }
+    },
+    {
+      "content": "Adolescent Growth & Development Support Program - monthly program, schedule and fees ({{SITE_URL}}/growth-program). Each monthly course includes: 1) Bone Alignment & Musculoskeletal Therapy, 2 sessions, 40 minutes per session, $120 per session ($240); 2) Acupuncture & Therapeutic Massage, 5 sessions, 50 minutes per session, $100 per session ($500), one session every 3 days. Additional therapies may include cupping, auricular acupressure (ear seeds), herbal navel patches, moxibustion, and pediatric Tuina massage. Monthly total: 7 sessions, $740. Seasonal schedule: the program follows the TCM principles of the four seasons - spring: birth and renewal (Sheng 生); summer: growth and development (Chang 长); autumn: harvest and consolidation (Shou 收); winter: storage and preservation (Cang 藏). Treatment sessions are available annually from April through October. During the winter months (November through March), the clinic offers parent consultations only; treatment sessions are not available during this period. Cost summary: $740 per month, 7 sessions per month, April to October = 7 months, 49 sessions, total program fee $5,180 CAD. Fees are calculated based on the full monthly program. Parents may consult with the clinic regarding treatment scheduling and individual needs. To get started, parents can book an in-person consultation (treatment) or call the clinic at 778-886-2380.",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/growth-program",
+        "service": "growth-program-schedule"
+      }
+    },
+    {
+      "content": "马瑛中医「青少年生长发育调理项目」({{SITE_URL}}/zh/growth-program)。中医调理方法:正骨、肌肉与经络调理、温补阳气。我们依据中医理论,评估并调养孩子的先天体质(先天禀赋)与后天健康(营养、消化及整体状态)。适合对象:处于生长发育关键阶段、可能出现以下健康问题的儿童及青少年——脾胃虚弱或食欲不振;睡眠不安或易醒;体重偏低或体质虚弱;湿疹;便秘;精力不足、活力下降;营养状况欠佳或面色苍白;身高明显低于同龄人平均水平。以中医为基础的调理,旨在支持消化健康、整体活力、身体状态与健康发育。诊所认为,孩子的生长发育应当以审慎、负责的态度对待。未成年人使用生长激素需要经过专业的医学评估,且仅应在有临床指征时考虑。建议家长寻求适当的医学评估,而不是在缺乏专业指导的情况下进行与生长相关的治疗。针灸为可选项目,并非必须:对于不适应或不愿接受针灸的孩子,会提供其他非侵入性的调理方式。手法与针灸调理由马瑛医师负责。效果因人而异,每位孩子都需由医师评估。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/growth-program",
+        "lang": "zh",
+        "service": "growth-program-zh"
+      }
+    },
+    {
+      "content": "「青少年生长发育调理项目」每月方案、时间安排与费用({{SITE_URL}}/zh/growth-program)。每月疗程包括:1)正骨与肌肉骨骼调理 2 次,每次 40 分钟,每次 $120(小计 $240);2)针灸与推拿按摩 5 次,每次 50 分钟,每次 $100(小计 $500),每 3 天一次。可配合拔罐、耳穴压豆、中药敷脐、艾灸及小儿推拿等疗法。每月合计 7 次,$740。四季调理安排:遵循中医四季理念——春:生发与更新(生);夏:生长与发育(长);秋:收获与巩固(收);冬:收藏与保养(藏)。调理疗程每年于 4 月至 10 月期间进行。冬季(11 月至次年 3 月)仅提供家长咨询,此期间不安排调理疗程。费用一览:每月 $740、每月 7 次,4 月至 10 月共 7 个月、49 次,项目总费用 $5,180 加元。费用按完整的月度方案计算。家长可就调理时间安排及个别需求与诊所沟通。家长可预约到诊问诊(治疗类),或致电诊所 778-886-2380。",
+      "metadata": {
+        "category": "service",
+        "source_url": "{{SITE_URL}}/zh/growth-program",
+        "lang": "zh",
+        "service": "growth-program-schedule-zh"
       }
     }
   ]
