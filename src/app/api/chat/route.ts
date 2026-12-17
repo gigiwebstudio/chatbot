@@ -678,6 +678,22 @@ async function fillLiveSchedule<T extends { content: string; metadata?: Record<s
   }));
 }
 
+/** Today's date in the clinic's time zone (every tenant is in Metro Vancouver),
+ *  plus the next 7 days spelled out, so the model never has to work out a
+ *  weekday itself ("this Sunday") and seasonal answers ("the program runs
+ *  April-October") can say whether they apply right now. */
+function todayLabel(now = new Date()): string {
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Vancouver",
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const next = Array.from({ length: 7 }, (_, i) => fmt.format(new Date(now.getTime() + (i + 1) * 86_400_000)));
+  return `${fmt.format(now)}. Next 7 days: ${next.join("; ")}.`;
+}
+
 function buildContext(
   documents: { content: string; similarity: number }[]
 ): string {
@@ -786,7 +802,7 @@ export async function POST(req: NextRequest) {
       ),
       {
         role: "user",
-        content: `Reference material:\n${context}\n\nQuestion: ${message}`,
+        content: `Today's date (clinic local time): ${todayLabel()}\n\nReference material:\n${context}\n\nQuestion: ${message}`,
       },
     ];
 
