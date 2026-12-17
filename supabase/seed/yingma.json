@@ -207,7 +207,7 @@
       }
     },
     {
-      "content": "YING MA Acupuncture & TCM Clinic's nine services are: Sports Injury Care & Rehabilitation ({{SITE_URL}}/conditions/pain-sports-injury); Pediatric & Adolescent Growth and Development ({{SITE_URL}}/conditions/pediatric-growth); Prenatal & Postpartum Care ({{SITE_URL}}/conditions/womens-health); Acupuncture for ICBC Motor Vehicle Accidents ({{SITE_URL}}/icbc); Weight Loss ({{SITE_URL}}/conditions/weight); Beauty Program & Therapeutic Facial Acupuncture, called Beauty ({{SITE_URL}}/beauty); Online Consultation & Herbal Medicine Delivery ({{SITE_URL}}/online-consultation); Sciatica & Chronic Low Back Pain ({{SITE_URL}}/conditions/sciatica-low-back-pain); and Severe Acne ({{SITE_URL}}/conditions/skin-acne). When listing services, link each name to its URL here.",
+      "content": "YING MA Acupuncture & TCM Clinic's ten services are: Sports Injury Care & Rehabilitation ({{SITE_URL}}/conditions/pain-sports-injury); Pediatric & Adolescent Growth and Development ({{SITE_URL}}/conditions/pediatric-growth); Adolescent Growth & Development Support Program ({{SITE_URL}}/growth-program); Prenatal & Postpartum Care ({{SITE_URL}}/conditions/womens-health); Acupuncture for ICBC Motor Vehicle Accidents ({{SITE_URL}}/icbc); Weight Loss ({{SITE_URL}}/conditions/weight); Beauty Program & Therapeutic Facial Acupuncture, called Beauty ({{SITE_URL}}/beauty); Online Consultation & Herbal Medicine Delivery ({{SITE_URL}}/online-consultation); Sciatica & Chronic Low Back Pain ({{SITE_URL}}/conditions/sciatica-low-back-pain); and Severe Acne ({{SITE_URL}}/conditions/skin-acne). When listing services, link each name to its URL here.",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/conditions/pain-sports-injury",
@@ -385,7 +385,7 @@
       }
     },
     {
-      "content": "马瑛中医的九项服务:运动损伤护理与康复({{SITE_URL}}/zh/conditions/pain-sports-injury);儿童及青少年生长发育({{SITE_URL}}/zh/conditions/pediatric-growth);产前与产后调理({{SITE_URL}}/zh/conditions/womens-health);ICBC 车祸伤针灸治疗({{SITE_URL}}/zh/icbc);体重管理({{SITE_URL}}/zh/conditions/weight);美容调理与面部针灸,即 Beauty({{SITE_URL}}/zh/beauty);线上问诊与中药配送({{SITE_URL}}/zh/online-consultation);坐骨神经痛与慢性腰痛({{SITE_URL}}/zh/conditions/sciatica-low-back-pain);严重痤疮({{SITE_URL}}/zh/conditions/skin-acne)。列出服务时,请把每个名称链接到这里对应的网址。",
+      "content": "马瑛中医的十项服务:运动损伤护理与康复({{SITE_URL}}/zh/conditions/pain-sports-injury);儿童及青少年生长发育({{SITE_URL}}/zh/conditions/pediatric-growth);青少年生长发育调理项目({{SITE_URL}}/zh/growth-program);产前与产后调理({{SITE_URL}}/zh/conditions/womens-health);ICBC 车祸伤针灸治疗({{SITE_URL}}/zh/icbc);体重管理({{SITE_URL}}/zh/conditions/weight);美容调理与面部针灸,即 Beauty({{SITE_URL}}/zh/beauty);线上问诊与中药配送({{SITE_URL}}/zh/online-consultation);坐骨神经痛与慢性腰痛({{SITE_URL}}/zh/conditions/sciatica-low-back-pain);严重痤疮({{SITE_URL}}/zh/conditions/skin-acne)。列出服务时,请把每个名称链接到这里对应的网址。",
       "metadata": {
         "category": "service",
         "source_url": "{{SITE_URL}}/zh/conditions/pain-sports-injury",
@@ -709,20 +709,20 @@
       }
     },
     {
-      "content": "Other conditions seen at YING MA Acupuncture & TCM Clinic include eczema. Traditional Chinese Medicine helps manage eczema by addressing underlying imbalances in the body, reducing inflammation, relieving itching, and supporting skin health through acupuncture, herbal medicine, and other therapies. What to expect - potential improvements may include: reduced itching and skin irritation; less redness and inflammation; reduced frequency and severity of flare-ups; improved skin hydration and barrier function; better sleep and overall comfort; longer periods between eczema flare-ups. Treatment aims to relieve itching, reduce redness and inflammation, improve skin condition, and help reduce the frequency and severity of eczema flare-ups. This is general information, not a diagnosis; whether treatment suits a person is decided by a practitioner, and results vary from person to person. The patient can book an in-person consultation or a visit; for herbal medicine, they can also start with the free online consultation.",
+      "content": "Eczema ({{SITE_URL}}/conditions/eczema) is one of the conditions seen at YING MA Acupuncture & TCM Clinic. Traditional Chinese Medicine helps manage eczema by addressing underlying imbalances in the body, reducing inflammation, relieving itching, and supporting skin health through acupuncture, herbal medicine, and other therapies. What to expect - potential improvements may include: reduced itching and skin irritation; less redness and inflammation; reduced frequency and severity of flare-ups; improved skin hydration and barrier function; better sleep and overall comfort; longer periods between eczema flare-ups. Treatment aims to relieve itching, reduce redness and inflammation, improve skin condition, and help reduce the frequency and severity of eczema flare-ups. This is general information, not a diagnosis; whether treatment suits a person is decided by a practitioner, and results vary from person to person. The patient can book an in-person consultation or a visit; for herbal medicine, they can also start with the free online consultation.",
       "metadata": {
         "category": "service",
-        "source_url": "{{SITE_URL}}/conditions/other",
-        "service": "other-conditions"
+        "source_url": "{{SITE_URL}}/conditions/eczema",
+        "service": "eczema"
       }
     },
     {
-      "content": "马瑛中医接诊的其他病症包括湿疹。中医通过针灸、中药及其他疗法,调理身体内在的失衡,减轻炎症、缓解瘙痒并支持皮肤健康,从而帮助管理湿疹。可能的改善包括:瘙痒与皮肤刺激减轻;红肿与炎症减少;发作的频率与严重程度降低;皮肤保湿与屏障功能改善;睡眠与整体舒适度改善;湿疹发作的间隔延长。调理旨在缓解瘙痒,减轻红肿与炎症,改善皮肤状况,并帮助降低湿疹发作的频率与严重程度。以上为一般性介绍,不是诊断;是否适合治疗由医师判断,效果因人而异。可以预约到诊问诊或到诊就诊;中药调理也可先预约免费线上问诊。",
+      "content": "马瑛中医接诊湿疹({{SITE_URL}}/zh/conditions/eczema)。中医通过针灸、中药及其他疗法,调理身体内在的失衡,减轻炎症、缓解瘙痒并支持皮肤健康,从而帮助管理湿疹。可能的改善包括:瘙痒与皮肤刺激减轻;红肿与炎症减少;发作的频率与严重程度降低;皮肤保湿与屏障功能改善;睡眠与整体舒适度改善;湿疹发作的间隔延长。调理旨在缓解瘙痒,减轻红肿与炎症,改善皮肤状况,并帮助降低湿疹发作的频率与严重程度。以上为一般性介绍,不是诊断;是否适合治疗由医师判断,效果因人而异。可以预约到诊问诊或到诊就诊;中药调理也可先预约免费线上问诊。",
       "metadata": {
         "category": "service",
-        "source_url": "{{SITE_URL}}/zh/conditions/other",
+        "source_url": "{{SITE_URL}}/zh/conditions/eczema",
         "lang": "zh",
-        "service": "other-conditions-zh"
+        "service": "eczema-zh"
       }
     },
     {
