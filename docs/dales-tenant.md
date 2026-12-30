@@ -10,7 +10,13 @@ form and calls `/api/chat` from its server (`src/lib/assistant.ts` there). This 
 - Ingested to production Supabase: 27 documents. Clinic id (Dale's `CHATBOT_CLIENT_ID`):
   `4355c37a-2632-4376-aafa-7b41f5f91b47`.
 - Live test (`scripts/test-chat-report.catering.md`): all automated checks pass against a local dev server.
-- Left: Dale's env (`CHATBOT_URL=https://booking.agoraproduction.ca`, `CHATBOT_CLIENT_ID`), proxy key (below, before Dale's site is public).
+- Proxy key on (2026-12-30): its SHA-256 is in `dales.json` (`chatProxy.keySha256`, ingested); the
+  key itself is only in Dale's `.env.local` and Vercel **preview** env (`CHATBOT_PROXY_KEY`,
+  sensitive), next to `CHATBOT_URL` and `CHATBOT_CLIENT_ID`. Checked on production: the right key
+  counts per visitor + tenant, a wrong key falls back to the per-IP limit.
+- Left (Dale's repo): commit and deploy the `src/lib/assistant.ts` change that sends the headers
+  (in that repo's working tree, not committed); set the same three env vars on Vercel
+  **production** at launch; Turnstile on the site's `/api/assistant`.
 
 | | |
 |-|-|
@@ -48,8 +54,9 @@ tenants:
    so rotating ids can't run up the bill). Missing or wrong key = the old per-IP limit, so no
    other tenant changes.
 
-Turning it on: generate the secret into Dale's env without printing it, put only its SHA-256 in
-`dales.json` as `clinic.config.chatProxy.keySha256`, re-ingest.
+Rotating the key: generate a new one into Dale's `.env.local` and Vercel env without printing
+it, put only its SHA-256 in `dales.json` as `clinic.config.chatProxy.keySha256`, re-ingest, then
+redeploy Dale's site. Until both sides match, Dale's falls back to the shared per-IP limit (no outage).
 
 ```sh
 key=$(openssl rand -hex 32)
@@ -58,7 +65,7 @@ printf %s "$key" | shasum -a 256 | cut -d' ' -f1                                
 unset key
 ```
 
-Dale's `assistant.ts` change (their repo, not done here):
+Dale's `assistant.ts` change (written 2026-12-30, not committed in their repo yet):
 
 ```ts
 headers: {
@@ -77,4 +84,4 @@ replaces all of Dale's documents and keeps the clinic id.
 1. ~~Ingest~~ done 2026-12-30.
 2. ~~Merge to `main` / deploy~~ done 2026-12-30 (`3cb11f7`). The phone-link fix applies to every tenant.
 3. Dale's env: `CHATBOT_URL=https://booking.agoraproduction.ca`, `CHATBOT_CLIENT_ID` = the id above.
-4. Proxy key (above) before Dale's site is public.
+4. ~~Proxy key~~ on 2026-12-30; Dale's code that sends it still needs committing and deploying.

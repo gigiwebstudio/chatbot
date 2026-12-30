@@ -9,6 +9,9 @@
       "booking": {
         "provider": "site_form",
         "timezone": "America/Vancouver"
+      },
+      "chatProxy": {
+        "keySha256": "18ca67764e1036d1f0b44967fa1caf566e279e1c298cc3eddb93c152bb7efea0"
       }
     }
   },
