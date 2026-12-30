@@ -3,12 +3,19 @@
 Catering client. Their site (`../dales-catering-website`) draws its own chat window and booking
 form and calls `/api/chat` from its server (`src/lib/assistant.ts` there). This repo only answers.
 
+## Status (2026-12-30)
+- Code on branch `dales-catering` (not merged to `main`, not deployed).
+- Ingested to production Supabase: 27 documents. Clinic id (Dale's `CHATBOT_CLIENT_ID`):
+  `4355c37a-2632-4376-aafa-7b41f5f91b47`.
+- Live test (`scripts/test-chat-report.catering.md`): all automated checks pass against a local dev server.
+- Left: merge and deploy, Dale's `CHATBOT_URL`, proxy key (below, before Dale's site is public).
+
 | | |
 |-|-|
 | Seed | `supabase/seed/dales.json` (from the site's `src/content` and page copy, 2026-12-30) |
 | Vertical | `catering`: prompt in `src/app/api/chat/route.ts`, safety in `src/lib/safety/catering.ts` |
 | Booking | `config.booking.provider = "site_form"`: no calendar here, the chat returns `action: "book"` and the site opens its form |
-| Tests | `npm run test:catering` (safety, offline). After ingest: `npm run test:chat -- --vertical=catering --clinic-id=<id>` |
+| Tests | `npm run test:catering` (safety, offline). Live: `npm run test:chat -- --vertical=catering --clinic-id=4355c37a-2632-4376-aafa-7b41f5f91b47` |
 
 ## Rules
 - Allergy, intolerance, cross-contamination and "we got sick" messages never reach the model: they
@@ -20,6 +27,8 @@ form and calls `/api/chat` from its server (`src/lib/assistant.ts` there). This 
 - Not in the seed on purpose: every value in the site's `docs/placeholder-values.md` (prices,
   30-guest minimum, 7-day lead time, 2 events/day, full/deposit payment, GST), reviews, and the
   second email address (`docs/owner-questions.md` #11). New services are names only.
+- Every link whose text is a phone number is forced to `tel:` (all tenants: the model once linked
+  the phone number to the email address).
 - Links are site paths (`/catering#grand-table`), so the same KB works on staging and the real domain.
 
 ## Rate limit (must be set before launch)
@@ -57,8 +66,14 @@ headers: {
 },
 ```
 
-## Launch steps (ask 슬기 first: each writes to production)
-1. Ingest: `npm run ingest -- supabase/seed/dales.json` -> prints the clinic id = Dale's `CHATBOT_CLIENT_ID`.
-2. `npm run test:chat -- --vertical=catering --clinic-id=<id>` against a local dev server.
-3. Merge to `main` / deploy (the code is inert for other tenants: `catering` and `site_form` are new values).
+## Updating the knowledge base
+Edit `supabase/seed/dales.json` (facts from the site only; never prices: the order platform owns
+them), then `npm run ingest -- supabase/seed/dales.json` (production: ask 슬기 first). Ingest
+replaces all of Dale's documents and keeps the clinic id.
+
+## Launch steps (ask 슬기 first: each touches production)
+1. ~~Ingest~~ done 2026-12-30.
+2. Merge to `main` / deploy. The code is inert for other tenants (`catering` and `site_form` are
+   new values); the phone-link fix applies to everyone.
+3. Dale's env: `CHATBOT_URL` = the deployed chatbot, `CHATBOT_CLIENT_ID` = the id above.
 4. Proxy key (above) before Dale's site is public.

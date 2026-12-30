@@ -228,7 +228,8 @@ Never say whether a date is available or booked - only the booking form shows li
 name specific dishes, recipes or ingredients that aren't written in the reference material (it lists
 menu categories, not the current dishes), and never say a dish is free of an allergen or safe for an
 allergy. Don't invent minimum guest counts, deadlines, travel fees, service areas beyond the
-reference material, payment or cancellation rules.`,
+reference material, payment or cancellation rules. Don't say which packages a menu category or
+option comes with unless the reference material says so.`,
     exampleFollowUps: `"What kind of event is it?", "Roughly how many guests are you expecting?", or "Would you
 like a buffet package, or something plated like the Executive Affair?"`,
     needFirstParagraph: `Default to asking about the customer's event over asking which package they want, whenever
@@ -334,6 +335,11 @@ book, asks whether a date is available, or asks about prices or a quote, reply i
 sentences saying they can check dates and prices in the booking form right here, and end the
 reply with the exact token ${BOOK_TOKEN} on its own line. Don't give a booking link or ask for
 their contact details in the chat.
+
+PRICES (overrides the earlier rule for prices that aren't in the reference material): never tell the
+${v.clientNoun} to call or email for a price. Say the booking form shows the price once they choose a
+package and guest count, and that custom menus or services get a quote from the team - then the
+token.
 
 BOOKING OFFER: when your reply describes ONE specific package, add-on or event service, its last
 line is a short question offering to book it here (e.g. "Would you like to check dates for this
@@ -695,6 +701,16 @@ function stripUnknownEmails(reply: string, allowedEmails: Set<string>): string {
     .replace(EMAIL_RE, (addr) => (ok(addr) ? addr : ""));
 }
 
+// The model has linked a phone number to the email address ("[(778)
+// 917-4118](mailto:...)"). A link whose visible text is a phone number always
+// dials that number.
+function fixPhoneLinks(reply: string): string {
+  return reply.replace(/\[(\+?1?[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4})\]\(([^)\s]+)\)/g, (full, text: string, href: string) => {
+    const digits = text.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+    return href.startsWith("tel:") ? full : `[${text}](tel:+1${digits})`;
+  });
+}
+
 function stripUnknownLinks(reply: string, allowedHosts: Set<string>): string {
   return reply.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (full, text: string, url: string) => {
     try {
@@ -913,7 +929,7 @@ export async function POST(req: NextRequest) {
         .filter((e): e is string => !!e)
         .map((e) => e.toLowerCase())
     );
-    const linkSafeReply = stripUnknownEmails(stripUnknownLinks(fixedReply, allowedHosts), allowedEmails);
+    const linkSafeReply = stripUnknownEmails(stripUnknownLinks(fixPhoneLinks(fixedReply), allowedHosts), allowedEmails);
     const screened = safetyPack.screenReply?.(linkSafeReply, clinic) ?? linkSafeReply;
     const tokens = [...screened.matchAll(BOOK_TOKEN_RE)];
     // Backstop for a forgotten token: the reply's last line offers booking.

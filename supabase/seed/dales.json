@@ -205,7 +205,7 @@
       }
     },
     {
-      "content": "Catering menu: the menu is organised into categories you choose from for your package: Appetizer, Soup, Rice & Potatoes, Pasta & Noodles, Breads, Fruits & Salads, Vegetables & Vegetarian, Pork, Fish, Beef, Chicken, Indian Cuisine, Dessert, Grazing Table, Carving Station. The current dishes in each category aren't listed online; ask the team for them. [Menu](/menu)",
+      "content": "Catering menu categories: Appetizer, Soup, Rice & Potatoes, Pasta & Noodles, Breads, Fruits & Salads, Vegetables & Vegetarian, Pork, Fish, Beef, Chicken, Indian Cuisine, Dessert, Grazing Table, Carving Station. These are the categories you choose from. The current dishes in each category aren't listed online; ask the team for them. [Menu](/menu)",
       "metadata": {
         "category": "menu",
         "source_url": "/menu"
