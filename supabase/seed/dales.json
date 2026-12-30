@@ -1,0 +1,222 @@
+{
+  "clinic": {
+    "slug": "dales",
+    "name": "Dale's Food Products & Catering",
+    "phone": "(778) 917-4118",
+    "email": "dales.foodproducts@gmail.com",
+    "vertical": "catering",
+    "config": {
+      "booking": {
+        "provider": "site_form",
+        "timezone": "America/Vancouver"
+      }
+    }
+  },
+  "documents": [
+    {
+      "content": "Dale's Food Products & Catering is a catering company led by Chef Oscar, cooking food rooted in Filipino flavours. Dale's caters across British Columbia and does buffet catering for weddings, corporate events and private parties, plus hot lunches and packed meals. Along with the food, Dale's offers event services (coordination, an MC, live music, photography and more) and its own Chili Bomb garlic sauces. [About Chef Oscar](/about)",
+      "metadata": {
+        "category": "general",
+        "source_url": "/about"
+      }
+    },
+    {
+      "content": "About Chef Oscar and Dale's history: Chef Oscar worked in hotel and commercial kitchens before founding Dale's. Walking through a local supermarket, he pictured his own brand on the shelves, rooted in Filipino flavours, and in early 2020 he started working on a chili garlic sauce for professional and home kitchens.\n- 2020: Chef Oscar founds Dale's during the pandemic and develops his chili garlic sauce.\n- 2022: Dale's officially launches, with sauces in specialty stores in British Columbia.\n- 2023: Dale's starts catering private and corporate events.\nToday Dale's does both sauces and catering.",
+      "metadata": {
+        "category": "general",
+        "source_url": "/about"
+      }
+    },
+    {
+      "content": "Contact Dale's Food Products & Catering:\n- Phone: (778) 917-4118 or (604) 440-3695\n- Email: dales.foodproducts@gmail.com\n- Contact form: [Send a message](/contact)\n- Instagram: https://www.instagram.com/dales.foodproducts/\n- Facebook: https://www.facebook.com/dales.foodproducts\nThe team usually answers within 24 hours. For urgent catering requests, please call.",
+      "metadata": {
+        "category": "contact",
+        "source_url": "/contact"
+      }
+    },
+    {
+      "content": "How to book catering: on the [booking page](/book) you pick your event date, choose a package and book online, and you pay online in the same form. Need a custom menu, or event services added? Send the details and the team will price it for you: they send a quote, and you pay through a link once you accept it. To change or cancel an existing booking, call or email the team.",
+      "metadata": {
+        "category": "booking",
+        "source_url": "/book"
+      }
+    },
+    {
+      "content": "Events Dale's caters:\n- Weddings: buffet spreads planned around your guest list, from the tasting to the reception.\n- Corporate events: buffet service for boardroom lunches, company events and office celebrations.\n- Private parties: birthdays, reunions and family milestones, at home or at your venue.\n- Hot lunches & packed meals: prepared meals for school programs and corporate seminars.",
+      "metadata": {
+        "category": "general",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Dale's has seven catering packages, from a simple buffet to plated service: [Essential Table](/catering#essential-table), [Kids' Party Package](/catering#kids-party), [Cocktails & Pika-Pika](/catering#cocktails-pika-pika), [Signature Spread](/catering#signature-spread), [Heritage Collection](/catering#heritage-collection), [Grand Table Experience](/catering#grand-table), [Executive Affair](/catering#executive-affair). Each one is described on the [catering page](/catering). Prices and minimum guest counts are shown in the booking form.",
+      "metadata": {
+        "category": "general",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Essential Table (catering package) includes:\n- 1 appetizer\n- Rice\n- 2 main courses\n- Fruit kebabs or salad\n- 1 dessert\n- 1 choice of drink\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. [See Essential Table](/catering#essential-table)",
+      "metadata": {
+        "category": "service",
+        "service": "essential-table",
+        "source_url": "/catering#essential-table"
+      }
+    },
+    {
+      "content": "Kids' Party Package (catering package) includes:\n- 3 main dishes\n- 2 side dishes\n- Dessert or candy table\n- Juice boxes\n- 1 choice of food cart\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. [See Kids' Party Package](/catering#kids-party)",
+      "metadata": {
+        "category": "service",
+        "service": "kids-party",
+        "source_url": "/catering#kids-party"
+      }
+    },
+    {
+      "content": "Cocktails & Pika-Pika (catering package) includes:\n- 1 kind of slider\n- 4 types of cheese\n- 2 kinds of cold cuts\n- 2 kinds of bite-size sandwich\n- 2 kinds of cake\n- 2 kinds of hot drinks\n- 2 kinds of juice\n- Fruits, nuts and charcuterie\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. [See Cocktails & Pika-Pika](/catering#cocktails-pika-pika)",
+      "metadata": {
+        "category": "service",
+        "service": "cocktails-pika-pika",
+        "source_url": "/catering#cocktails-pika-pika"
+      }
+    },
+    {
+      "content": "Signature Spread (catering package) includes:\n- 1 appetizer\n- Choice of bread\n- Rice\n- Choice of pasta\n- 3 main courses\n- Fruit kebabs or salad\n- 4 assorted desserts\n- 2 choices of drink\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. [See Signature Spread](/catering#signature-spread)",
+      "metadata": {
+        "category": "service",
+        "service": "signature-spread",
+        "source_url": "/catering#signature-spread"
+      }
+    },
+    {
+      "content": "Heritage Collection (catering package) includes:\n- 2 appetizers\n- Choice of soup\n- Choice of bread\n- Rice\n- Choice of pasta\n- 4 main courses\n- Fruit kebabs\n- Salad\n- 4 assorted desserts\n- 2 choices of drink\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. [See Heritage Collection](/catering#heritage-collection)",
+      "metadata": {
+        "category": "service",
+        "service": "heritage-collection",
+        "source_url": "/catering#heritage-collection"
+      }
+    },
+    {
+      "content": "Grand Table Experience (catering package) includes:\n- 2 appetizers\n- Choice of soup\n- Choice of bread\n- Rice\n- Choice of pasta\n- 4 main courses\n- Fruit kebabs\n- Salad\n- 4 assorted desserts\n- 2 choices of drink\n- Coffee and tea station\n- Carving station (beef or whole roasted pork)\n- Grazing table for cocktail hour\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. [See Grand Table Experience](/catering#grand-table)",
+      "metadata": {
+        "category": "service",
+        "service": "grand-table",
+        "source_url": "/catering#grand-table"
+      }
+    },
+    {
+      "content": "Executive Affair (catering package) includes:\n- Curated menu\n- Plated service\n- Premium presentation\n- Professional staff\nEvery package also comes with the buffet table, plates, cutlery, setup and takedown. The Executive Affair is plated service rather than a buffet. [See Executive Affair](/catering#executive-affair)",
+      "metadata": {
+        "category": "service",
+        "service": "executive-affair",
+        "source_url": "/catering#executive-affair"
+      }
+    },
+    {
+      "content": "Included with every catering package:\n- Arranged buffet table\n- Dinner and dessert plates\n- Cutlery and drinking glasses\n- Juice and beverage dispenser\n- Napkins\n- Dessert table\n- Full setup and takedown\n- Professional service",
+      "metadata": {
+        "category": "general",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Catering add-ons you can add to a package:\n- Slow Roast Grass Fed Triple A Striploin: Carved at your event\n- Whole Roasted Pork (Lechon): Carved at your event\n- Signature Mocktails & Beverage Service: Priced per person\n- Food Carts: Up to 3 carts, 2 hours\n- Grazing Tables: Charcuterie, cheese, fruit and dessert\n- Mobile Bar: Licensed bartender, 4 hours\n[See add-ons](/catering)",
+      "metadata": {
+        "category": "general",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Slow Roast Grass Fed Triple A Striploin (catering add-on): Carved at your event. Added to a catering package. [See add-ons](/catering)",
+      "metadata": {
+        "category": "service",
+        "service": "striploin",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Whole Roasted Pork (Lechon) (catering add-on): Carved at your event. Added to a catering package. [See add-ons](/catering)",
+      "metadata": {
+        "category": "service",
+        "service": "lechon",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Signature Mocktails & Beverage Service (catering add-on): Priced per person. Added to a catering package. [See add-ons](/catering)",
+      "metadata": {
+        "category": "service",
+        "service": "mocktails",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Food Carts (catering add-on): Up to 3 carts, 2 hours. Added to a catering package. [See add-ons](/catering)",
+      "metadata": {
+        "category": "service",
+        "service": "food-carts",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Grazing Tables (catering add-on): Charcuterie, cheese, fruit and dessert. Added to a catering package. [See add-ons](/catering)",
+      "metadata": {
+        "category": "service",
+        "service": "grazing-tables",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Mobile Bar (catering add-on): Licensed bartender, 4 hours. Added to a catering package. [See add-ons](/catering)",
+      "metadata": {
+        "category": "service",
+        "service": "mobile-bar",
+        "source_url": "/catering"
+      }
+    },
+    {
+      "content": "Event coordination (event service): We handle guest counts, the timeline, vendors and day-of setup so you can enjoy the event.\n- Menu consultation\n- Guest count and seating\n- Timeline planning\n- Vendor communication\n- Setup, service and breakdown\nBooked together with your catering. [Event coordination](/event-services#coordination)",
+      "metadata": {
+        "category": "service",
+        "service": "coordination",
+        "source_url": "/event-services#coordination"
+      }
+    },
+    {
+      "content": "Event hosting with Max Closa (event service): A professional MC with 16+ years of experience hosting events of 50 to 500+ guests.\n- Ceremony and reception flow\n- Toasts, introductions and transitions\n- Audience engagement\nBooked together with your catering. [Event hosting with Max Closa](/event-services#hosting)",
+      "metadata": {
+        "category": "service",
+        "service": "hosting",
+        "source_url": "/event-services#hosting"
+      }
+    },
+    {
+      "content": "Live music by One Track (event service): A husband-and-wife acoustic duo playing Top 40 hits, scalable to a 5-piece band.\n- Cocktail hour, dinner or dancing\n- Flexible setlist\n- Sound and equipment included\nBooked together with your catering. [Live music by One Track](/event-services#entertainment)",
+      "metadata": {
+        "category": "service",
+        "service": "entertainment",
+        "source_url": "/event-services#entertainment"
+      }
+    },
+    {
+      "content": "Photo, video, decor and rentals: along with catering, Dale's can add photography, videography, live streaming, a photo booth, flowers & decor and LED rental to your event. Tell the team what you need and they'll include it in your quote. What each one includes isn't on the website yet, so please ask the team. [Event services](/event-services)",
+      "metadata": {
+        "category": "general",
+        "source_url": "/event-services"
+      }
+    },
+    {
+      "content": "Catering menu: the menu is organised into categories you choose from for your package: Appetizer, Soup, Rice & Potatoes, Pasta & Noodles, Breads, Fruits & Salads, Vegetables & Vegetarian, Pork, Fish, Beef, Chicken, Indian Cuisine, Dessert, Grazing Table, Carving Station. The current dishes in each category aren't listed online; ask the team for them. [Menu](/menu)",
+      "metadata": {
+        "category": "menu",
+        "source_url": "/menu"
+      }
+    },
+    {
+      "content": "Chili Bomb garlic sauces by Chef Oscar: five 250 mL sauces.\n- Extra Spicy: Garlic and roasted chilies. For grilled meats and rice bowls.\n- Honey: Sweet and smooth. For fried chicken and spring rolls.\n- Adobo: Vinegar, soy and garlic, after the classic Filipino adobo. A marinade or a dip.\n- Mild: All the garlic flavour without the heat.\n- Olive Oil: Made with olive oil for a lighter garlic sauce.\nTo buy sauces, contact Dale's. [Garlic sauces](/sauces)",
+      "metadata": {
+        "category": "product",
+        "source_url": "/sauces"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { cateringSafetyPack } from "./catering";
 import { clinicSafetyPack } from "./clinic";
 import { lawFirmSafetyPack } from "./law_firm";
 import { tcmClinicSafetyPack } from "./tcm_clinic";
@@ -7,6 +8,7 @@ export { detectLanguage } from "./types";
 export type { SafetyPack, SupportedLanguage } from "./types";
 
 const PACKS: Record<string, SafetyPack> = {
+  catering: cateringSafetyPack,
   clinic: clinicSafetyPack,
   law_firm: lawFirmSafetyPack,
   tcm_clinic: tcmClinicSafetyPack,

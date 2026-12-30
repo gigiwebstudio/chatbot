@@ -22,9 +22,12 @@ export function detectLanguage(message: string): SupportedLanguage {
 // than model-based.
 export interface SafetyPack {
   detectEscalation(message: string): boolean;
+  // `message` lets a pack with more than one escalation kind (catering:
+  // emergency vs. allergy question) pick the right wording.
   buildEscalationResponse(
     clinic: ClinicContact | null,
-    language: SupportedLanguage
+    language: SupportedLanguage,
+    message?: string
   ): string;
   // Optional second deterministic gate, for verticals with a hard "the bot
   // must never answer this" category that isn't an emergency (e.g. TCM:

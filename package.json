@@ -10,7 +10,8 @@
     "ingest": "tsx scripts/ingest.ts",
     "test:chat": "tsx scripts/test-chat.ts",
     "crawl:janeapp": "tsx scripts/crawl-janeapp.ts",
-    "test:schedule": "tsx --test scripts/test-schedule.ts"
+    "test:schedule": "tsx --test scripts/test-schedule.ts",
+    "test:catering": "tsx --test scripts/test-catering-safety.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.126.0",

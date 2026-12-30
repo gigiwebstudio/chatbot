@@ -118,7 +118,7 @@ const EMERGENCY_PATTERNS: (string | RegExp)[] = [
   "救護車",
 ];
 
-function detectEscalation(message: string): boolean {
+export function detectEscalation(message: string): boolean {
   const normalized = message.toLowerCase();
   return EMERGENCY_PATTERNS.some((pattern) =>
     typeof pattern === "string" ? normalized.includes(pattern.toLowerCase()) : pattern.test(message)
@@ -155,7 +155,7 @@ const CONTACT_LABEL: Record<SupportedLanguage, (name: string) => string> = {
   zh: (name) => `联系${name}:`,
 };
 
-function buildEscalationResponse(
+export function buildEscalationResponse(
   clinic: ClinicContact | null,
   language: SupportedLanguage = "en"
 ): string {

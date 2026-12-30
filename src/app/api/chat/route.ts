@@ -11,11 +11,11 @@ import {
   type ServiceLink,
 } from "@/lib/supabase";
 import { detectLanguage, getSafetyPack } from "@/lib/safety";
-import { getBookingConfig } from "@/lib/booking/config";
+import { getBookingConfig, getBookingProvider } from "@/lib/booking/config";
 import { fillSchedulePlaceholders, loadSchedule, SCHEDULE_PLACEHOLDER_RE, type ClinicSchedule } from "@/lib/booking/schedule";
 import { dateInZone } from "@/lib/booking/tz";
 import { loadBookingSetup } from "@/lib/booking/service";
-import { clientKey, withinRateLimit } from "@/lib/booking/guards";
+import { withinChatRateLimit } from "@/lib/chatLimit";
 
 export const runtime = "nodejs";
 
@@ -218,17 +218,59 @@ prices not listed), say you don't have it and offer that the
 clinic can follow up by phone or email. Never ask the patient to type their name, phone number,
 ICBC claim number or health details into this chat.`,
   },
+  catering: {
+    entityDescription: "a catering company",
+    clientNoun: "customer",
+    personNoun: "team member",
+    prohibitedAdviceClause: `Never state, estimate or compare prices, totals, deposits or per-guest costs - prices
+are shown in the booking form or sent as a quote by the team, and the reference material has none.
+Never say whether a date is available or booked - only the booking form shows live dates. Never
+name specific dishes, recipes or ingredients that aren't written in the reference material (it lists
+menu categories, not the current dishes), and never say a dish is free of an allergen or safe for an
+allergy. Don't invent minimum guest counts, deadlines, travel fees, service areas beyond the
+reference material, payment or cancellation rules.`,
+    exampleFollowUps: `"What kind of event is it?", "Roughly how many guests are you expecting?", or "Would you
+like a buffet package, or something plated like the Executive Affair?"`,
+    needFirstParagraph: `Default to asking about the customer's event over asking which package they want, whenever
+you don't already know it - most customers know the occasion and roughly how many guests ("a
+wedding for about 120", "an office lunch") but not which named package fits. Only narrow to a
+specific package or service once you know the event. If the customer already knows what they
+want, skip straight to that.`,
+    closingQuestion: "What kind of event are you planning, and roughly how many guests?",
+    jargonGuidance: "",
+    serviceExamplesList:
+      "(a package such as Essential Table or Grand Table Experience, an add-on such as Food Carts or Mobile Bar, or an event service such as Event coordination)",
+    ynExample: `- "What packages do you have?" -> just linked package names, no inclusions:
+  - [Essential Table](<url>)
+  - [Signature Spread](<url>)
+- "Do you do weddings?" -> "Yes! We cater weddings, from the buffet to setup and takedown. How
+  many guests are you expecting?" - not every package and add-on.`,
+    extraParagraph: `
+
+Links in the reference material are paths on this website (e.g. "/catering#grand-table") - keep
+them exactly as written, never add a domain. Don't ask for the customer's name, phone, email or
+event address in the chat - the booking form and contact form collect those.`,
+  },
 };
 
 // In-chat booking exists only for tenants with booking.provider =
-// "google_calendar" whose clinic has actually connected its calendar -
-// otherwise the model keeps using the knowledge base's booking info
-// (phone/email/link) exactly as before.
-async function isInChatBookingEnabled(clinicId: string): Promise<boolean> {
+// "google_calendar" whose clinic has actually connected its calendar
+// ("calendar"), or booking.provider = "site_form", whose own website opens
+// its booking form on action "book" ("site_form") - otherwise the model
+// keeps using the knowledge base's booking info (phone/email/link) exactly
+// as before.
+type InChatBooking = "calendar" | "site_form" | null;
+
+async function getInChatBooking(clinicId: string): Promise<InChatBooking> {
   try {
-    return (await loadBookingSetup(clinicId)) !== null;
+    if ((await getBookingProvider(clinicId)) === "site_form") return "site_form";
+  } catch (err) {
+    console.error("Booking provider lookup failed:", err instanceof Error ? err.message : err);
+  }
+  try {
+    return (await loadBookingSetup(clinicId)) !== null ? "calendar" : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -240,6 +282,11 @@ type BookTarget = "online" | "consultation" | "visit";
 // Deterministic backstop for the model forgetting the token: obvious
 // "I want to book" wording in the patient's message still shows the button.
 const BOOK_INTENT_RE = /\b(book|booking|appointment|reserve|schedule)\b|预约|預約|约诊|約診|挂号|掛號|예약/i;
+// site_form tenants (catering) also open the form for date, price and quote
+// questions: the form is where live dates and prices are shown, and the
+// model may not give either.
+const SITE_FORM_INTENT_RE =
+  /\b(quotes?|availab\w*|prices?|pricing|cost\w*|how much|dates?)\b|견적|가격|얼마|날짜|报价|報價|价格|價格|多少钱|多少錢|日期/i;
 // Cancelling or changing an existing booking mentions "appointment"/预约/예약
 // too, but goes to the clinic by phone/email - no "Book now" button then.
 const CANCEL_INTENT_RE =
@@ -276,7 +323,27 @@ an existing booking, point them to the clinic's phone/email (the invitation emai
 details).`;
 }
 
-function buildSystemPrompt(clinic: ClinicContact | null, inChatBooking = false): string {
+function buildSiteFormBookingParagraph(v: VerticalPromptConfig): string {
+  return `
+
+IN-CHAT BOOKING (overrides any earlier instruction about booking links, booking pages or
+booking by phone/email): this chat can open the website's booking form - the ${v.clientNoun} picks
+an event date from the live calendar, a package and guest count, and either pays online or, for a
+custom menu or services, requests a quote. When the ${v.clientNoun} wants to book, asks how to
+book, asks whether a date is available, or asks about prices or a quote, reply in one or two short
+sentences saying they can check dates and prices in the booking form right here, and end the
+reply with the exact token ${BOOK_TOKEN} on its own line. Don't give a booking link or ask for
+their contact details in the chat.
+
+BOOKING OFFER: when your reply describes ONE specific package, add-on or event service, its last
+line is a short question offering to book it here (e.g. "Would you like to check dates for this
+package?"), followed by ${BOOK_TOKEN} on its own line. That question replaces any other closing
+question - never ask two. No offer and no token for the sauces, a general list, an allergy or food
+safety question, or when you still need to ask about the event. For changing or cancelling an
+existing booking, point them to the phone/email.`;
+}
+
+function buildSystemPrompt(clinic: ClinicContact | null, inChatBooking: InChatBooking = null): string {
   const clinicName = clinic?.name ?? "the clinic";
   const v = VERTICAL_PROMPTS[clinic?.vertical ?? "clinic"] ?? VERTICAL_PROMPTS.clinic;
   const phoneDigits = clinic?.phone?.replace(/\D/g, "");
@@ -415,7 +482,13 @@ plain unlinked text. Mention phone and email only as secondary options, for othe
 not as equal alternatives to the link. Then end your reply by asking what's going on so you can
 point them to the right person - e.g. "${v.closingQuestion}" Don't just mention that individual
 links exist without asking; asking means you can hand them the direct link as soon as they
-answer.${v.extraParagraph}${inChatBooking ? buildBookingParagraph(v) : ""}`;
+answer.${v.extraParagraph}${
+    inChatBooking === "calendar"
+      ? buildBookingParagraph(v)
+      : inChatBooking === "site_form"
+        ? buildSiteFormBookingParagraph(v)
+        : ""
+  }`;
 }
 
 function isChatMessage(value: unknown): value is ChatMessage {
@@ -722,9 +795,10 @@ export async function POST(req: NextRequest) {
   const { clinicId, message, history } = parsed;
 
   // Every message costs an LLM + embedding call - cap per visitor (hashed IP,
-  // same limiter as booking) so the public endpoint can't be used to run up
+  // same limiter as booking, or a per-visitor id for server-proxied tenants -
+  // see src/lib/chatLimit.ts) so the public endpoint can't be used to run up
   // the bill. Generous enough for a real conversation.
-  if (!(await withinRateLimit("chat", clientKey(req), 60, 600))) {
+  if (!(await withinChatRateLimit(req, clinicId))) {
     return NextResponse.json(
       { error: "We're getting a lot of requests right now. Please try again in a moment." },
       { status: 429 }
@@ -751,7 +825,7 @@ export async function POST(req: NextRequest) {
   if (safetyPack.detectEscalation(message)) {
     console.warn("Escalation keyword detected, escalating.", { clinicId, vertical: clinic?.vertical });
     return NextResponse.json({
-      reply: safetyPack.buildEscalationResponse(clinic, detectLanguage(message)),
+      reply: safetyPack.buildEscalationResponse(clinic, detectLanguage(message), message),
       sources: [],
       escalate: true,
     });
@@ -771,7 +845,7 @@ export async function POST(req: NextRequest) {
     // and generate means it adds ~0ms to the critical path instead of
     // blocking step 2 on a round-trip nothing downstream needs yet.
     const linkablesPromise = getClinicLinkables(clinicId);
-    const bookingEnabledPromise = isInChatBookingEnabled(clinicId);
+    const bookingEnabledPromise = getInChatBooking(clinicId);
 
     const queryEmbedding = await embeddingPromise;
 
@@ -846,10 +920,14 @@ export async function POST(req: NextRequest) {
     const lastLine = screened.replace(BOOK_TOKEN_RE, "").trim().split("\n").pop() ?? "";
     const offersBooking = /\bbook\b.*\?\s*$|预约.*[?？吗]\s*$|預約.*[?？嗎]\s*$|예약.*\?\s*$/i.test(lastLine);
     const hadToken = tokens.length > 0 || offersBooking;
-    const bookTarget = tokens.map((t) => t[1] as BookTarget | undefined).find(Boolean);
+    // Targets (online/consultation/visit) only exist in the calendar flow.
+    const bookTarget =
+      inChatBooking === "calendar" ? tokens.map((t) => t[1] as BookTarget | undefined).find(Boolean) : undefined;
     const reply = screened.replace(BOOK_TOKEN_RE, "").trim();
+    const bookIntent =
+      BOOK_INTENT_RE.test(message) || (inChatBooking === "site_form" && SITE_FORM_INTENT_RE.test(message));
     const action =
-      inChatBooking && !CANCEL_INTENT_RE.test(message) && (hadToken || BOOK_INTENT_RE.test(message))
+      inChatBooking && !CANCEL_INTENT_RE.test(message) && (hadToken || bookIntent)
         ? ("book" as const)
         : undefined;
 
