@@ -4,11 +4,13 @@ Catering client. Their site (`../dales-catering-website`) draws its own chat win
 form and calls `/api/chat` from its server (`src/lib/assistant.ts` there). This repo only answers.
 
 ## Status (2026-12-30)
-- Code on branch `dales-catering` (not merged to `main`, not deployed).
+- Deployed 2026-12-30 (`3cb11f7`, production `chatbot-tegk` = `https://booking.agoraproduction.ca`).
+  Production check: Dale's allergy gate and `action: "book"`; YING MA booking (`bookTarget: online`) and
+  emergency, Joayo and North Road answers unchanged.
 - Ingested to production Supabase: 27 documents. Clinic id (Dale's `CHATBOT_CLIENT_ID`):
   `4355c37a-2632-4376-aafa-7b41f5f91b47`.
 - Live test (`scripts/test-chat-report.catering.md`): all automated checks pass against a local dev server.
-- Left: merge and deploy, Dale's `CHATBOT_URL`, proxy key (below, before Dale's site is public).
+- Left: Dale's env (`CHATBOT_URL=https://booking.agoraproduction.ca`, `CHATBOT_CLIENT_ID`), proxy key (below, before Dale's site is public).
 
 | | |
 |-|-|
@@ -73,7 +75,6 @@ replaces all of Dale's documents and keeps the clinic id.
 
 ## Launch steps (ask 슬기 first: each touches production)
 1. ~~Ingest~~ done 2026-12-30.
-2. Merge to `main` / deploy. The code is inert for other tenants (`catering` and `site_form` are
-   new values); the phone-link fix applies to everyone.
-3. Dale's env: `CHATBOT_URL` = the deployed chatbot, `CHATBOT_CLIENT_ID` = the id above.
+2. ~~Merge to `main` / deploy~~ done 2026-12-30 (`3cb11f7`). The phone-link fix applies to every tenant.
+3. Dale's env: `CHATBOT_URL=https://booking.agoraproduction.ca`, `CHATBOT_CLIENT_ID` = the id above.
 4. Proxy key (above) before Dale's site is public.
